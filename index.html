@@ -1,0 +1,2747 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MobiBazar — উত্তর দিনাজপুরের লোকাল মোবাইল মার্কেটপ্লেস</title>
+
+  <!-- Google Fonts: Noto Sans Bengali & Plus Jakarta Sans for flawless Bengali + English rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#087F5B',
+              hover: '#066649',
+              dark: '#123B32',
+              mint: '#E8F5EF',
+              canvas: '#F4F8F5',
+              border: '#D8E3DD',
+              muted: '#53645D'
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Bengali"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Noto Sans Bengali"', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 4px 20px -4px rgba(18, 59, 50, 0.08)',
+            card: '0 2px 10px -2px rgba(18, 59, 50, 0.06)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Minimal utility styles for smooth scrolling, custom scrollbars, and modal animations */
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #F4F8F5;
+      color: #1A2420;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .animate-drawer {
+      animation: slideInRight 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-brand-mint selection:text-brand-dark">
+
+  <!-- ========================================================= -->
+  <!-- TOP STICKY HEADER (Shared Navigation + Store/Admin Toggle) -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-border shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <!-- Primary Row -->
+      <div class="flex items-center justify-between gap-2 h-16">
+        <!-- Brand Logo + Area Badge -->
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <button onclick="switchView('store')" class="flex items-center gap-2 text-left focus:outline-none group">
+            <div class="w-9 h-9 rounded-xl bg-brand flex items-center justify-center shadow-sm group-hover:bg-brand-hover transition-colors shrink-0">
+              <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="3" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+                <path d="M9 7h6M9 11h4" />
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <div class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-brand-dark">
+                Mobi<span class="text-brand">Bazar</span>
+              </div>
+              <div class="text-[10px] font-medium text-brand-muted hidden sm:block" data-i18n="brandSub">উত্তর দিনাজপুর</div>
+            </div>
+          </button>
+
+          <!-- Location Selector Pill (Shown in Store mode) -->
+          <button id="headerLocationBtn" onclick="openPincodeModal()" class="flex items-center gap-1.5 bg-brand-mint hover:bg-[#d7eee3] text-brand-dark border border-[#B7DDC9] px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-colors max-w-[145px] sm:max-w-none truncate">
+            <svg class="w-3.5 h-3.5 text-brand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span id="headerAreaText" class="truncate">রায়গঞ্জ (733134)</span>
+            <svg class="w-3 h-3 text-brand-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Desktop Search Input (Store mode only) -->
+        <div id="desktopSearchWrap" class="hidden md:flex flex-1 max-w-md mx-3">
+          <div class="relative w-full">
+            <svg class="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input id="searchInputDesktop" type="text" oninput="handleSearch(this.value)" placeholder="ফোন, ব্র্যান্ড বা অ্যাক্সেসরিজ খুঁজুন..." class="w-full pl-10 pr-4 py-2 text-sm bg-brand-canvas border border-brand-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all" />
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Language Toggle -->
+          <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-xl border border-brand-border bg-white hover:bg-brand-canvas text-xs font-bold text-brand-dark transition-colors flex items-center gap-1" title="Switch Language">
+            <span id="langBadgeText">EN</span>
+          </button>
+
+          <!-- Track Order Button -->
+          <button id="headerTrackBtn" onclick="openTrackModal()" class="p-2 sm:px-3 sm:py-1.5 rounded-xl border border-brand-border bg-white hover:bg-brand-canvas text-brand-dark text-xs font-semibold transition-colors flex items-center gap-1.5" title="Track Order">
+            <svg class="w-4 h-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="1" y="3" width="15" height="13" rx="2" />
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+              <circle cx="5.5" cy="18.5" r="2.5" />
+              <circle cx="18.5" cy="18.5" r="2.5" />
+            </svg>
+            <span class="hidden lg:inline" data-i18n="trackOrder">অর্ডার ট্র্যাক</span>
+          </button>
+
+          <!-- Cart Button -->
+          <button id="headerCartBtn" onclick="openCartDrawer()" class="relative p-2 sm:px-3 sm:py-1.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+            <span class="hidden sm:inline" data-i18n="cart">কার্ট</span>
+            <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold bg-white text-brand-dark rounded-full">0</span>
+          </button>
+
+          <!-- Admin / Store Switcher Button (For seamless Client Demo) -->
+          <button id="modeSwitchBtn" onclick="toggleViewMode()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-brand-dark hover:bg-[#0d2b24] text-white text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+            <span id="modeSwitchLabel">Admin</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar Row (Store mode only) -->
+      <div id="mobileSearchWrap" class="md:hidden pb-3">
+        <div class="relative w-full">
+          <svg class="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input id="searchInputMobile" type="text" oninput="handleSearch(this.value)" placeholder="ফোন, ব্র্যান্ড বা অ্যাক্সেসরিজ খুঁজুন..." class="w-full pl-10 pr-4 py-2 text-sm bg-brand-canvas border border-brand-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN CONTENT AREA (Storefront View vs Admin Panel View)   -->
+  <!-- ========================================================= -->
+  <main class="flex-1">
+
+    <!-- ==================== STOREFRONT VIEW ==================== -->
+    <div id="storeView" class="animate-fade">
+
+      <!-- Hero Banner -->
+      <section class="bg-gradient-to-br from-brand-dark via-[#0e4f3f] to-brand text-white relative overflow-hidden">
+        <!-- Subtle decorative shapes -->
+        <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-emerald-300/10 blur-2xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-10 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-8 space-y-4">
+              <!-- Live Selected Area SLA Pill -->
+              <div class="inline-flex flex-wrap items-center gap-2 bg-white/10 border border-white/20 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-medium">
+                <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+                <span id="heroDeliveryNotice">রায়গঞ্জ (733134)-এ ২৪ ঘণ্টার মধ্যে ডেলিভারি • চার্জ মাত্র ₹৩০</span>
+                <button onclick="openPincodeModal()" class="underline text-emerald-200 hover:text-white font-semibold ml-1" data-i18n="changeArea">এলাকা বদলান</button>
+              </div>
+
+              <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug" data-i18n="heroTitle">
+                আপনার মোবাইল, আপনার পছন্দ।
+              </h1>
+              <p class="text-sm sm:text-base text-emerald-50/90 max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
+                উত্তর দিনাজপুরের বিশ্বস্ত মোবাইল দোকানগুলোর আসল দাম তুলনা করুন, স্টক যাচাই করে ঘরে বসেই অর্ডার দিন।
+              </p>
+
+              <!-- Trust Badges -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                <div class="flex items-center gap-2 bg-white/10 rounded-xl px-3 py-2 text-xs font-medium">
+                  <svg class="w-4 h-4 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                  <span data-i18n="badgeOriginal">১০০% অরিজিনাল ও GST বিল</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white/10 rounded-xl px-3 py-2 text-xs font-medium">
+                  <svg class="w-4 h-4 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                  <span data-i18n="badgeCompare">দোকানভিত্তিক দাম তুলনা</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white/10 rounded-xl px-3 py-2 text-xs font-medium">
+                  <svg class="w-4 h-4 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>
+                  <span data-i18n="badgeImei">IMEI যাচাইকৃত ডেলিভারি</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white/10 rounded-xl px-3 py-2 text-xs font-medium">
+                  <svg class="w-4 h-4 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                  <span data-i18n="badgeCod">ক্যাশ অন ডেলিভারি (COD)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Quick Action Card -->
+            <div class="lg:col-span-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-200" data-i18n="serviceCheckTitle">পিনকোড সার্ভিস যাচাই</span>
+                <span class="text-[11px] bg-emerald-400/20 text-emerald-100 px-2 py-0.5 rounded-full" data-i18n="pilotBadge">উত্তর দিনাজপুর পাইলট</span>
+              </div>
+              <div class="flex gap-2">
+                <input id="heroPincodeInput" type="text" maxlength="6" placeholder="যেমন: 733134" class="flex-1 bg-white text-brand-dark placeholder-gray-400 text-sm font-semibold px-3.5 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-300" />
+                <button onclick="quickCheckHeroPincode()" class="bg-emerald-400 hover:bg-emerald-300 text-brand-dark font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors shrink-0" data-i18n="checkBtn">যাচাই</button>
+              </div>
+              <div id="heroPincodeFeedback" class="text-xs text-emerald-100 min-h-[18px]"></div>
+              <div class="flex items-center justify-between pt-1 border-t border-white/15 text-xs text-emerald-100">
+                <span id="heroShopCount">৫টি যাচাইকৃত পার্টনার দোকান সক্রিয়</span>
+                <button onclick="openTrackModal()" class="font-bold text-white hover:underline flex items-center gap-1">
+                  <span data-i18n="trackNow">অর্ডার ট্র্যাক করুন</span> →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters & Catalog Section -->
+      <section id="catalogSection" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <!-- Category Chips + Filters Toolbar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+          <!-- Scrollable Category Chips -->
+          <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+          <!-- Brand & Price Filter Selects -->
+          <div class="flex items-center gap-2 shrink-0">
+            <select id="brandFilter" onchange="handleBrandFilter(this.value)" class="bg-white border border-brand-border text-brand-dark text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand/30">
+              <option value="all">সব ব্র্যান্ড</option>
+            </select>
+            <select id="sortFilter" onchange="handleSortFilter(this.value)" class="bg-white border border-brand-border text-brand-dark text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand/30">
+              <option value="popular">জনপ্রিয়তা</option>
+              <option value="price_asc">কম দাম → বেশি দাম</option>
+              <option value="price_desc">বেশি দাম → কম দাম</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Result Count & Active Filter Reset -->
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-brand-dark flex items-center gap-2">
+            <span data-i18n="popularProducts">জনপ্রিয় পণ্যসমূহ</span>
+            <span id="productCountPill" class="text-xs font-semibold bg-brand-mint text-brand px-2.5 py-0.5 rounded-full">10</span>
+          </h2>
+          <button id="clearFiltersBtn" onclick="clearAllFilters()" class="hidden text-xs font-semibold text-brand hover:underline" data-i18n="clearFilters">ফিল্টার মুছুন</button>
+        </div>
+
+        <!-- Product Cards Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+
+        <!-- Empty Search State -->
+        <div id="emptyCatalogState" class="hidden bg-white border border-brand-border rounded-2xl p-10 text-center space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-brand-mint text-brand mx-auto flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <p class="font-bold text-brand-dark" data-i18n="noProductsFound">কোনো পণ্য পাওয়া যায়নি</p>
+          <p class="text-xs text-brand-muted" data-i18n="noProductsHint">অনুগ্রহ করে অন্য ব্র্যান্ড বা ক্যাটাগরি দিয়ে খুঁজুন।</p>
+          <button onclick="clearAllFilters()" class="px-4 py-2 bg-brand text-white text-xs font-semibold rounded-xl hover:bg-brand-hover" data-i18n="showAllProducts">সব পণ্য দেখুন</button>
+        </div>
+      </section>
+
+      <!-- How It Works 4-Step Section -->
+      <section class="bg-white border-y border-brand-border py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="text-center max-w-xl mx-auto mb-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand bg-brand-mint px-3 py-1 rounded-full" data-i18n="howItWorksBadge">সহজ ৪ ধাপে কেনাকাটা</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-brand-dark mt-3" data-i18n="howItWorksTitle">MobiBazar কীভাবে কাজ করে?</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-brand-canvas border border-brand-border rounded-2xl p-5 space-y-2.5">
+              <div class="w-10 h-10 rounded-xl bg-brand text-white font-display font-extrabold flex items-center justify-center">1</div>
+              <h3 class="font-bold text-brand-dark text-sm" data-i18n="step1Title">পণ্য ও দোকান তুলনা</h3>
+              <p class="text-xs text-brand-muted leading-relaxed" data-i18n="step1Desc">একই ফোনের জন্য রায়গঞ্জ ও উত্তর দিনাজপুরের একাধিক দোকানের দাম ও স্টক দেখে সেরা অফার বেছে নিন।</p>
+            </div>
+            <div class="bg-brand-canvas border border-brand-border rounded-2xl p-5 space-y-2.5">
+              <div class="w-10 h-10 rounded-xl bg-brand text-white font-display font-extrabold flex items-center justify-center">2</div>
+              <h3 class="font-bold text-brand-dark text-sm" data-i18n="step2Title">সহজ অর্ডার ও COD</h3>
+              <p class="text-xs text-brand-muted leading-relaxed" data-i18n="step2Desc">অগ্রিম টাকা ছাড়াই COD বা ডেলিভারির সময় UPI বেছে নিয়ে কয়েক সেকেন্ডে অর্ডার কনফার্ম করুন।</p>
+            </div>
+            <div class="bg-brand-canvas border border-brand-border rounded-2xl p-5 space-y-2.5">
+              <div class="w-10 h-10 rounded-xl bg-brand text-white font-display font-extrabold flex items-center justify-center">3</div>
+              <h3 class="font-bold text-brand-dark text-sm" data-i18n="step3Title">স্টক ও IMEI যাচাই</h3>
+              <p class="text-xs text-brand-muted leading-relaxed" data-i18n="step3Desc">আমাদের টিম পার্টনার দোকানের সঙ্গে স্টক, সিলপ্যাক বক্স, GST বিল এবং IMEI নম্বর যাচাই করে।</p>
+            </div>
+            <div class="bg-brand-canvas border border-brand-border rounded-2xl p-5 space-y-2.5">
+              <div class="w-10 h-10 rounded-xl bg-brand text-white font-display font-extrabold flex items-center justify-center">4</div>
+              <h3 class="font-bold text-brand-dark text-sm" data-i18n="step4Title">দ্রুত ডেলিভারি</h3>
+              <p class="text-xs text-brand-muted leading-relaxed" data-i18n="step4Desc">নির্দিষ্ট এলাকায় ২৪ ঘণ্টার মধ্যে নিজস্ব রাইডার বা বিশ্বস্ত কুরিয়ারের মাধ্যমে সরাসরি আপনার হাতে পৌঁছাবে।</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Partner Shop CTA + Footer -->
+      <footer class="bg-brand-dark text-emerald-50 pt-10 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <!-- Partner Shop Banner -->
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-5 sm:p-7 mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider bg-emerald-400/20 text-emerald-200 px-2.5 py-0.5 rounded-full" data-i18n="partnerBadge">মোবাইল দোকানদারদের জন্য</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white" data-i18n="partnerCtaTitle">উত্তর দিনাজপুরে আপনার মোবাইল দোকান আছে?</h3>
+              <p class="text-xs sm:text-sm text-emerald-100/90 max-w-xl" data-i18n="partnerCtaDesc">বিনা ওয়েবসাইট খরচে MobiBazar-এ পার্টনার হিসেবে যুক্ত হোন। সফল বিক্রিতে মাত্র ১%–৫% কমিশন; অর্ডার না হলে কোনো চার্জ নেই।</p>
+            </div>
+            <button onclick="openPartnerModal()" class="px-5 py-3 bg-emerald-400 hover:bg-emerald-300 text-brand-dark font-bold text-sm rounded-xl transition-colors shrink-0 shadow-sm" data-i18n="partnerCtaBtn">পার্টনার হিসেবে যুক্ত হোন</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs text-emerald-100/80 pb-6 border-b border-white/10">
+            <div class="space-y-2">
+              <div class="font-display font-extrabold text-lg text-white">Mobi<span class="text-emerald-400">Bazar</span></div>
+              <p class="leading-relaxed" data-i18n="footerAbout">উত্তর দিনাজপুরের প্রথম লোকাল মোবাইল ও গ্যাজেট মার্কেটপ্লেস। আসল পণ্য, স্থানীয় দোকানের নির্ভরতা ও দ্রুত ডেলিভারি।</p>
+            </div>
+            <div class="space-y-2">
+              <h4 class="font-bold text-white text-sm" data-i18n="footerZones">সার্ভিস এলাকা</h4>
+              <p>রায়গঞ্জ (733134) • হেমতাবাদ (733130) • কালিয়াগঞ্জ (733129) • ইটাহার (733128) • ইসলামপুর (733202) • ডালখোলা (733201)</p>
+            </div>
+            <div class="space-y-2">
+              <h4 class="font-bold text-white text-sm" data-i18n="footerPolicies">গুরুত্বপূর্ণ লিংক</h4>
+              <div class="flex flex-col gap-1.5">
+                <button onclick="openTrackModal()" class="text-left hover:text-white" data-i18n="trackOrder">অর্ডার ট্র্যাক</button>
+                <button onclick="openPincodeModal()" class="text-left hover:text-white" data-i18n="checkServiceArea">ডেলিভারি চার্জ ও পিনকোড</button>
+                <button onclick="openPartnerModal()" class="text-left hover:text-white" data-i18n="partnerWithUs">দোকান নিবন্ধন (Partner)</button>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <h4 class="font-bold text-white text-sm" data-i18n="footerSupport">কাস্টমার সাপোর্ট</h4>
+              <p>WhatsApp: +91 98000 12345</p>
+              <p>Email: support@mobibazar.in</p>
+              <p data-i18n="footerHours">সময়: সকাল ১০টা – রাত ৮টা (প্রতিদিন)</p>
+            </div>
+          </div>
+
+          <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-emerald-200/70">
+            <p>© 2026 MobiBazar (Uttar Dinajpur Pilot MVP). All rights reserved.</p>
+            <p data-i18n="footerDisclaimer">Phase 1 পাইলট ডেমো • সব ডেটা আপনার ব্রাউজারে নিরাপদে সংরক্ষিত থাকে।</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ==================== ADMIN PANEL VIEW ==================== -->
+    <div id="adminView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 animate-fade space-y-6">
+
+      <!-- Admin Top Banner -->
+      <div class="bg-brand-dark text-white rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-soft">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-semibold bg-emerald-400/20 text-emerald-200 px-2.5 py-0.5 rounded-full mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+            <span data-i18n="adminPhaseTag">Phase 1 Admin-Managed Operations</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold" data-i18n="adminHeading">MobiBazar অ্যাডমিন ড্যাশবোর্ড</h1>
+          <p class="text-xs sm:text-sm text-emerald-100/80 mt-1" data-i18n="adminSubheading">অর্ডার স্ট্যাটাস আপডেট, দোকানভিত্তিক দাম ও স্টক নিয়ন্ত্রণ এবং কমিশন হিসাব এক জায়গায়।</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openAddProductModal()" class="px-4 py-2.5 bg-emerald-400 hover:bg-emerald-300 text-brand-dark font-bold text-xs sm:text-sm rounded-xl transition-colors flex items-center gap-1.5">
+            <span>+</span>
+            <span data-i18n="addNewProductBtn">নতুন পণ্য যোগ করুন</span>
+          </button>
+          <button onclick="confirmResetDemo()" class="px-3.5 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs sm:text-sm rounded-xl transition-colors" data-i18n="resetDemoBtn">ডেমো রিসেট করুন</button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div id="adminKpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+      <!-- Commission Rate Info Callout -->
+      <div class="bg-brand-mint border border-[#B7DDC9] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-brand-dark">
+        <div class="font-semibold" data-i18n="commissionFormulaInfo">
+          কমিশন হিসাব নীতি: স্মার্টফোন ১.২% • অ্যাক্সেসরিজ ও অডিও/পাওয়ার ৪.০% • স্মার্ট গ্যাজেট ৩.০% (বাতিল অর্ডার বাদে)
+        </div>
+        <div class="text-brand-muted font-medium" id="adminSyncHint">লাইভ সিঙ্ক চালু আছে</div>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="flex items-center gap-2 border-b border-brand-border overflow-x-auto no-scrollbar">
+        <button id="tabBtnOrders" onclick="switchAdminTab('orders')" class="px-4 py-3 text-sm font-bold border-b-2 transition-colors whitespace-nowrap">
+          <span data-i18n="tabOrders">অর্ডার ম্যানেজমেন্ট</span>
+          <span id="tabOrdersCount" class="ml-1.5 text-xs bg-brand-mint text-brand px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button id="tabBtnProducts" onclick="switchAdminTab('products')" class="px-4 py-3 text-sm font-bold border-b-2 transition-colors whitespace-nowrap">
+          <span data-i18n="tabProducts">পণ্য ও দোকান অফার</span>
+          <span id="tabProductsCount" class="ml-1.5 text-xs bg-brand-mint text-brand px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button id="tabBtnShops" onclick="switchAdminTab('shops')" class="px-4 py-3 text-sm font-bold border-b-2 transition-colors whitespace-nowrap">
+          <span data-i18n="tabShops">পার্টনার দোকান</span>
+          <span id="tabShopsCount" class="ml-1.5 text-xs bg-brand-mint text-brand px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+
+      <!-- Admin Tab Content Containers -->
+      <div id="adminTabOrders" class="space-y-4"></div>
+      <div id="adminTabProducts" class="hidden space-y-4"></div>
+      <div id="adminTabShops" class="hidden space-y-4"></div>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODALS & DRAWERS                                          -->
+  <!-- ========================================================= -->
+
+  <!-- 1. Pincode & Area Serviceability Modal -->
+  <div id="pincodeModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border border-brand-border overflow-hidden animate-fade max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-brand-border flex items-center justify-between bg-brand-canvas">
+        <div>
+          <h3 class="font-bold text-brand-dark text-base" data-i18n="selectAreaTitle">আপনার ডেলিভারি এলাকা নির্বাচন করুন</h3>
+          <p class="text-xs text-brand-muted" data-i18n="selectAreaSub">উত্তর দিনাজপুরের পিনকোড দিন বা তালিকা থেকে বেছে নিন</p>
+        </div>
+        <button onclick="closeModal('pincodeModal')" class="p-2 rounded-xl hover:bg-white text-brand-muted hover:text-brand-dark">✕</button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto">
+        <!-- Manual Pincode Check Input -->
+        <div class="flex gap-2">
+          <input id="modalPincodeInput" type="text" maxlength="6" placeholder="পিনকোড লিখুন (যেমন: 733134)" class="flex-1 px-3.5 py-2.5 text-sm border border-brand-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/30" />
+          <button onclick="checkModalPincode()" class="px-4 py-2.5 bg-brand hover:bg-brand-hover text-white text-sm font-bold rounded-xl transition-colors" data-i18n="checkBtn">যাচাই</button>
+        </div>
+        <div id="modalPincodeStatus" class="hidden text-xs p-3 rounded-xl font-medium"></div>
+
+        <!-- Preset Zones List -->
+        <div class="space-y-2">
+          <p class="text-xs font-bold text-brand-muted uppercase tracking-wider" data-i18n="availableZones">উত্তর দিনাজপুরের সক্রিয় জোনসমূহ</p>
+          <div id="zonesListContainer" class="grid grid-cols-1 gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Product Details & Multi-Shop Price Comparison Modal -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-2xl rounded-t-3xl sm:rounded-2xl shadow-2xl border border-brand-border overflow-hidden animate-fade max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-brand-border flex items-center justify-between bg-brand-canvas shrink-0">
+        <div class="min-w-0 pr-3">
+          <span id="pmBrandCat" class="text-[11px] font-bold uppercase tracking-wider text-brand"></span>
+          <h3 id="pmTitle" class="font-extrabold text-brand-dark text-base sm:text-lg truncate"></h3>
+        </div>
+        <button onclick="closeModal('productModal')" class="p-2 rounded-xl hover:bg-white text-brand-muted hover:text-brand-dark shrink-0">✕</button>
+      </div>
+      <div id="productModalBody" class="p-5 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- 3. Cart & Pilot Checkout Drawer -->
+  <div id="cartDrawer" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col animate-drawer">
+      <div class="px-5 py-4 border-b border-brand-border flex items-center justify-between bg-brand-canvas shrink-0">
+        <div class="flex items-center gap-2">
+          <h3 class="font-extrabold text-brand-dark text-base" data-i18n="yourCart">আপনার কার্ট ও চেকআউট</h3>
+          <span id="drawerCartCount" class="text-xs font-bold bg-brand-mint text-brand px-2 py-0.5 rounded-full">0</span>
+        </div>
+        <button onclick="closeModal('cartDrawer')" class="p-2 rounded-xl hover:bg-white text-brand-muted hover:text-brand-dark">✕</button>
+      </div>
+      <div id="cartDrawerBody" class="flex-1 overflow-y-auto p-5 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- 4. Live Order Tracking Modal -->
+  <div id="trackModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-2xl shadow-2xl border border-brand-border overflow-hidden animate-fade max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-brand-border flex items-center justify-between bg-brand-canvas shrink-0">
+        <div>
+          <h3 class="font-extrabold text-brand-dark text-base" data-i18n="trackModalTitle">লাইভ অর্ডার ট্র্যাকিং</h3>
+          <p class="text-xs text-brand-muted" data-i18n="trackModalSub">আপনার অর্ডার আইডি দিন বা সাম্প্রতিক অর্ডার থেকে নির্বাচন করুন</p>
+        </div>
+        <button onclick="closeModal('trackModal')" class="p-2 rounded-xl hover:bg-white text-brand-muted hover:text-brand-dark">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="flex gap-2">
+          <input id="trackOrderInput" type="text" placeholder="যেমন: MB-2026-1001" class="flex-1 px-3.5 py-2.5 text-sm font-mono uppercase border border-brand-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/30" />
+          <button onclick="searchOrderToTrack()" class="px-4 py-2.5 bg-brand hover:bg-brand-hover text-white text-sm font-bold rounded-xl" data-i18n="trackBtn">ট্র্যাক</button>
+        </div>
+        <!-- Quick Order ID Chips -->
+        <div>
+          <p class="text-[11px] font-semibold text-brand-muted mb-1.5" data-i18n="recentOrderIds">সাম্প্রতিক অর্ডারসমূহ (ক্লিক করুন):</p>
+          <div id="quickTrackChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <!-- Tracking Result Container -->
+        <div id="trackResultContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Partner Shop Registration Modal -->
+  <div id="partnerModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl border border-brand-border overflow-hidden animate-fade">
+      <div class="px-5 py-4 border-b border-brand-border flex items-center justify-between bg-brand-canvas">
+        <h3 class="font-extrabold text-brand-dark text-base" data-i18n="partnerFormTitle">পার্টনার দোকান নিবন্ধন</h3>
+        <button onclick="closeModal('partnerModal')" class="p-2 rounded-xl hover:bg-white text-brand-muted hover:text-brand-dark">✕</button>
+      </div>
+      <form onsubmit="submitPartnerLead(event)" class="p-5 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-brand-dark mb-1" data-i18n="shopNameLabel">দোকানের নাম *</label>
+          <input id="leadShopName" required type="text" placeholder="যেমন: নিউ রায়গঞ্জ মোবাইল সেন্টার" class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/30" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-brand-dark mb-1" data-i18n="ownerNameLabel">মালিকের নাম *</label>
+            <input id="leadOwnerName" required type="text" placeholder="নাম লিখুন" class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/30" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-dark mb-1" data-i18n="phoneLabel">মোবাইল নম্বর *</label>
+            <input id="leadPhone" required type="tel" pattern="[0-9]{10}" placeholder="10 digit" class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/30" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-brand-dark mb-1" data-i18n="areaLabel">এলাকা *</label>
+          <select id="leadArea" class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand/30">
+            <option value="Raiganj">রায়গঞ্জ (Raiganj)</option>
+            <option value="Hemtabad">হেমতাবাদ (Hemtabad)</option>
+            <option value="Kaliyaganj">কালিয়াগঞ্জ (Kaliyaganj)</option>
+            <option value="Itahar">ইটাহার (Itahar)</option>
+            <option value="Islampur">ইসলামপুর (Islampur)</option>
+            <option value="Dalkhola">ডালখোলা (Dalkhola)</option>
+          </select>
+        </div>
+        <p class="text-[11px] text-brand-muted bg-brand-mint p-2.5 rounded-xl" data-i18n="partnerFormNote">জমা দেওয়ার পর আপনার আবেদন Admin Panel-এর Partner Shops সেকশনে দেখা যাবে এবং আমাদের টিম যোগাযোগ করবে।</p>
+        <button type="submit" class="w-full py-3 bg-brand hover:bg-brand-hover text-white font-bold text-sm rounded-xl transition-colors" data-i18n="submitApplication">আবেদন জমা দিন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Admin: Add New Product Modal -->
+  <div id="addProductModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border border-brand-border overflow-hidden animate-fade max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-brand-border flex items-center justify-between bg-brand-canvas shrink-0">
+        <h3 class="font-extrabold text-brand-dark text-base" data-i18n="addProductModalTitle">নতুন পণ্য ও প্রাথমিক অফার যোগ করুন</h3>
+        <button onclick="closeModal('addProductModal')" class="p-2 rounded-xl hover:bg-white text-brand-muted hover:text-brand-dark">✕</button>
+      </div>
+      <form onsubmit="submitNewProduct(event)" class="p-5 overflow-y-auto space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-brand-dark mb-1" data-i18n="prodNameLabel">পণ্যের নাম *</label>
+            <input id="npName" required type="text" placeholder="যেমন: OnePlus Nord CE 4" class="w-full px-3 py-2 text-sm border border-brand-border rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-dark mb-1" data-i18n="brandLabel">ব্র্যান্ড *</label>
+            <input id="npBrand" required type="text" placeholder="যেমন: OnePlus" class="w-full px-3 py-2 text-sm border border-brand-border rounded-xl" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-brand-dark mb-1" data-i18n="categoryLabel">ক্যাটাগরি *</label>
+            <select id="npCategory" class="w-full px-3 py-2 text-sm border border-brand-border rounded-xl bg-white">
+              <option value="smartphones">Smartphones (1.2% comm.)</option>
+              <option value="accessories">Accessories (4.0% comm.)</option>
+              <option value="audio_power">Audio & Power (4.0% comm.)</option>
+              <option value="gadgets">Smart Gadgets (3.0% comm.)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-dark mb-1" data-i18n="warrantyLabel">ওয়ারেন্টি *</label>
+            <input id="npWarranty" required type="text" value="1 Year Brand Warranty" class="w-full px-3 py-2 text-sm border border-brand-border rounded-xl" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-brand-dark mb-1" data-i18n="specsLabel">মূল স্পেসিফিকেশন *</label>
+          <input id="npSpecs" required type="text" placeholder="8GB RAM • 128GB Storage • 5500mAh • 5G" class="w-full px-3 py-2 text-sm border border-brand-border rounded-xl" />
+        </div>
+        <div class="border-t border-brand-border pt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-brand-dark mb-1" data-i18n="initialShopLabel">পার্টনার দোকান *</label>
+            <select id="npShopId" class="w-full px-3 py-2 text-sm border border-brand-border rounded-xl bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-dark mb-1" data-i18n="priceLabel">দাম (₹) *</label>
+            <input id="npPrice" required type="number" min="99" placeholder="19999" class="w-full px-3 py-2 text-sm border border-brand-border rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-dark mb-1" data-i18n="stockLabel">স্টক *</label>
+            <input id="npStock" required type="number" min="1" value="5" class="w-full px-3 py-2 text-sm border border-brand-border rounded-xl" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 bg-brand hover:bg-brand-hover text-white font-bold text-sm rounded-xl transition-colors" data-i18n="saveProductBtn">পণ্য সংরক্ষণ করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. Custom Confirmation Modal (Replaces native confirm()) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-brand-border p-5 space-y-4 animate-fade">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 font-bold">!</div>
+        <div>
+          <h4 id="confirmTitle" class="font-bold text-brand-dark text-base">নিশ্চিত করুন</h4>
+          <p id="confirmMessage" class="text-xs text-brand-muted mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('confirmModal')" class="px-4 py-2 text-xs font-bold text-brand-muted hover:bg-brand-canvas rounded-xl" data-i18n="cancelBtn">বাতিল</button>
+        <button id="confirmOkBtn" class="px-4 py-2 text-xs font-bold bg-red-600 hover:bg-red-700 text-white rounded-xl" data-i18n="confirmBtn">হ্যাঁ, রিসেট করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-4 sm:right-6 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION JAVASCRIPT (State, Bilingual i18n, UI Engine) -->
+  <!-- ========================================================= -->
+  <script>
+    /* ===========================================================
+       1. CONSTANTS, ZONES, COMMISSION RULES & TRANSLATIONS (i18n)
+       =========================================================== */
+    const STORAGE_KEY = 'mobibazar_phase1_mvp_v1';
+
+    // Commission rates based on MobiBazar business plan
+    const COMMISSION_RATES = {
+      smartphones: 0.012,  // 1.2%
+      accessories: 0.04,   // 4.0%
+      audio_power: 0.04,   // 4.0%
+      gadgets: 0.03        // 3.0%
+    };
+
+    // Uttar Dinajpur Serviceable Pincode Zones
+    const SERVICE_ZONES = [
+      {
+        pincode: '733134',
+        nameBn: 'রায়গঞ্জ',
+        nameEn: 'Raiganj',
+        distanceBn: '০–৩ কিমি',
+        distanceEn: '0–3 km',
+        fee: 30,
+        slaBn: 'আজই / ২৪ ঘণ্টার মধ্যে (নিজস্ব রাইডার)',
+        slaEn: 'Same Day / Within 24hr (Local Rider)',
+        mode: 'local'
+      },
+      {
+        pincode: '733130',
+        nameBn: 'হেমতাবাদ',
+        nameEn: 'Hemtabad',
+        distanceBn: '৩–৭ কিমি',
+        distanceEn: '3–7 km',
+        fee: 50,
+        slaBn: '২৪ ঘণ্টার মধ্যে (স্থানীয় পার্টনার)',
+        slaEn: 'Within 24hr (Local Partner)',
+        mode: 'local'
+      },
+      {
+        pincode: '733129',
+        nameBn: 'কালিয়াগঞ্জ',
+        nameEn: 'Kaliyaganj',
+        distanceBn: '৭–১৫ কিমি',
+        distanceEn: '7–15 km',
+        fee: 60,
+        slaBn: '২৪ ঘণ্টার মধ্যে (স্থানীয় পার্টনার)',
+        slaEn: 'Within 24hr (Local Partner)',
+        mode: 'local'
+      },
+      {
+        pincode: '733128',
+        nameBn: 'ইটাহার',
+        nameEn: 'Itahar',
+        distanceBn: '৭–১৫ কিমি',
+        distanceEn: '7–15 km',
+        fee: 70,
+        slaBn: '২৪–৩৬ ঘণ্টার মধ্যে (স্থানীয় পার্টনার)',
+        slaEn: 'Within 24–36hr (Local Partner)',
+        mode: 'local'
+      },
+      {
+        pincode: '733202',
+        nameBn: 'ইসলামপুর',
+        nameEn: 'Islampur',
+        distanceBn: '১৫+ কিমি',
+        distanceEn: '15+ km',
+        fee: 80,
+        slaBn: '২৪–৪৮ ঘণ্টা (থার্ড-পার্টি কুরিয়ার)',
+        slaEn: '24–48hr (Third-party Courier)',
+        mode: 'courier'
+      },
+      {
+        pincode: '733201',
+        nameBn: 'ডালখোলা',
+        nameEn: 'Dalkhola',
+        distanceBn: '১৫+ কিমি',
+        distanceEn: '15+ km',
+        fee: 80,
+        slaBn: '২৪–৪৮ ঘণ্টা (থার্ড-পার্টি কুরিয়ার)',
+        slaEn: '24–48hr (Third-party Courier)',
+        mode: 'courier'
+      }
+    ];
+
+    // Order lifecycle statuses
+    const ORDER_STATUSES = [
+      { key: 'Order Received',   bn: 'অর্ডার গৃহীত',         en: 'Order Received' },
+      { key: 'Stock Verified',   bn: 'স্টক যাচাই সম্পন্ন',   en: 'Stock Verified' },
+      { key: 'Ready for Pickup', bn: 'পিকআপের জন্য প্রস্তুত', en: 'Ready for Pickup' },
+      { key: 'Out for Delivery', bn: 'ডেলিভারির পথে',         en: 'Out for Delivery' },
+      { key: 'Delivered',        bn: 'ডেলিভারি সম্পন্ন',     en: 'Delivered' },
+      { key: 'Cancelled',        bn: 'বাতিল',                 en: 'Cancelled' }
+    ];
+
+    // Bilingual Dictionary
+    const I18N = {
+      bn: {
+        brandSub: 'উত্তর দিনাজপুর',
+        trackOrder: 'অর্ডার ট্র্যাক',
+        cart: 'কার্ট',
+        searchPlaceholder: 'ফোন, ব্র্যান্ড বা অ্যাক্সেসরিজ খুঁজুন...',
+        changeArea: 'এলাকা বদলান',
+        heroTitle: 'আপনার মোবাইল, আপনার পছন্দ।',
+        heroSubtitle: 'উত্তর দিনাজপুরের বিশ্বস্ত মোবাইল দোকানগুলোর আসল দাম তুলনা করুন, স্টক যাচাই করে ঘরে বসেই অর্ডার দিন।',
+        badgeOriginal: '১০০% অরিজিনাল ও GST বিল',
+        badgeCompare: 'দোকানভিত্তিক দাম তুলনা',
+        badgeImei: 'IMEI যাচাইকৃত ডেলিভারি',
+        badgeCod: 'ক্যাশ অন ডেলিভারি (COD)',
+        serviceCheckTitle: 'পিনকোড সার্ভিস যাচাই',
+        pilotBadge: 'উত্তর দিনাজপুর পাইলট',
+        checkBtn: 'যাচাই',
+        trackNow: 'অর্ডার ট্র্যাক করুন',
+        popularProducts: 'জনপ্রিয় পণ্যসমূহ',
+        clearFilters: 'ফিল্টার মুছুন',
+        noProductsFound: 'কোনো পণ্য পাওয়া যায়নি',
+        noProductsHint: 'অনুগ্রহ করে অন্য ব্র্যান্ড বা ক্যাটাগরি দিয়ে খুঁজুন।',
+        showAllProducts: 'সব পণ্য দেখুন',
+        howItWorksBadge: 'সহজ ৪ ধাপে কেনাকাটা',
+        howItWorksTitle: 'MobiBazar কীভাবে কাজ করে?',
+        step1Title: 'পণ্য ও দোকান তুলনা',
+        step1Desc: 'একই ফোনের জন্য রায়গঞ্জ ও উত্তর দিনাজপুরের একাধিক দোকানের দাম ও স্টক দেখে সেরা অফার বেছে নিন।',
+        step2Title: 'সহজ অর্ডার ও COD',
+        step2Desc: 'অগ্রিম টাকা ছাড়াই COD বা ডেলিভারির সময় UPI বেছে নিয়ে কয়েক সেকেন্ডে অর্ডার কনফার্ম করুন।',
+        step3Title: 'স্টক ও IMEI যাচাই',
+        step3Desc: 'আমাদের টিম পার্টনার দোকানের সঙ্গে স্টক, সিলপ্যাক বক্স, GST বিল এবং IMEI নম্বর যাচাই করে।',
+        step4Title: 'দ্রুত ডেলিভারি',
+        step4Desc: 'নির্দিষ্ট এলাকায় ২৪ ঘণ্টার মধ্যে নিজস্ব রাইডার বা বিশ্বস্ত কুরিয়ারের মাধ্যমে সরাসরি আপনার হাতে পৌঁছাবে।',
+        partnerBadge: 'মোবাইল দোকানদারদের জন্য',
+        partnerCtaTitle: 'উত্তর দিনাজপুরে আপনার মোবাইল দোকান আছে?',
+        partnerCtaDesc: 'বিনা ওয়েবসাইট খরচে MobiBazar-এ পার্টনার হিসেবে যুক্ত হোন। সফল বিক্রিতে মাত্র ১%–৫% কমিশন; অর্ডার না হলে কোনো চার্জ নেই।',
+        partnerCtaBtn: 'পার্টনার হিসেবে যুক্ত হোন',
+        footerAbout: 'উত্তর দিনাজপুরের প্রথম লোকাল মোবাইল ও গ্যাজেট মার্কেটপ্লেস। আসল পণ্য, স্থানীয় দোকানের নির্ভরতা ও দ্রুত ডেলিভারি।',
+        footerZones: 'সার্ভিস এলাকা',
+        footerPolicies: 'গুরুত্বপূর্ণ লিংক',
+        checkServiceArea: 'ডেলিভারি চার্জ ও পিনকোড',
+        partnerWithUs: 'দোকান নিবন্ধন (Partner)',
+        footerSupport: 'কাস্টমার সাপোর্ট',
+        footerHours: 'সময়: সকাল ১০টা – রাত ৮টা (প্রতিদিন)',
+        footerDisclaimer: 'Phase 1 পাইলট ডেমো • সব ডেটা আপনার ব্রাউজারে নিরাপদে সংরক্ষিত থাকে।',
+        adminPhaseTag: 'Phase 1 Admin-Managed Operations',
+        adminHeading: 'MobiBazar অ্যাডমিন ড্যাশবোর্ড',
+        adminSubheading: 'অর্ডার স্ট্যাটাস আপডেট, দোকানভিত্তিক দাম ও স্টক নিয়ন্ত্রণ এবং কমিশন হিসাব এক জায়গায়।',
+        addNewProductBtn: 'নতুন পণ্য যোগ করুন',
+        resetDemoBtn: 'ডেমো রিসেট করুন',
+        commissionFormulaInfo: 'কমিশন হিসাব নীতি: স্মার্টফোন ১.২% • অ্যাক্সেসরিজ ও অডিও/পাওয়ার ৪.০% • স্মার্ট গ্যাজেট ৩.০% (বাতিল অর্ডার বাদে)',
+        tabOrders: 'অর্ডার ম্যানেজমেন্ট',
+        tabProducts: 'পণ্য ও দোকান অফার',
+        tabShops: 'পার্টনার দোকান',
+        selectAreaTitle: 'আপনার ডেলিভারি এলাকা নির্বাচন করুন',
+        selectAreaSub: 'উত্তর দিনাজপুরের পিনকোড দিন বা তালিকা থেকে বেছে নিন',
+        availableZones: 'উত্তর দিনাজপুরের সক্রিয় জোনসমূহ',
+        yourCart: 'আপনার কার্ট ও চেকআউট',
+        trackModalTitle: 'লাইভ অর্ডার ট্র্যাকিং',
+        trackModalSub: 'আপনার অর্ডার আইডি দিন বা সাম্প্রতিক অর্ডার থেকে নির্বাচন করুন',
+        trackBtn: 'ট্র্যাক',
+        recentOrderIds: 'সাম্প্রতিক অর্ডারসমূহ (ক্লিক করুন):',
+        partnerFormTitle: 'পার্টনার দোকান নিবন্ধন',
+        shopNameLabel: 'দোকানের নাম *',
+        ownerNameLabel: 'মালিকের নাম *',
+        phoneLabel: 'মোবাইল নম্বর *',
+        areaLabel: 'এলাকা *',
+        partnerFormNote: 'জমা দেওয়ার পর আপনার আবেদন Admin Panel-এর Partner Shops সেকশনে দেখা যাবে এবং আমাদের টিম যোগাযোগ করবে।',
+        submitApplication: 'আবেদন জমা দিন',
+        addProductModalTitle: 'নতুন পণ্য ও প্রাথমিক অফার যোগ করুন',
+        prodNameLabel: 'পণ্যের নাম *',
+        brandLabel: 'ব্র্যান্ড *',
+        categoryLabel: 'ক্যাটাগরি *',
+        warrantyLabel: 'ওয়ারেন্টি *',
+        specsLabel: 'মূল স্পেসিফিকেশন *',
+        initialShopLabel: 'পার্টনার দোকান *',
+        priceLabel: 'দাম (₹) *',
+        stockLabel: 'স্টক *',
+        saveProductBtn: 'পণ্য সংরক্ষণ করুন',
+        cancelBtn: 'বাতিল',
+        confirmBtn: 'হ্যাঁ, রিসেট করুন',
+        catAll: 'সব পণ্য',
+        catSmartphones: 'স্মার্টফোন',
+        catAccessories: 'অ্যাক্সেসরিজ',
+        catAudioPower: 'অডিও ও পাওয়ার',
+        catGadgets: 'স্মার্ট গ্যাজেট',
+        allBrands: 'সব ব্র্যান্ড',
+        sortPopular: 'জনপ্রিয়তা',
+        sortLowHigh: 'কম দাম → বেশি দাম',
+        sortHighLow: 'বেশি দাম → কম দাম',
+        startsFrom: 'শুরু মাত্র',
+        compareShopsBtn: 'দাম তুলনা ও কিনুন',
+        shopsOffering: 'টি দোকানে উপলভ্য',
+        outOfStock: 'স্টক শেষ',
+        lowestPrice: 'সর্বনিম্ন দাম',
+        inStock: 'টি স্টকে আছে',
+        selectAddCart: 'বেছে নিন ও কার্টে যোগ করুন',
+        shopOffersTitle: 'পার্টনার দোকানের দাম তুলনা করুন',
+        deliveryFeeLabel: 'ডেলিভারি চার্জ',
+        subtotalLabel: 'পণ্যের মোট মূল্য',
+        totalPayableLabel: 'সর্বমোট প্রদেয়',
+        emptyCartTitle: 'আপনার কার্ট খালি আছে',
+        emptyCartSub: 'পছন্দের মোবাইল বা গ্যাজেট কার্টে যোগ করতে দোকানভিত্তিক দাম তুলনা করুন।',
+        browseProducts: 'পণ্য দেখুন',
+        checkoutDetails: 'ডেলিভারির তথ্য দিন',
+        custName: 'আপনার নাম *',
+        custPhone: 'মোবাইল নম্বর (১০ সংখ্যা) *',
+        custAddress: 'সম্পূর্ণ ঠিকানা ও ল্যান্ডমার্ক *',
+        paymentMethod: 'পেমেন্টের ধরন বেছে নিন',
+        codOption: 'ক্যাশ অন ডেলিভারি (COD)',
+        upiOption: 'ডেলিভারির সময় UPI (০% চার্জ)',
+        placeOrderBtn: 'অর্ডার কনফার্ম করুন',
+        orderSuccessTitle: 'অর্ডার সফলভাবে গৃহীত হয়েছে!',
+        orderSuccessDesc: 'আমাদের টিম সংশ্লিষ্ট পার্টনার দোকানের সঙ্গে স্টক ও দাম নিশ্চিত করে শীঘ্রই আপনাকে কল/মেসেজ করবে।',
+        confirmWhatsApp: 'WhatsApp-এ কনফার্ম করুন',
+        copyOrderId: 'আইডি কপি',
+        kpiOrders: 'মোট অর্ডার',
+        kpiGmv: 'মোট বিক্রয় (GMV)',
+        kpiCommission: 'আনুমানিক কমিশন',
+        kpiShops: 'সক্রিয় পার্টনার দোকান'
+      },
+      en: {
+        brandSub: 'Uttar Dinajpur',
+        trackOrder: 'Track Order',
+        cart: 'Cart',
+        searchPlaceholder: 'Search phones, brands, accessories...',
+        changeArea: 'Change Area',
+        heroTitle: 'Your Mobile, Your Choice.',
+        heroSubtitle: 'Compare genuine prices across trusted local mobile shops in Uttar Dinajpur, verify stock, and get fast doorstep delivery.',
+        badgeOriginal: '100% Original & GST Bill',
+        badgeCompare: 'Multi-Shop Price Compare',
+        badgeImei: 'IMEI Verified Delivery',
+        badgeCod: 'Cash on Delivery (COD)',
+        serviceCheckTitle: 'Pincode Service Check',
+        pilotBadge: 'Uttar Dinajpur Pilot',
+        checkBtn: 'Check',
+        trackNow: 'Track Order',
+        popularProducts: 'Popular Products',
+        clearFilters: 'Clear Filters',
+        noProductsFound: 'No products found',
+        noProductsHint: 'Try searching with a different brand or category.',
+        showAllProducts: 'Show All Products',
+        howItWorksBadge: '4 Simple Steps',
+        howItWorksTitle: 'How MobiBazar Works',
+        step1Title: 'Compare Local Shops',
+        step1Desc: 'View real prices and stock availability from multiple verified shops in Raiganj & Uttar Dinajpur.',
+        step2Title: 'Easy Order & COD',
+        step2Desc: 'Place your order in seconds with Cash on Delivery or UPI on Delivery — zero upfront risk.',
+        step3Title: 'Stock & IMEI Check',
+        step3Desc: 'Our team confirms sealed box stock, original GST invoice, and IMEI serial with the partner shop.',
+        step4Title: 'Fast Delivery',
+        step4Desc: 'Delivered within 24 hours in local zones via our rider or trusted third-party courier.',
+        partnerBadge: 'For Mobile Shop Owners',
+        partnerCtaTitle: 'Own a Mobile Shop in Uttar Dinajpur?',
+        partnerCtaDesc: 'Join MobiBazar as a verified Partner Seller with zero website cost. Pay 1%–5% commission only on completed sales.',
+        partnerCtaBtn: 'Become a Partner',
+        footerAbout: 'Uttar Dinajpur’s local mobile & accessories marketplace. Genuine products, trusted shops, and fast delivery.',
+        footerZones: 'Service Zones',
+        footerPolicies: 'Quick Links',
+        checkServiceArea: 'Delivery Fees & Pincodes',
+        partnerWithUs: 'Partner Shop Registration',
+        footerSupport: 'Customer Support',
+        footerHours: 'Hours: 10 AM – 8 PM (Daily)',
+        footerDisclaimer: 'Phase 1 Pilot Demo • All data persists locally in your browser.',
+        adminPhaseTag: 'Phase 1 Admin-Managed Operations',
+        adminHeading: 'MobiBazar Admin Dashboard',
+        adminSubheading: 'Manage live order statuses, inline shop pricing & stock, and track marketplace commissions.',
+        addNewProductBtn: 'Add New Product',
+        resetDemoBtn: 'Reset Demo Data',
+        commissionFormulaInfo: 'Commission Tiers: Smartphones 1.2% • Accessories & Audio/Power 4.0% • Smart Gadgets 3.0% (excl. Cancelled)',
+        tabOrders: 'Orders Management',
+        tabProducts: 'Products & Shop Offers',
+        tabShops: 'Partner Shops',
+        selectAreaTitle: 'Select Your Delivery Area',
+        selectAreaSub: 'Enter an Uttar Dinajpur pincode or choose a hub below',
+        availableZones: 'Active Zones in Uttar Dinajpur',
+        yourCart: 'Your Cart & Checkout',
+        trackModalTitle: 'Live Order Tracking',
+        trackModalSub: 'Enter your Order ID or pick from recent orders below',
+        trackBtn: 'Track',
+        recentOrderIds: 'Recent Orders (Click to view):',
+        partnerFormTitle: 'Partner Shop Registration',
+        shopNameLabel: 'Shop Name *',
+        ownerNameLabel: 'Owner Name *',
+        phoneLabel: 'Phone Number *',
+        areaLabel: 'Area *',
+        partnerFormNote: 'Submitted leads appear immediately in the Admin Panel under Partner Shops for verification.',
+        submitApplication: 'Submit Application',
+        addProductModalTitle: 'Add New Product & Initial Shop Offer',
+        prodNameLabel: 'Product Name *',
+        brandLabel: 'Brand *',
+        categoryLabel: 'Category *',
+        warrantyLabel: 'Warranty *',
+        specsLabel: 'Key Specifications *',
+        initialShopLabel: 'Partner Shop *',
+        priceLabel: 'Price (₹) *',
+        stockLabel: 'Stock *',
+        saveProductBtn: 'Save Product',
+        cancelBtn: 'Cancel',
+        confirmBtn: 'Yes, Reset',
+        catAll: 'All',
+        catSmartphones: 'Smartphones',
+        catAccessories: 'Accessories',
+        catAudioPower: 'Audio & Power',
+        catGadgets: 'Smart Gadgets',
+        allBrands: 'All Brands',
+        sortPopular: 'Popular',
+        sortLowHigh: 'Price: Low to High',
+        sortHighLow: 'Price: High to Low',
+        startsFrom: 'Starts from',
+        compareShopsBtn: 'Compare Shops & Buy',
+        shopsOffering: 'shops offering',
+        outOfStock: 'Out of Stock',
+        lowestPrice: 'Lowest Price',
+        inStock: 'in stock',
+        selectAddCart: 'Select & Add to Cart',
+        shopOffersTitle: 'Compare Partner Shop Offers',
+        deliveryFeeLabel: 'Delivery Fee',
+        subtotalLabel: 'Items Subtotal',
+        totalPayableLabel: 'Total Payable',
+        emptyCartTitle: 'Your cart is empty',
+        emptyCartSub: 'Compare local shop offers on smartphones and accessories to add items.',
+        browseProducts: 'Browse Products',
+        checkoutDetails: 'Delivery Information',
+        custName: 'Full Name *',
+        custPhone: 'Mobile Number (10 digits) *',
+        custAddress: 'Full Address & Landmark *',
+        paymentMethod: 'Select Payment Preference',
+        codOption: 'Cash on Delivery (COD)',
+        upiOption: 'UPI on Delivery (0% Fee)',
+        placeOrderBtn: 'Confirm Order',
+        orderSuccessTitle: 'Order Placed Successfully!',
+        orderSuccessDesc: 'Our team is confirming stock & price with the selected partner shop and will contact you shortly.',
+        confirmWhatsApp: 'Confirm on WhatsApp',
+        copyOrderId: 'Copy ID',
+        kpiOrders: 'Total Orders',
+        kpiGmv: 'Total GMV',
+        kpiCommission: 'Est. Commission',
+        kpiShops: 'Active Partner Shops'
+      }
+    };
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    }
+
+    /* ===========================================================
+       2. INITIAL DEMO DATA (Shops, 10 Products, 3 Sample Orders)
+       =========================================================== */
+    function getDefaultState() {
+      return {
+        lang: 'bn',
+        viewMode: 'store',
+        adminTab: 'orders',
+        selectedPincode: '733134',
+        searchQuery: '',
+        activeCategory: 'all',
+        activeBrand: 'all',
+        sortBy: 'popular',
+        cart: [],
+        orderCounter: 1004,
+        partnerLeads: [],
+        shops: [
+          {
+            id: 'shop_roy',
+            name: 'Roy Mobile World',
+            areaBn: 'রায়গঞ্জ (মোহনবাটি)',
+            areaEn: 'Raiganj (Mohanbati)',
+            pincode: '733134',
+            rating: 4.8,
+            phone: '9800112233',
+            commissionTier: '1.2% Phone / 4% Acc.',
+            active: true,
+            etaBn: '২–৬ ঘণ্টা (রায়গঞ্জ)',
+            etaEn: '2–6 hrs (Raiganj)'
+          },
+          {
+            id: 'shop_nb',
+            name: 'North Bengal Telecom',
+            areaBn: 'রায়গঞ্জ (স্টেশন রোড)',
+            areaEn: 'Raiganj (Station Rd)',
+            pincode: '733134',
+            rating: 4.7,
+            phone: '9800445566',
+            commissionTier: '1.2% Phone / 4% Acc.',
+            active: true,
+            etaBn: '৪–৮ ঘণ্টা (রায়গঞ্জ)',
+            etaEn: '4–8 hrs (Raiganj)'
+          },
+          {
+            id: 'shop_ganesh',
+            name: 'Shree Ganesh Mobile',
+            areaBn: 'কালিয়াগঞ্জ (বাজার পাড়া)',
+            areaEn: 'Kaliyaganj (Bazar Para)',
+            pincode: '733129',
+            rating: 4.6,
+            phone: '9733221100',
+            commissionTier: '1.2% Phone / 4% Acc.',
+            active: true,
+            etaBn: '২৪ ঘণ্টার মধ্যে',
+            etaEn: 'Within 24 hrs'
+          },
+          {
+            id: 'shop_maatara',
+            name: 'Maa Tara Electronics',
+            areaBn: 'হেমতাবাদ (বাস স্ট্যান্ড)',
+            areaEn: 'Hemtabad (Bus Stand)',
+            pincode: '733130',
+            rating: 4.5,
+            phone: '9733889900',
+            commissionTier: '1.2% Phone / 4% Acc.',
+            active: true,
+            etaBn: '১২–২৪ ঘণ্টা',
+            etaEn: '12–24 hrs'
+          },
+          {
+            id: 'shop_dinajpur',
+            name: 'Dinajpur Digital Hub',
+            areaBn: 'ইসলামপুর (চৌরঙ্গী)',
+            areaEn: 'Islampur (Chowrangi)',
+            pincode: '733202',
+            rating: 4.6,
+            phone: '9832005544',
+            commissionTier: '1.2% Phone / 3.5% Acc.',
+            active: true,
+            etaBn: '২৪–৪৮ ঘণ্টা',
+            etaEn: '24–48 hrs'
+          }
+        ],
+        products: [
+          {
+            id: 'p_m35',
+            name: 'Samsung Galaxy M35 5G',
+            brand: 'Samsung',
+            category: 'smartphones',
+            specs: '6GB RAM • 128GB • 6000mAh • 120Hz sAMOLED',
+            warrantyBn: '১ বছরের Samsung ইন্ডিয়া ওয়ারেন্টি (GST বিলসহ)',
+            warrantyEn: '1 Year Samsung India Warranty (with GST Bill)',
+            svgType: 'phone_samsung',
+            accent: '#1E3A8A',
+            offers: [
+              { shopId: 'shop_roy', price: 14999, stock: 6 },
+              { shopId: 'shop_nb', price: 15299, stock: 4 },
+              { shopId: 'shop_ganesh', price: 15150, stock: 3 },
+              { shopId: 'shop_maatara', price: 15400, stock: 2 }
+            ]
+          },
+          {
+            id: 'p_note14',
+            name: 'Redmi Note 14 5G',
+            brand: 'Xiaomi/Redmi',
+            category: 'smartphones',
+            specs: '8GB RAM • 128GB • 50MP OIS • 45W Fast Charge',
+            warrantyBn: '১ বছরের Xiaomi অফিসিয়াল ওয়ারেন্টি',
+            warrantyEn: '1 Year Official Xiaomi Warranty',
+            svgType: 'phone_redmi',
+            accent: '#087F5B',
+            offers: [
+              { shopId: 'shop_nb', price: 17499, stock: 5 },
+              { shopId: 'shop_roy', price: 17699, stock: 7 },
+              { shopId: 'shop_dinajpur', price: 17590, stock: 3 }
+            ]
+          },
+          {
+            id: 'p_vivot3',
+            name: 'Vivo T3 5G',
+            brand: 'Vivo',
+            category: 'smartphones',
+            specs: '8GB RAM • 128GB • Dimensity 7200 • Sony IMX882',
+            warrantyBn: '১ বছরের Vivo ইন্ডিয়া ওয়ারেন্টি',
+            warrantyEn: '1 Year Vivo India Warranty',
+            svgType: 'phone_vivo',
+            accent: '#0284C7',
+            offers: [
+              { shopId: 'shop_ganesh', price: 18499, stock: 4 },
+              { shopId: 'shop_roy', price: 18799, stock: 5 },
+              { shopId: 'shop_maatara', price: 18650, stock: 2 }
+            ]
+          },
+          {
+            id: 'p_narzo70',
+            name: 'Realme Narzo 70 Pro 5G',
+            brand: 'Realme',
+            category: 'smartphones',
+            specs: '8GB RAM • 256GB • 67W SuperVOOC • Glass Design',
+            warrantyBn: '১ বছরের Realme ব্র্যান্ড ওয়ারেন্টি',
+            warrantyEn: '1 Year Realme Brand Warranty',
+            svgType: 'phone_realme',
+            accent: '#0F766E',
+            offers: [
+              { shopId: 'shop_roy', price: 18999, stock: 3 },
+              { shopId: 'shop_nb', price: 19250, stock: 4 },
+              { shopId: 'shop_dinajpur', price: 19100, stock: 2 }
+            ]
+          },
+          {
+            id: 'p_motog85',
+            name: 'Motorola G85 5G',
+            brand: 'Motorola',
+            category: 'smartphones',
+            specs: '8GB RAM • 128GB • 3D Curved pOLED • 50MP OIS',
+            warrantyBn: '১ বছরের Motorola ইন্ডিয়া ওয়ারেন্টি',
+            warrantyEn: '1 Year Motorola India Warranty',
+            svgType: 'phone_moto',
+            accent: '#4338CA',
+            offers: [
+              { shopId: 'shop_nb', price: 16999, stock: 4 },
+              { shopId: 'shop_roy', price: 17199, stock: 3 }
+            ]
+          },
+          {
+            id: 'p_iphone15',
+            name: 'Apple iPhone 15 (128GB)',
+            brand: 'Apple',
+            category: 'smartphones',
+            specs: '128GB • A16 Bionic • Dynamic Island • 48MP • USB-C',
+            warrantyBn: '১ বছরের Apple ইন্ডিয়া ওয়ারেন্টি (সিলপ্যাক)',
+            warrantyEn: '1 Year Apple India Warranty (Sealed Box)',
+            svgType: 'phone_iphone',
+            accent: '#1F2937',
+            offers: [
+              { shopId: 'shop_roy', price: 58999, stock: 2 },
+              { shopId: 'shop_nb', price: 59499, stock: 2 },
+              { shopId: 'shop_dinajpur', price: 59800, stock: 1 }
+            ]
+          },
+          {
+            id: 'p_boat141',
+            name: 'boAt Airdopes 141 TWS',
+            brand: 'boAt',
+            category: 'audio_power',
+            specs: '42H Playback • ENx Mic • ASAP Charge • IPX4',
+            warrantyBn: '১ বছরের boAt রিপ্লেসমেন্ট ওয়ারেন্টি',
+            warrantyEn: '1 Year boAt Brand Warranty',
+            svgType: 'earbuds',
+            accent: '#111827',
+            offers: [
+              { shopId: 'shop_maatara', price: 1099, stock: 12 },
+              { shopId: 'shop_roy', price: 1149, stock: 15 },
+              { shopId: 'shop_ganesh', price: 1120, stock: 8 }
+            ]
+          },
+          {
+            id: 'p_mipb',
+            name: 'Mi 20000mAh Power Bank 3i',
+            brand: 'Xiaomi/Redmi',
+            category: 'audio_power',
+            specs: '20000mAh Li-Polymer • 18W Fast Charge • Triple Port',
+            warrantyBn: '৬ মাসের Xiaomi ইন্ডিয়া ওয়ারেন্টি',
+            warrantyEn: '6 Months Xiaomi India Warranty',
+            svgType: 'powerbank',
+            accent: '#1E293B',
+            offers: [
+              { shopId: 'shop_nb', price: 1999, stock: 9 },
+              { shopId: 'shop_roy', price: 2049, stock: 7 },
+              { shopId: 'shop_maatara', price: 2099, stock: 5 }
+            ]
+          },
+          {
+            id: 'p_noise5',
+            name: 'Noise ColorFit Pro 5',
+            brand: 'Noise',
+            category: 'gadgets',
+            specs: '1.85" AMOLED • BT Calling • SOS • 7 Days Battery',
+            warrantyBn: '১ বছরের Noise অফিসিয়াল ওয়ারেন্টি',
+            warrantyEn: '1 Year Official Noise Warranty',
+            svgType: 'smartwatch',
+            accent: '#087F5B',
+            offers: [
+              { shopId: 'shop_roy', price: 3299, stock: 6 },
+              { shopId: 'shop_ganesh', price: 3399, stock: 4 },
+              { shopId: 'shop_nb', price: 3350, stock: 5 }
+            ]
+          },
+          {
+            id: 'p_charger33',
+            name: 'Original 33W Fast Charger Combo',
+            brand: 'Xiaomi/Redmi',
+            category: 'accessories',
+            specs: '33W SonicCharge • BIS Certified • Type-C Cable Included',
+            warrantyBn: '৬ মাসের ব্র্যান্ড ওয়ারেন্টি',
+            warrantyEn: '6 Months Brand Warranty',
+            svgType: 'charger',
+            accent: '#047857',
+            offers: [
+              { shopId: 'shop_maatara', price: 899, stock: 14 },
+              { shopId: 'shop_roy', price: 949, stock: 18 },
+              { shopId: 'shop_nb', price: 920, stock: 10 },
+              { shopId: 'shop_ganesh', price: 930, stock: 9 }
+            ]
+          }
+        ],
+        orders: [
+          {
+            id: 'MB-2026-1001',
+            createdAt: '2026-11-27 11:20 AM',
+            customerName: 'অরিজিৎ সরকার',
+            customerPhone: '9832114455',
+            address: 'উকিলপাড়া, রায়গঞ্জ, উত্তর দিনাজপুর',
+            pincode: '733134',
+            zoneName: 'Raiganj',
+            paymentMethod: 'COD',
+            deliveryFee: 30,
+            status: 'Delivered',
+            items: [
+              {
+                productId: 'p_m35',
+                productName: 'Samsung Galaxy M35 5G',
+                category: 'smartphones',
+                shopId: 'shop_roy',
+                shopName: 'Roy Mobile World',
+                price: 14999,
+                qty: 1
+              }
+            ]
+          },
+          {
+            id: 'MB-2026-1002',
+            createdAt: '2026-11-28 03:45 PM',
+            customerName: 'প্রিয়াঙ্কা দাস',
+            customerPhone: '9733667788',
+            address: 'কলেজ মোড়, কালিয়াগঞ্জ',
+            pincode: '733129',
+            zoneName: 'Kaliyaganj',
+            paymentMethod: 'UPI on Delivery',
+            deliveryFee: 60,
+            status: 'Out for Delivery',
+            items: [
+              {
+                productId: 'p_vivot3',
+                productName: 'Vivo T3 5G',
+                category: 'smartphones',
+                shopId: 'shop_ganesh',
+                shopName: 'Shree Ganesh Mobile',
+                price: 18499,
+                qty: 1
+              },
+              {
+                productId: 'p_boat141',
+                productName: 'boAt Airdopes 141 TWS',
+                category: 'audio_power',
+                shopId: 'shop_ganesh',
+                shopName: 'Shree Ganesh Mobile',
+                price: 1120,
+                qty: 1
+              }
+            ]
+          },
+          {
+            id: 'MB-2026-1003',
+            createdAt: '2026-11-29 10:15 AM',
+            customerName: 'সুমিত বর্মণ',
+            customerPhone: '9800991122',
+            address: 'বাস স্ট্যান্ড রোড, হেমতাবাদ',
+            pincode: '733130',
+            zoneName: 'Hemtabad',
+            paymentMethod: 'COD',
+            deliveryFee: 50,
+            status: 'Stock Verified',
+            items: [
+              {
+                productId: 'p_noise5',
+                productName: 'Noise ColorFit Pro 5',
+                category: 'gadgets',
+                shopId: 'shop_roy',
+                shopName: 'Roy Mobile World',
+                price: 3299,
+                qty: 1
+              },
+              {
+                productId: 'p_charger33',
+                productName: 'Original 33W Fast Charger Combo',
+                category: 'accessories',
+                shopId: 'shop_maatara',
+                shopName: 'Maa Tara Electronics',
+                price: 899,
+                qty: 1
+              }
+            ]
+          }
+        ]
+      };
+    }
+
+    /* ===========================================================
+       3. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+       =========================================================== */
+    let state = loadState();
+    let lastPlacedOrderId = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.products) && Array.isArray(parsed.shops)) {
+            return Object.assign(getDefaultState(), parsed);
+          }
+        }
+      } catch (err) {
+        console.error('Failed to read localStorage:', err);
+      }
+      return getDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Failed to save localStorage:', err);
+      }
+    }
+
+    /* ===========================================================
+       4. CUSTOM CRISP VECTOR SVG ILLUSTRATIONS FOR ALL PRODUCTS
+       =========================================================== */
+    function getProductSVG(svgType, accent = '#087F5B') {
+      const commonBg = `<defs>
+        <linearGradient id="g_${svgType}_${accent.replace('#','')}" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${accent}" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#123B32" stop-opacity="0.95"/>
+        </linearGradient>
+      </defs>`;
+      const grad = `url(#g_${svgType}_${accent.replace('#','')})`;
+
+      if (svgType === 'phone_samsung') {
+        return `<svg viewBox="0 0 180 140" class="w-full h-full">
+          ${commonBg}
+          <rect x="54" y="10" width="72" height="120" rx="13" fill="${grad}" stroke="#0F172A" stroke-width="2.5"/>
+          <rect x="60" y="16" width="60" height="108" rx="9" fill="white" fill-opacity="0.08"/>
+          <circle cx="72" cy="30" r="6.5" fill="#0B1320" stroke="#94A3B8" stroke-width="1.5"/>
+          <circle cx="72" cy="30" r="2.5" fill="#38BDF8" fill-opacity="0.6"/>
+          <circle cx="72" cy="48" r="6.5" fill="#0B1320" stroke="#94A3B8" stroke-width="1.5"/>
+          <circle cx="72" cy="48" r="2.5" fill="#38BDF8" fill-opacity="0.6"/>
+          <circle cx="72" cy="66" r="6.5" fill="#0B1320" stroke="#94A3B8" stroke-width="1.5"/>
+          <circle cx="85" cy="39" r="2.6" fill="#FEF08A"/>
+          <text x="90" y="108" text-anchor="middle" fill="white" fill-opacity="0.7" font-size="8" font-weight="700" font-family="sans-serif">SAMSUNG</text>
+        </svg>`;
+      }
+      if (svgType === 'phone_redmi') {
+        return `<svg viewBox="0 0 180 140" class="w-full h-full">
+          ${commonBg}
+          <rect x="54" y="10" width="72" height="120" rx="12" fill="${grad}" stroke="#0F172A" stroke-width="2.5"/>
+          <rect x="62" y="18" width="36" height="36" rx="8" fill="#0F172A" fill-opacity="0.55" stroke="white" stroke-opacity="0.25"/>
+          <circle cx="73" cy="29" r="5.5" fill="#020617" stroke="#A7F3D0" stroke-width="1.2"/>
+          <circle cx="88" cy="29" r="5.5" fill="#020617" stroke="#A7F3D0" stroke-width="1.2"/>
+          <circle cx="73" cy="44" r="4.5" fill="#020617" stroke="#A7F3D0" stroke-width="1.2"/>
+          <circle cx="88" cy="44" r="2.5" fill="#FDE047"/>
+          <text x="90" y="112" text-anchor="middle" fill="white" fill-opacity="0.8" font-size="8.5" font-weight="700" font-family="sans-serif">Redmi 5G</text>
+        </svg>`;
+      }
+      if (svgType === 'phone_vivo') {
+        return `<svg viewBox="0 0 180 140" class="w-full h-full">
+          ${commonBg}
+          <rect x="54" y="10" width="72" height="120" rx="13" fill="${grad}" stroke="#0F172A" stroke-width="2.5"/>
+          <rect x="63" y="18" width="28" height="52" rx="10" fill="#082F49" stroke="#7DD3FC" stroke-width="1.2"/>
+          <circle cx="77" cy="31" r="6.5" fill="#020617" stroke="#BAE6FD" stroke-width="1.2"/>
+          <circle cx="77" cy="49" r="6.5" fill="#020617" stroke="#BAE6FD" stroke-width="1.2"/>
+          <circle cx="77" cy="63" r="3" fill="#FEF08A"/>
+          <text x="90" y="110" text-anchor="middle" fill="white" fill-opacity="0.8" font-size="9" font-weight="700" font-family="sans-serif">vivo T3</text>
+        </svg>`;
+      }
+      if (svgType === 'phone_realme') {
+        return `<svg viewBox="0 0 180 140" class="w-full h-full">
+          ${commonBg}
+          <rect x="54" y="10" width="72" height="120" rx="13" fill="${grad}" stroke="#0F172A" stroke-width="2.5"/>
+          <line x1="54" y1="68" x2="126" y2="68" stroke="white" stroke-opacity="0.22" stroke-width="1.2"/>
+          <circle cx="90" cy="42" r="21" fill="#0B1320" stroke="#5EEAD4" stroke-width="2"/>
+          <circle cx="82" cy="37" r="5" fill="#1E293B" stroke="#99F6E4" stroke-width="1"/>
+          <circle cx="98" cy="37" r="5" fill="#1E293B" stroke="#99F6E4" stroke-width="1"/>
+          <circle cx="82" cy="50" r="4.5" fill="#1E293B" stroke="#99F6E4" stroke-width="1"/>
+          <circle cx="98" cy="50" r="2.5" fill="#FDE047"/>
+          <text x="90" y="112" text-anchor="middle" fill="white" fill-opacity="0.8" font-size="8.5" font-weight="700" font-family="sans-serif">narzo</text>
+        </svg>`;
+      }
+      if (svgType === 'phone_moto') {
+        return `<svg viewBox="0 0 180 140" class="w-full h-full">
+          ${commonBg}
+          <rect x="54" y="10" width="72" height="120" rx="14" fill="${grad}" stroke="#0F172A" stroke-width="2.5"/>
+          <rect x="62" y="18" width="26" height="44" rx="8" fill="#1E1B4B" stroke="#A5B4FC" stroke-width="1.2"/>
+          <circle cx="75" cy="30" r="6" fill="#020617" stroke="#C7D2FE" stroke-width="1.2"/>
+          <circle cx="75" cy="48" r="6" fill="#020617" stroke="#C7D2FE" stroke-width="1.2"/>
+          <circle cx="90" cy="74" r="10" fill="white" fill-opacity="0.16"/>
+          <text x="90" y="78" text-anchor="middle" fill="white" font-size="11" font-weight="800" font-family="sans-serif">M</text>
+          <text x="90" y="112" text-anchor="middle" fill="white" fill-opacity="0.75" font-size="8" font-weight="700" font-family="sans-serif">moto g85</text>
+        </svg>`;
+      }
+      if (svgType === 'phone_iphone') {
+        return `<svg viewBox="0 0 180 140" class="w-full h-full">
+          ${commonBg}
+          <rect x="54" y="10" width="72" height="120" rx="16" fill="#1F2937" stroke="#111827" stroke-width="2.5"/>
+          <rect x="61" y="17" width="31" height="31" rx="9" fill="#374151" stroke="#6B7280" stroke-width="1.2"/>
+          <circle cx="70" cy="26" r="6" fill="#030712" stroke="#9CA3AF" stroke-width="1.3"/>
+          <circle cx="83" cy="39" r="6" fill="#030712" stroke="#9CA3AF" stroke-width="1.3"/>
+          <circle cx="83" cy="25" r="2.5" fill="#FEF3C7"/>
+          <circle cx="90" cy="74" r="8" fill="white" fill-opacity="0.22"/>
+          <text x="90" y="112" text-anchor="middle" fill="white" fill-opacity="0.75" font-size="8" font-weight="700" font-family="sans-serif">iPhone 15</text>
+        </svg>`;
+      }
+      if (svgType === 'earbuds') {
+        return `<svg viewBox="0 0 180 140" class="w-full h-full">
+          <rect x="46" y="42" width="88" height="76" rx="22" fill="#111827" stroke="#087F5B" stroke-width="2.5"/>
+          <path d="M46 66 Q90 74 134 66" fill="none" stroke="#374151" stroke-width="2"/>
+          <circle cx="90" cy="83" r="3" fill="#34D399"/>
+          <!-- Left & Right Earbuds peeking -->
+          <rect x="64" y="22" width="14" height="30" rx="7" fill="#1F2937" stroke="#34D399" stroke-width="1.5"/>
+          <circle cx="71" cy="28" r="8" fill="#0F172A" stroke="#34D399" stroke-width="1.5"/>
+          <rect x="102" y="22" width="14" height="30" rx="7" fill="#1F2937" stroke="#34D399" stroke-width="1.5"/>
+          <circle cx="109" cy="28" r="8" fill="#0F172A" stroke="#34D399" stroke-width="1.5"/>
+          <text x="90" y="104" text-anchor="middle" fill="#D1FAE5" font-size="8.5" font-weight="700" font-family="sans-serif">boAt TWS</text>
+        </svg>`;
+      }
+      if (svgType === 'powerbank') {
+        return `<svg viewBox="0 0 180 140" class="w-full h-full">
+          <rect x="52" y="16" width="76" height="108" rx="12" fill="#1E293B" stroke="#0F172A" stroke-width="2.5"/>
+          <rect x="62" y="22" width="18" height="6" rx="2" fill="#94A3B8"/>
+          <rect x="86" y="22" width="14" height="6" rx="2" fill="#38BDF8"/>
+          <circle cx="112" cy="25" r="2.2" fill="#34D399"/>
+          <circle cx="118" cy="25" r="2.2" fill="#34D399"/>
+          <path d="M92 52 L82 72 L91 72 L87 90 L100 68 L91 68 Z" fill="#34D399"/>
+          <text x="90" y="109" text-anchor="middle" fill="#E2E8F0" font-size="9" font-weight="800" font-family="sans-serif">20000mAh</text>
+        </svg>`;
+      }
+      if (svgType === 'smartwatch') {
+        return `<svg viewBox="0 0 180 140" class="w-full h-full">
+          <rect x="74" y="8" width="32" height="124" rx="8" fill="#123B32"/>
+          <rect x="56" y="34" width="68" height="72" rx="18" fill="#0F172A" stroke="#087F5B" stroke-width="3"/>
+          <rect x="124" y="56" width="6" height="16" rx="3" fill="#087F5B"/>
+          <rect x="63" y="41" width="54" height="58" rx="12" fill="#1E293B"/>
+          <text x="90" y="68" text-anchor="middle" fill="#34D399" font-size="15" font-weight="800" font-family="sans-serif">10:09</text>
+          <text x="90" y="84" text-anchor="middle" fill="#94A3B8" font-size="7.5" font-weight="600" font-family="sans-serif">8,420 STEPS</text>
+        </svg>`;
+      }
+      if (svgType === 'charger') {
+        return `<svg viewBox="0 0 180 140" class="w-full h-full">
+          <rect x="68" y="14" width="8" height="22" rx="3" fill="#94A3B8"/>
+          <rect x="104" y="14" width="8" height="22" rx="3" fill="#94A3B8"/>
+          <rect x="54" y="34" width="72" height="72" rx="14" fill="#FFFFFF" stroke="#087F5B" stroke-width="2.5"/>
+          <path d="M92 48 L82 68 L91 68 L87 86 L100 64 L91 64 Z" fill="#087F5B"/>
+          <path d="M90 106 L90 124 Q90 132 104 132 L126 132" fill="none" stroke="#123B32" stroke-width="4" stroke-linecap="round"/>
+          <text x="90" y="99" text-anchor="middle" fill="#123B32" font-size="8.5" font-weight="800" font-family="sans-serif">33W FAST</text>
+        </svg>`;
+      }
+      // Generic fallback smartphone illustration for newly added products
+      return `<svg viewBox="0 0 180 140" class="w-full h-full">
+        ${commonBg}
+        <rect x="54" y="10" width="72" height="120" rx="14" fill="${grad}" stroke="#123B32" stroke-width="2.5"/>
+        <circle cx="74" cy="30" r="6" fill="#0F172A" stroke="#A7F3D0" stroke-width="1.2"/>
+        <circle cx="74" cy="46" r="6" fill="#0F172A" stroke="#A7F3D0" stroke-width="1.2"/>
+        <text x="90" y="108" text-anchor="middle" fill="white" font-size="8.5" font-weight="700" font-family="sans-serif">MobiBazar</text>
+      </svg>`;
+    }
+
+    /* ===========================================================
+       5. HELPER FUNCTIONS (Pricing, Zones, Shops, Commission)
+       =========================================================== */
+    function formatINR(num) {
+      return '₹' + Number(num || 0).toLocaleString('en-IN');
+    }
+
+    function getSelectedZone() {
+      return SERVICE_ZONES.find(z => z.pincode === state.selectedPincode) || SERVICE_ZONES[0];
+    }
+
+    function getShopById(shopId) {
+      return state.shops.find(s => s.id === shopId);
+    }
+
+    // Returns only active shops' offers for a product, sorted lowest price first
+    function getActiveOffers(product) {
+      return product.offers
+        .map(o => ({ ...o, shop: getShopById(o.shopId) }))
+        .filter(o => o.shop && o.shop.active)
+        .sort((a, b) => a.price - b.price);
+    }
+
+    function getLowestAvailablePrice(product) {
+      const offers = getActiveOffers(product).filter(o => o.stock > 0);
+      if (offers.length > 0) return offers[0].price;
+      const anyActive = getActiveOffers(product);
+      return anyActive.length > 0 ? anyActive[0].price : 0;
+    }
+
+    function calculateOrderSubtotal(order) {
+      return order.items.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    }
+
+    function calculateOrderCommission(order) {
+      if (order.status === 'Cancelled') return 0;
+      return Math.round(order.items.reduce((sum, item) => {
+        const rate = COMMISSION_RATES[item.category] || 0.02;
+        return sum + (item.price * item.qty * rate);
+      }, 0));
+    }
+
+    function getCategoryLabel(cat) {
+      const map = {
+        all: t('catAll'),
+        smartphones: t('catSmartphones'),
+        accessories: t('catAccessories'),
+        audio_power: t('catAudioPower'),
+        gadgets: t('catGadgets')
+      };
+      return map[cat] || cat;
+    }
+
+    function getStatusLabel(statusKey) {
+      const found = ORDER_STATUSES.find(s => s.key === statusKey);
+      if (!found) return statusKey;
+      return state.lang === 'bn' ? found.bn : found.en;
+    }
+
+    function getStatusBadgeClass(statusKey) {
+      switch (statusKey) {
+        case 'Delivered': return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        case 'Out for Delivery': return 'bg-blue-100 text-blue-800 border-blue-200';
+        case 'Ready for Pickup': return 'bg-indigo-100 text-indigo-800 border-indigo-200';
+        case 'Stock Verified': return 'bg-amber-100 text-amber-800 border-amber-200';
+        case 'Cancelled': return 'bg-red-100 text-red-700 border-red-200';
+        default: return 'bg-gray-100 text-gray-800 border-gray-200';
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-red-600 text-white'
+        : type === 'info'
+          ? 'bg-brand-dark text-white'
+          : 'bg-brand text-white';
+
+      toast.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center justify-between gap-2 pointer-events-auto animate-fade`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3000);
+    }
+
+    function copyTextFallback(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(state.lang === 'bn' ? `কপি হয়েছে: ${text}` : `Copied: ${text}`);
+      } catch (e) {
+        showToast(text, 'info');
+      }
+    }
+
+    /* ===========================================================
+       6. MASTER RENDERING ENGINE
+       =========================================================== */
+    function renderAll() {
+      applyLanguageText();
+      renderHeaderState();
+
+      if (state.viewMode === 'store') {
+        document.getElementById('storeView').classList.remove('hidden');
+        document.getElementById('adminView').classList.add('hidden');
+        renderHeroAreaInfo();
+        renderCategoryAndBrandFilters();
+        renderProductGrid();
+      } else {
+        document.getElementById('storeView').classList.add('hidden');
+        document.getElementById('adminView').classList.remove('hidden');
+        renderAdminDashboard();
+      }
+    }
+
+    function applyLanguageText() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+      document.getElementById('langBadgeText').textContent = state.lang === 'bn' ? 'EN' : 'বাংলা';
+      document.getElementById('searchInputDesktop').placeholder = t('searchPlaceholder');
+      document.getElementById('searchInputMobile').placeholder = t('searchPlaceholder');
+    }
+
+    function renderHeaderState() {
+      const zone = getSelectedZone();
+      const zoneName = state.lang === 'bn' ? zone.nameBn : zone.nameEn;
+      document.getElementById('headerAreaText').textContent = `${zoneName} (${zone.pincode})`;
+
+      const totalQty = state.cart.reduce((s, item) => s + item.qty, 0);
+      document.getElementById('cartCountBadge').textContent = totalQty;
+
+      const isStore = state.viewMode === 'store';
+      document.getElementById('headerLocationBtn').classList.toggle('hidden', !isStore);
+      document.getElementById('desktopSearchWrap').classList.toggle('md:flex', isStore);
+      document.getElementById('desktopSearchWrap').classList.toggle('hidden', !isStore);
+      document.getElementById('mobileSearchWrap').classList.toggle('hidden', !isStore);
+      document.getElementById('headerCartBtn').classList.toggle('hidden', !isStore);
+      document.getElementById('headerTrackBtn').classList.toggle('hidden', !isStore);
+
+      document.getElementById('modeSwitchLabel').textContent = isStore
+        ? (state.lang === 'bn' ? 'Admin প্যানেল' : 'Admin')
+        : (state.lang === 'bn' ? 'স্টোর দেখুন' : 'Storefront');
+    }
+
+    function renderHeroAreaInfo() {
+      const zone = getSelectedZone();
+      const zoneName = state.lang === 'bn' ? zone.nameBn : zone.nameEn;
+      const sla = state.lang === 'bn' ? zone.slaBn : zone.slaEn;
+      const feeText = formatINR(zone.fee);
+
+      document.getElementById('heroDeliveryNotice').textContent = state.lang === 'bn'
+        ? `${zoneName} (${zone.pincode}): ${sla} • ডেলিভারি চার্জ ${feeText}`
+        : `${zoneName} (${zone.pincode}): ${sla} • Delivery ${feeText}`;
+
+      const activeShopCount = state.shops.filter(s => s.active).length;
+      document.getElementById('heroShopCount').textContent = state.lang === 'bn'
+        ? `${activeShopCount}টি যাচাইকৃত পার্টনার দোকান সক্রিয়`
+        : `${activeShopCount} Verified Partner Shops Active`;
+    }
+
+    function renderCategoryAndBrandFilters() {
+      const categories = ['all', 'smartphones', 'accessories', 'audio_power', 'gadgets'];
+      const chipWrap = document.getElementById('categoryChips');
+      chipWrap.innerHTML = categories.map(cat => {
+        const active = state.activeCategory === cat;
+        const cls = active
+          ? 'bg-brand text-white border-brand shadow-sm'
+          : 'bg-white text-brand-dark border-brand-border hover:bg-brand-mint';
+        return `<button onclick="selectCategory('${cat}')" class="px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${cls}">${getCategoryLabel(cat)}</button>`;
+      }).join('');
+
+      // Populate unique brands dynamically
+      const brands = [...new Set(state.products.map(p => p.brand))].sort();
+      const brandSel = document.getElementById('brandFilter');
+      brandSel.innerHTML = `<option value="all">${t('allBrands')}</option>` +
+        brands.map(b => `<option value="${b}" ${state.activeBrand === b ? 'selected' : ''}>${b}</option>`).join('');
+
+      const sortSel = document.getElementById('sortFilter');
+      sortSel.innerHTML = `
+        <option value="popular" ${state.sortBy === 'popular' ? 'selected' : ''}>${t('sortPopular')}</option>
+        <option value="price_asc" ${state.sortBy === 'price_asc' ? 'selected' : ''}>${t('sortLowHigh')}</option>
+        <option value="price_desc" ${state.sortBy === 'price_desc' ? 'selected' : ''}>${t('sortHighLow')}</option>
+      `;
+
+      const hasFilters = state.activeCategory !== 'all' || state.activeBrand !== 'all' || state.searchQuery.trim() !== '';
+      document.getElementById('clearFiltersBtn').classList.toggle('hidden', !hasFilters);
+    }
+
+    function renderProductGrid() {
+      let filtered = state.products.filter(p => {
+        if (state.activeCategory !== 'all' && p.category !== state.activeCategory) return false;
+        if (state.activeBrand !== 'all' && p.brand !== state.activeBrand) return false;
+        if (state.searchQuery.trim() !== '') {
+          const q = state.searchQuery.toLowerCase();
+          const match = p.name.toLowerCase().includes(q) ||
+                        p.brand.toLowerCase().includes(q) ||
+                        p.specs.toLowerCase().includes(q) ||
+                        p.category.toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        return true;
+      });
+
+      if (state.sortBy === 'price_asc') {
+        filtered.sort((a, b) => getLowestAvailablePrice(a) - getLowestAvailablePrice(b));
+      } else if (state.sortBy === 'price_desc') {
+        filtered.sort((a, b) => getLowestAvailablePrice(b) - getLowestAvailablePrice(a));
+      }
+
+      document.getElementById('productCountPill').textContent = filtered.length;
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyCatalogState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(p => {
+        const activeOffers = getActiveOffers(p);
+        const inStockOffers = activeOffers.filter(o => o.stock > 0);
+        const lowestPrice = inStockOffers.length ? inStockOffers[0].price : (activeOffers[0]?.price || 0);
+        const highestPrice = activeOffers.length ? activeOffers[activeOffers.length - 1].price : lowestPrice;
+        const saving = highestPrice - lowestPrice;
+
+        return `
+          <div onclick="openProductModal('${p.id}')" class="bg-white border border-brand-border rounded-2xl overflow-hidden shadow-card hover:shadow-soft hover:border-brand/50 transition-all cursor-pointer flex flex-col group">
+            <!-- SVG Product Visual -->
+            <div class="relative bg-gradient-to-b from-brand-canvas to-white p-4 h-44 flex items-center justify-center border-b border-brand-border/60">
+              <div class="w-40 h-32 group-hover:scale-105 transition-transform duration-200">
+                ${getProductSVG(p.svgType, p.accent)}
+              </div>
+              <span class="absolute top-2.5 left-2.5 text-[10px] font-bold uppercase tracking-wider bg-white/90 text-brand-dark border border-brand-border px-2 py-0.5 rounded-lg">
+                ${p.brand}
+              </span>
+              ${inStockOffers.length > 0
+                ? `<span class="absolute top-2.5 right-2.5 text-[10px] font-bold bg-brand-mint text-brand border border-[#B7DDC9] px-2 py-0.5 rounded-lg">
+                    ${inStockOffers.length} ${t('shopsOffering')}
+                   </span>`
+                : `<span class="absolute top-2.5 right-2.5 text-[10px] font-bold bg-red-50 text-red-600 border border-red-200 px-2 py-0.5 rounded-lg">
+                    ${t('outOfStock')}
+                   </span>`
+              }
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="text-[11px] font-semibold text-brand-muted mb-0.5">${getCategoryLabel(p.category)}</div>
+                <h3 class="font-bold text-brand-dark text-sm sm:text-base leading-snug group-hover:text-brand transition-colors">${p.name}</h3>
+                <p class="text-xs text-brand-muted mt-1 line-clamp-2">${p.specs}</p>
+              </div>
+
+              <div class="pt-2 border-t border-brand-border/70 flex items-end justify-between gap-2">
+                <div>
+                  <div class="text-[10px] font-semibold text-brand-muted">${t('startsFrom')}</div>
+                  <div class="font-display font-extrabold text-lg text-brand-dark leading-tight">${formatINR(lowestPrice)}</div>
+                  ${saving > 0
+                    ? `<div class="text-[10px] font-semibold text-brand">${state.lang === 'bn' ? `সাশ্রয় ${formatINR(saving)} পর্যন্ত` : `Save up to ${formatINR(saving)}`}</div>`
+                    : ''
+                  }
+                </div>
+                <button class="px-3 py-2 bg-brand-mint group-hover:bg-brand text-brand-dark group-hover:text-white text-xs font-bold rounded-xl transition-colors shrink-0">
+                  ${t('compareShopsBtn')}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ===========================================================
+       7. STOREFRONT INTERACTIONS & MODALS
+       =========================================================== */
+    function toggleLanguage() {
+      state.lang = state.lang === 'bn' ? 'en' : 'bn';
+      saveState();
+      renderAll();
+      showToast(state.lang === 'bn' ? 'ভাষা বাংলায় পরিবর্তন করা হয়েছে' : 'Switched language to English', 'info');
+    }
+
+    function toggleViewMode() {
+      switchView(state.viewMode === 'store' ? 'admin' : 'store');
+    }
+
+    function switchView(mode) {
+      state.viewMode = mode;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      document.getElementById('searchInputDesktop').value = val;
+      document.getElementById('searchInputMobile').value = val;
+      renderCategoryAndBrandFilters();
+      renderProductGrid();
+    }
+
+    function selectCategory(cat) {
+      state.activeCategory = cat;
+      renderCategoryAndBrandFilters();
+      renderProductGrid();
+    }
+
+    function handleBrandFilter(brand) {
+      state.activeBrand = brand;
+      renderCategoryAndBrandFilters();
+      renderProductGrid();
+    }
+
+    function handleSortFilter(sort) {
+      state.sortBy = sort;
+      renderProductGrid();
+    }
+
+    function clearAllFilters() {
+      state.activeCategory = 'all';
+      state.activeBrand = 'all';
+      state.searchQuery = '';
+      document.getElementById('searchInputDesktop').value = '';
+      document.getElementById('searchInputMobile').value = '';
+      renderCategoryAndBrandFilters();
+      renderProductGrid();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      // Only unlock body scroll if no other modal is open
+      const anyOpen = ['pincodeModal', 'productModal', 'cartDrawer', 'trackModal', 'partnerModal', 'addProductModal', 'confirmModal']
+        .some(mid => !document.getElementById(mid).classList.contains('hidden'));
+      if (!anyOpen) document.body.style.overflow = '';
+    }
+
+    // Close modals on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['confirmModal', 'addProductModal', 'partnerModal', 'trackModal', 'cartDrawer', 'productModal', 'pincodeModal']
+          .forEach(id => closeModal(id));
+      }
+    });
+
+    /* --- PINCODE SERVICEABILITY MODAL --- */
+    function openPincodeModal() {
+      const container = document.getElementById('zonesListContainer');
+      document.getElementById('modalPincodeStatus').classList.add('hidden');
+      document.getElementById('modalPincodeInput').value = '';
+
+      container.innerHTML = SERVICE_ZONES.map(z => {
+        const selected = z.pincode === state.selectedPincode;
+        return `
+          <button onclick="selectServiceZone('${z.pincode}')" class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${selected ? 'bg-brand-mint border-brand ring-1 ring-brand' : 'bg-white border-brand-border hover:bg-brand-canvas'}">
+            <div>
+              <div class="font-bold text-sm text-brand-dark flex items-center gap-2">
+                <span>${state.lang === 'bn' ? z.nameBn : z.nameEn}</span>
+                <span class="font-mono text-xs bg-white px-2 py-0.5 rounded-md border border-brand-border">${z.pincode}</span>
+              </div>
+              <div class="text-xs text-brand-muted mt-0.5">
+                ${state.lang === 'bn' ? z.slaBn : z.slaEn} • ${state.lang === 'bn' ? z.distanceBn : z.distanceEn}
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-display font-extrabold text-sm text-brand">${formatINR(z.fee)}</div>
+              <div class="text-[10px] font-semibold text-brand-muted">${selected ? (state.lang === 'bn' ? 'নির্বাচিত ✓' : 'Selected ✓') : (state.lang === 'bn' ? 'নির্বাচন করুন' : 'Select')}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      openModal('pincodeModal');
+    }
+
+    function selectServiceZone(pincode) {
+      state.selectedPincode = pincode;
+      saveState();
+      renderAll();
+      closeModal('pincodeModal');
+      const z = getSelectedZone();
+      showToast(state.lang === 'bn'
+        ? `ডেলিভারি এলাকা: ${z.nameBn} (${z.pincode}) • চার্জ ${formatINR(z.fee)}`
+        : `Delivery area set to ${z.nameEn} (${z.pincode}) • Fee ${formatINR(z.fee)}`);
+    }
+
+    function checkModalPincode() {
+      const val = document.getElementById('modalPincodeInput').value.trim();
+      const statusBox = document.getElementById('modalPincodeStatus');
+      const found = SERVICE_ZONES.find(z => z.pincode === val);
+      statusBox.classList.remove('hidden');
+
+      if (found) {
+        statusBox.className = 'text-xs p-3 rounded-xl font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+        statusBox.textContent = state.lang === 'bn'
+          ? `দারুণ! ${found.nameBn} (${found.pincode})-এ সার্ভিস চালু আছে। চার্জ ${formatINR(found.fee)} (${found.slaBn})।`
+          : `Service available in ${found.nameEn} (${found.pincode})! Delivery ${formatINR(found.fee)} (${found.slaEn}).`;
+        selectServiceZone(found.pincode);
+      } else {
+        statusBox.className = 'text-xs p-3 rounded-xl font-semibold bg-amber-50 text-amber-800 border border-amber-200';
+        statusBox.textContent = state.lang === 'bn'
+          ? `দুঃখিত, ${val || 'এই'} পিনকোডে এখনও ২৪ ঘণ্টার পাইলট ডেলিভারি চালু হয়নি। অনুগ্রহ করে নিচের উত্তর দিনাজপুরের সক্রিয় জোনগুলো থেকে বাছুন।`
+          : `Sorry, ${val || 'this'} pincode is outside our current Phase 1 Uttar Dinajpur hubs. Please select an active zone below.`;
+      }
+    }
+
+    function quickCheckHeroPincode() {
+      const val = document.getElementById('heroPincodeInput').value.trim();
+      const fb = document.getElementById('heroPincodeFeedback');
+      const found = SERVICE_ZONES.find(z => z.pincode === val);
+      if (found) {
+        state.selectedPincode = found.pincode;
+        saveState();
+        renderAll();
+        fb.innerHTML = `<span class="text-emerald-200 font-semibold">✓ ${state.lang === 'bn' ? `${found.nameBn} নির্বাচিত হয়েছে (${formatINR(found.fee)})` : `${found.nameEn} selected (${formatINR(found.fee)})`}</span>`;
+        showToast(state.lang === 'bn' ? `${found.nameBn} পিনকোড যাচাই সফল!` : `${found.nameEn} pincode verified!`);
+      } else {
+        fb.innerHTML = `<span class="text-amber-200 font-semibold">! ${state.lang === 'bn' ? 'উত্তর দিনাজপুরের সঠিক পিনকোড দিন (যেমন: 733134, 733129)' : 'Enter valid Uttar Dinajpur pincode (e.g. 733134, 733129)'}</span>`;
+      }
+    }
+
+    /* --- MULTI-SHOP PRICE COMPARISON PRODUCT MODAL --- */
+    function openProductModal(productId) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p) return;
+
+      const zone = getSelectedZone();
+      const activeOffers = getActiveOffers(p);
+      const lowestInStock = getLowestAvailablePrice(p);
+
+      document.getElementById('pmBrandCat').textContent = `${p.brand} • ${getCategoryLabel(p.category)}`;
+      document.getElementById('pmTitle').textContent = p.name;
+
+      const body = document.getElementById('productModalBody');
+      body.innerHTML = `
+        <!-- Product Top Overview -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center bg-brand-canvas border border-brand-border rounded-2xl p-4">
+          <div class="sm:col-span-4 h-36 bg-white rounded-xl border border-brand-border/70 p-2 flex items-center justify-center">
+            ${getProductSVG(p.svgType, p.accent)}
+          </div>
+          <div class="sm:col-span-8 space-y-2">
+            <div class="text-xs font-semibold text-brand-dark bg-white border border-brand-border rounded-xl px-3 py-2">
+              ${p.specs}
+            </div>
+            <div class="flex items-center gap-1.5 text-xs text-brand font-semibold">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              <span>${state.lang === 'bn' ? p.warrantyBn : p.warrantyEn}</span>
+            </div>
+            <div class="text-xs text-brand-muted flex items-center justify-between bg-brand-mint/70 px-3 py-2 rounded-xl">
+              <span>${state.lang === 'bn' ? `ডেলিভারি (${zone.nameBn} - ${zone.pincode})` : `Delivery (${zone.nameEn} - ${zone.pincode})`}</span>
+              <span class="font-bold text-brand-dark">${formatINR(zone.fee)}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Shop Price Comparison Section -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-extrabold text-brand-dark text-sm sm:text-base">${t('shopOffersTitle')}</h4>
+            <span class="text-xs font-semibold text-brand-muted">${activeOffers.length} ${state.lang === 'bn' ? 'টি দোকান' : 'Shops'}</span>
+          </div>
+
+          ${activeOffers.length === 0
+            ? `<div class="p-6 text-center bg-gray-50 rounded-xl text-xs text-brand-muted border border-brand-border">${state.lang === 'bn' ? 'বর্তমানে কোনো সক্রিয় পার্টনার দোকানে এই পণ্যটি নেই।' : 'Currently no active partner shops offer this item.'}</div>`
+            : `<div class="space-y-2.5">
+                ${activeOffers.map(o => {
+                  const isLowest = o.stock > 0 && o.price === lowestInStock;
+                  const out = o.stock <= 0;
+                  return `
+                    <div class="p-3.5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isLowest ? 'bg-brand-mint/50 border-brand' : 'bg-white border-brand-border'}">
+                      <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="font-bold text-sm text-brand-dark">${o.shop.name}</span>
+                          <span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-md">★ ${o.shop.rating}</span>
+                          ${isLowest ? `<span class="text-[10px] font-bold bg-brand text-white px-2 py-0.5 rounded-full">${t('lowestPrice')}</span>` : ''}
+                        </div>
+                        <div class="text-xs text-brand-muted flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                          <span>📍 ${state.lang === 'bn' ? o.shop.areaBn : o.shop.areaEn}</span>
+                          <span>⏱ ${state.lang === 'bn' ? o.shop.etaBn : o.shop.etaEn}</span>
+                          <span class="${out ? 'text-red-600 font-bold' : 'text-brand font-semibold'}">
+                            ${out ? t('outOfStock') : `${o.stock} ${t('inStock')}`}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-brand-border/60">
+                        <div class="font-display font-extrabold text-lg text-brand-dark">${formatINR(o.price)}</div>
+                        <button ${out ? 'disabled' : ''} onclick="addToCart('${p.id}', '${o.shopId}')" class="px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors shrink-0 ${out ? 'bg-gray-200 text-gray-500 cursor-not-allowed' : 'bg-brand hover:bg-brand-hover text-white shadow-sm'}">
+                          ${out ? t('outOfStock') : t('selectAddCart')}
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>`
+          }
+        </div>
+      `;
+
+      openModal('productModal');
+    }
+
+    /* --- CART & PILOT CHECKOUT DRAWER --- */
+    function addToCart(productId, shopId) {
+      const p = state.products.find(x => x.id === productId);
+      const offer = p && p.offers.find(o => o.shopId === shopId);
+      const shop = getShopById(shopId);
+      if (!p || !offer || !shop || offer.stock <= 0) return;
+
+      const existing = state.cart.find(c => c.productId === productId && c.shopId === shopId);
+      if (existing) {
+        if (existing.qty >= offer.stock) {
+          showToast(state.lang === 'bn' ? 'দোকানে এর বেশি স্টক নেই' : 'Max available shop stock reached', 'error');
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          productId: p.id,
+          productName: p.name,
+          category: p.category,
+          shopId: shop.id,
+          shopName: shop.name,
+          price: offer.price,
+          qty: 1
+        });
+      }
+
+      lastPlacedOrderId = null;
+      saveState();
+      renderHeaderState();
+      closeModal('productModal');
+      showToast(state.lang === 'bn' ? `${p.name} (${shop.name}) কার্টে যোগ হয়েছে!` : `Added ${p.name} (${shop.name}) to cart!`);
+      openCartDrawer();
+    }
+
+    function updateCartQty(index, delta) {
+      const item = state.cart[index];
+      if (!item) return;
+      const p = state.products.find(x => x.id === item.productId);
+      const offer = p && p.offers.find(o => o.shopId === item.shopId);
+      const maxStock = offer ? offer.stock : 10;
+
+      const newQty = item.qty + delta;
+      if (newQty <= 0) {
+        state.cart.splice(index, 1);
+      } else if (newQty > maxStock) {
+        showToast(state.lang === 'bn' ? `এই দোকানে সর্বোচ্চ ${maxStock}টি স্টক আছে` : `Only ${maxStock} left at this shop`, 'error');
+        return;
+      } else {
+        item.qty = newQty;
+      }
+      saveState();
+      renderHeaderState();
+      renderCartDrawerContent();
+    }
+
+    function openCartDrawer() {
+      renderCartDrawerContent();
+      openModal('cartDrawer');
+    }
+
+    function renderCartDrawerContent() {
+      const body = document.getElementById('cartDrawerBody');
+      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('drawerCartCount').textContent = totalQty;
+
+      // If an order was just placed, show Order Confirmation Screen
+      if (lastPlacedOrderId && state.cart.length === 0) {
+        const order = state.orders.find(o => o.id === lastPlacedOrderId);
+        if (order) {
+          const grandTotal = calculateOrderSubtotal(order) + order.deliveryFee;
+          const itemsSummary = order.items.map(i => `${i.productName} x${i.qty} (${i.shopName})`).join(', ');
+          const waText = encodeURIComponent(
+            `নমস্কার MobiBazar! আমি একটি নতুন অর্ডার দিয়েছি।\nOrder ID: ${order.id}\nনাম: ${order.customerName}\nফোন: ${order.customerPhone}\nএলাকা: ${order.zoneName} (${order.pincode})\nপণ্য: ${itemsSummary}\nমোট: ₹${grandTotal} (${order.paymentMethod})`
+          );
+
+          body.innerHTML = `
+            <div class="text-center py-4 space-y-4 animate-fade">
+              <div class="w-16 h-16 rounded-full bg-brand-mint text-brand mx-auto flex items-center justify-center border-2 border-brand">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <h4 class="font-extrabold text-lg text-brand-dark">${t('orderSuccessTitle')}</h4>
+                <p class="text-xs text-brand-muted mt-1 leading-relaxed">${t('orderSuccessDesc')}</p>
+              </div>
+              <div class="bg-brand-canvas border border-brand-border rounded-2xl p-4 text-left space-y-2 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="text-brand-muted">Order ID</span>
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono font-extrabold text-sm text-brand-dark">${order.id}</span>
+                    <button onclick="copyTextFallback('${order.id}')" class="px-2 py-0.5 bg-white border border-brand-border rounded-lg text-[10px] font-bold text-brand hover:bg-brand-mint">${t('copyOrderId')}</button>
+                  </div>
+                </div>
+                <div class="flex justify-between"><span class="text-brand-muted">${state.lang === 'bn' ? 'পেমেন্ট' : 'Payment'}</span><span class="font-bold text-brand-dark">${order.paymentMethod}</span></div>
+                <div class="flex justify-between"><span class="text-brand-muted">${t('totalPayableLabel')}</span><span class="font-display font-extrabold text-brand text-sm">${formatINR(grandTotal)}</span></div>
+              </div>
+
+              <div class="space-y-2.5 pt-2">
+                <a href="https://wa.me/919800012345?text=${waText}" target="_blank" rel="noopener noreferrer" class="w-full py-3 bg-[#25D366] hover:bg-[#1fb857] text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-sm transition-colors">
+                  <span>💬</span>
+                  <span>${t('confirmWhatsApp')}</span>
+                </a>
+                <button onclick="closeModal('cartDrawer'); openTrackModal('${order.id}');" class="w-full py-3 bg-brand hover:bg-brand-hover text-white font-bold text-sm rounded-xl transition-colors">
+                  ${t('trackNow')}
+                </button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+      }
+
+      if (state.cart.length === 0) {
+        body.innerHTML = `
+          <div class="py-16 text-center space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-brand-mint text-brand mx-auto flex items-center justify-center">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </div>
+            <h4 class="font-bold text-brand-dark">${t('emptyCartTitle')}</h4>
+            <p class="text-xs text-brand-muted max-w-xs mx-auto">${t('emptyCartSub')}</p>
+            <button onclick="closeModal('cartDrawer')" class="px-5 py-2.5 bg-brand text-white text-xs font-bold rounded-xl">${t('browseProducts')}</button>
+          </div>
+        `;
+        return;
+      }
+
+      const zone = getSelectedZone();
+      const subtotal = state.cart.reduce((s, item) => s + (item.price * item.qty), 0);
+      const total = subtotal + zone.fee;
+
+      body.innerHTML = `
+        <!-- Cart Items -->
+        <div class="space-y-2.5">
+          ${state.cart.map((item, idx) => `
+            <div class="p-3 bg-brand-canvas border border-brand-border rounded-xl flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="font-bold text-xs sm:text-sm text-brand-dark truncate">${item.productName}</div>
+                <div class="text-[11px] font-semibold text-brand mt-0.5">🏪 ${item.shopName}</div>
+                <div class="font-display font-bold text-xs text-brand-dark mt-1">${formatINR(item.price)} × ${item.qty} = ${formatINR(item.price * item.qty)}</div>
+              </div>
+              <div class="flex items-center gap-1.5 bg-white border border-brand-border rounded-lg p-1 shrink-0">
+                <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded-md hover:bg-brand-mint font-bold text-brand-dark">−</button>
+                <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
+                <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded-md hover:bg-brand-mint font-bold text-brand-dark">+</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Area & Fee Summary -->
+        <div class="bg-white border border-brand-border rounded-2xl p-4 space-y-2 text-xs">
+          <div class="flex justify-between text-brand-muted">
+            <span>${t('subtotalLabel')}</span>
+            <span class="font-bold text-brand-dark">${formatINR(subtotal)}</span>
+          </div>
+          <div class="flex justify-between text-brand-muted items-center">
+            <span>${t('deliveryFeeLabel')} (${state.lang === 'bn' ? zone.nameBn : zone.nameEn})</span>
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold text-brand-dark">${formatINR(zone.fee)}</span>
+              <button onclick="closeModal('cartDrawer'); openPincodeModal();" class="text-[10px] underline text-brand font-semibold">${t('changeArea')}</button>
+            </div>
+          </div>
+          <div class="border-t border-brand-border pt-2 flex justify-between text-sm font-extrabold text-brand-dark">
+            <span>${t('totalPayableLabel')}</span>
+            <span class="font-display text-brand">${formatINR(total)}</span>
+          </div>
+        </div>
+
+        <!-- Pilot Checkout Form -->
+        <form onsubmit="placePilotOrder(event)" class="space-y-3 pt-1">
+          <h4 class="font-extrabold text-sm text-brand-dark">${t('checkoutDetails')}</h4>
+          <div>
+            <label class="block text-xs font-bold text-brand-dark mb-1">${t('custName')}</label>
+            <input id="coName" required type="text" placeholder="${state.lang === 'bn' ? 'আপনার পুরো নাম' : 'Your full name'}" class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/30" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-dark mb-1">${t('custPhone')}</label>
+            <input id="coPhone" required type="tel" pattern="[0-9]{10}" placeholder="9800XXXXXX" class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/30" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-dark mb-1">${t('custAddress')}</label>
+            <textarea id="coAddress" required rows="2" placeholder="${state.lang === 'bn' ? 'পাড়া, রাস্তার নাম, কাছাকাছি ল্যান্ডমার্ক...' : 'House/Road, Landmark...'}" class="w-full px-3.5 py-2 text-sm border border-brand-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/30"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-dark mb-1.5">${t('paymentMethod')}</label>
+            <div class="grid grid-cols-1 gap-2">
+              <label class="flex items-center gap-2.5 p-3 border border-brand-border rounded-xl cursor-pointer hover:bg-brand-canvas">
+                <input type="radio" name="payMethod" value="COD" checked class="accent-brand w-4 h-4" />
+                <span class="text-xs font-bold text-brand-dark">${t('codOption')}</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3 border border-brand-border rounded-xl cursor-pointer hover:bg-brand-canvas">
+                <input type="radio" name="payMethod" value="UPI on Delivery" class="accent-brand w-4 h-4" />
+                <span class="text-xs font-bold text-brand-dark">${t('upiOption')}</span>
+              </label>
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3.5 bg-brand hover:bg-brand-hover text-white font-extrabold text-sm rounded-xl shadow-md transition-colors">
+            ${t('placeOrderBtn')} • ${formatINR(total)}
+          </button>
+        </form>
+      `;
+    }
+
+    function placePilotOrder(e) {
+      e.preventDefault();
+      if (state.cart.length === 0) return;
+
+      const name = document.getElementById('coName').value.trim();
+      const phone = document.getElementById('coPhone').value.trim();
+      const address = document.getElementById('coAddress').value.trim();
+      const paymentMethod = document.querySelector('input[name="payMethod"]:checked')?.value || 'COD';
+      const zone = getSelectedZone();
+
+      const newId = `MB-2026-${state.orderCounter}`;
+      state.orderCounter += 1;
+
+      const now = new Date();
+      const timestamp = now.toLocaleDateString('en-CA') + ' ' + now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+      // Decrement shop stock for purchased items
+      state.cart.forEach(item => {
+        const prod = state.products.find(p => p.id === item.productId);
+        const off = prod && prod.offers.find(o => o.shopId === item.shopId);
+        if (off) off.stock = Math.max(0, off.stock - item.qty);
+      });
+
+      const newOrder = {
+        id: newId,
+        createdAt: timestamp,
+        customerName: name,
+        customerPhone: phone,
+        address,
+        pincode: zone.pincode,
+        zoneName: zone.nameEn,
+        paymentMethod,
+        deliveryFee: zone.fee,
+        status: 'Order Received',
+        items: state.cart.map(i => ({ ...i }))
+      };
+
+      state.orders.unshift(newOrder);
+      state.cart = [];
+      lastPlacedOrderId = newId;
+      saveState();
+      renderAll();
+      renderCartDrawerContent();
+      showToast(state.lang === 'bn' ? `অর্ডার ${newId} সফলভাবে তৈরি হয়েছে!` : `Order ${newId} placed successfully!`);
+    }
+
+    /* --- LIVE ORDER TRACKING MODAL --- */
+    function openTrackModal(prefillOrderId = '') {
+      const chips = document.getElementById('quickTrackChips');
+      chips.innerHTML = state.orders.slice(0, 6).map(o => `
+        <button onclick="renderTrackedOrder('${o.id}')" class="px-2.5 py-1 bg-brand-canvas hover:bg-brand-mint border border-brand-border rounded-lg font-mono text-xs font-bold text-brand-dark transition-colors">
+          ${o.id}
+        </button>
+      `).join('');
+
+      const targetId = prefillOrderId || (state.orders[0] ? state.orders[0].id : '');
+      document.getElementById('trackOrderInput').value = targetId;
+      if (targetId) renderTrackedOrder(targetId);
+      openModal('trackModal');
+    }
+
+    function searchOrderToTrack() {
+      const val = document.getElementById('trackOrderInput').value.trim().toUpperCase();
+      renderTrackedOrder(val);
+    }
+
+    function renderTrackedOrder(orderId) {
+      document.getElementById('trackOrderInput').value = orderId;
+      const box = document.getElementById('trackResultContainer');
+      const order = state.orders.find(o => o.id.toUpperCase() === orderId.toUpperCase());
+
+      if (!order) {
+        box.innerHTML = `
+          <div class="p-5 text-center bg-amber-50 border border-amber-200 rounded-2xl text-xs font-semibold text-amber-800">
+            ${state.lang === 'bn' ? `অর্ডার আইডি "${orderId}" খুঁজে পাওয়া যায়নি।` : `Order ID "${orderId}" not found.`}
+          </div>`;
+        return;
+      }
+
+      const flowSteps = ORDER_STATUSES.filter(s => s.key !== 'Cancelled');
+      const currentIdx = flowSteps.findIndex(s => s.key === order.status);
+      const isCancelled = order.status === 'Cancelled';
+      const total = calculateOrderSubtotal(order) + order.deliveryFee;
+
+      box.innerHTML = `
+        <div class="bg-brand-canvas border border-brand-border rounded-2xl p-4 space-y-4 animate-fade">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-brand-border">
+            <div>
+              <div class="font-mono font-extrabold text-sm text-brand-dark">${order.id}</div>
+              <div class="text-[11px] text-brand-muted">${order.createdAt} • ${order.customerName}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold border ${getStatusBadgeClass(order.status)}">
+              ${getStatusLabel(order.status)}
+            </span>
+          </div>
+
+          ${isCancelled
+            ? `<div class="p-3 bg-red-50 border border-red-200 rounded-xl text-xs font-bold text-red-700">
+                ✕ ${state.lang === 'bn' ? 'এই অর্ডারটি বাতিল করা হয়েছে।' : 'This order has been cancelled.'}
+               </div>`
+            : `<div class="space-y-2.5">
+                ${flowSteps.map((step, idx) => {
+                  const done = idx <= currentIdx;
+                  const active = idx === currentIdx;
+                  return `
+                    <div class="flex items-center gap-3">
+                      <div class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${done ? 'bg-brand text-white' : 'bg-white border border-brand-border text-gray-400'} ${active ? 'ring-4 ring-brand/20' : ''}">
+                        ${done ? '✓' : idx + 1}
+                      </div>
+                      <div class="flex-1 flex items-center justify-between">
+                        <span class="text-xs font-bold ${done ? 'text-brand-dark' : 'text-brand-muted'}">${state.lang === 'bn' ? step.bn : step.en}</span>
+                        ${active ? `<span class="text-[10px] font-bold text-brand bg-brand-mint px-2 py-0.5 rounded-full">${state.lang === 'bn' ? 'বর্তমান ধাপ' : 'Current'}</span>` : ''}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>`
+          }
+
+          <div class="bg-white border border-brand-border rounded-xl p-3 space-y-1.5 text-xs">
+            ${order.items.map(i => `
+              <div class="flex justify-between gap-2">
+                <span class="text-brand-dark font-semibold">${i.productName} × ${i.qty} <span class="text-brand-muted font-normal">(${i.shopName})</span></span>
+                <span class="font-bold">${formatINR(i.price * i.qty)}</span>
+              </div>
+            `).join('')}
+            <div class="border-t border-brand-border/70 pt-1.5 mt-1.5 flex justify-between text-brand-muted">
+              <span>${order.zoneName} (${order.pincode}) • ${order.paymentMethod}</span>
+              <span class="font-extrabold text-brand-dark">${formatINR(total)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- PARTNER SHOP SIGNUP --- */
+    function openPartnerModal() {
+      openModal('partnerModal');
+    }
+
+    function submitPartnerLead(e) {
+      e.preventDefault();
+      const lead = {
+        id: 'lead_' + Date.now(),
+        shopName: document.getElementById('leadShopName').value.trim(),
+        ownerName: document.getElementById('leadOwnerName').value.trim(),
+        phone: document.getElementById('leadPhone').value.trim(),
+        area: document.getElementById('leadArea').value,
+        date: new Date().toLocaleDateString('en-CA')
+      };
+      state.partnerLeads.unshift(lead);
+      saveState();
+      e.target.reset();
+      closeModal('partnerModal');
+      showToast(state.lang === 'bn' ? 'পার্টনার আবেদন সফলভাবে জমা হয়েছে!' : 'Partner shop application submitted!');
+    }
+
+    /* ===========================================================
+       8. ADMIN PANEL ENGINE (KPIs, Orders, Inline Offers, Shops)
+       =========================================================== */
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      saveState();
+      renderAdminDashboard();
+    }
+
+    function renderAdminDashboard() {
+      // KPI Calculations
+      const totalOrders = state.orders.length;
+      const validOrders = state.orders.filter(o => o.status !== 'Cancelled');
+      const totalGMV = validOrders.reduce((s, o) => s + calculateOrderSubtotal(o), 0);
+      const totalCommission = validOrders.reduce((s, o) => s + calculateOrderCommission(o), 0);
+      const activeShops = state.shops.filter(s => s.active).length;
+
+      document.getElementById('adminKpiGrid').innerHTML = `
+        <div class="bg-white border border-brand-border rounded-2xl p-4 shadow-card">
+          <div class="text-xs font-semibold text-brand-muted">${t('kpiOrders')}</div>
+          <div class="font-display font-extrabold text-2xl text-brand-dark mt-1">${totalOrders}</div>
+          <div class="text-[11px] text-brand font-semibold mt-1">${validOrders.length} ${state.lang === 'bn' ? 'সক্রিয়/সম্পন্ন' : 'active/completed'}</div>
+        </div>
+        <div class="bg-white border border-brand-border rounded-2xl p-4 shadow-card">
+          <div class="text-xs font-semibold text-brand-muted">${t('kpiGmv')}</div>
+          <div class="font-display font-extrabold text-2xl text-brand-dark mt-1">${formatINR(totalGMV)}</div>
+          <div class="text-[11px] text-brand-muted mt-1">${state.lang === 'bn' ? 'মোট পণ্যের বিক্রয়মূল্য' : 'Gross Merchandise Value'}</div>
+        </div>
+        <div class="bg-white border border-brand-border rounded-2xl p-4 shadow-card">
+          <div class="text-xs font-semibold text-brand-muted">${t('kpiCommission')}</div>
+          <div class="font-display font-extrabold text-2xl text-brand mt-1">${formatINR(totalCommission)}</div>
+          <div class="text-[11px] text-brand-muted mt-1">${state.lang === 'bn' ? 'ক্যাটাগরি অনুযায়ী হিসাবকৃত' : 'Tiered by category'}</div>
+        </div>
+        <div class="bg-white border border-brand-border rounded-2xl p-4 shadow-card">
+          <div class="text-xs font-semibold text-brand-muted">${t('kpiShops')}</div>
+          <div class="font-display font-extrabold text-2xl text-brand-dark mt-1">${activeShops} / ${state.shops.length}</div>
+          <div class="text-[11px] text-brand font-semibold mt-1">${state.partnerLeads.length} ${state.lang === 'bn' ? 'নতুন আবেদন' : 'new leads'}</div>
+        </div>
+      `;
+
+      // Update Tab counts & styles
+      document.getElementById('tabOrdersCount').textContent = state.orders.length;
+      document.getElementById('tabProductsCount').textContent = state.products.length;
+      document.getElementById('tabShopsCount').textContent = state.shops.length;
+
+      ['orders', 'products', 'shops'].forEach(tab => {
+        const btn = document.getElementById('tabBtn' + tab.charAt(0).toUpperCase() + tab.slice(1));
+        const panel = document.getElementById('adminTab' + tab.charAt(0).toUpperCase() + tab.slice(1));
+        const isActive = state.adminTab === tab;
+        btn.className = `px-4 py-3 text-sm font-bold border-b-2 transition-colors whitespace-nowrap ${isActive ? 'border-brand text-brand' : 'border-transparent text-brand-muted hover:text-brand-dark'}`;
+        panel.classList.toggle('hidden', !isActive);
+      });
+
+      if (state.adminTab === 'orders') renderAdminOrdersTab();
+      if (state.adminTab === 'products') renderAdminProductsTab();
+      if (state.adminTab === 'shops') renderAdminShopsTab();
+    }
+
+    function renderAdminOrdersTab() {
+      const container = document.getElementById('adminTabOrders');
+      container.innerHTML = `
+        <div class="bg-white border border-brand-border rounded-2xl shadow-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-brand-dark text-white text-xs">
+                  <th class="p-3.5 font-bold">${state.lang === 'bn' ? 'অর্ডার আইডি' : 'Order ID'}</th>
+                  <th class="p-3.5 font-bold">${state.lang === 'bn' ? 'গ্রাহক ও এলাকা' : 'Customer & Zone'}</th>
+                  <th class="p-3.5 font-bold">${state.lang === 'bn' ? 'পণ্য ও পার্টনার দোকান' : 'Items & Shop'}</th>
+                  <th class="p-3.5 font-bold">${state.lang === 'bn' ? 'মোট ও পেমেন্ট' : 'Total & Pay'}</th>
+                  <th class="p-3.5 font-bold">${state.lang === 'bn' ? 'কমিশন' : 'Comm.'}</th>
+                  <th class="p-3.5 font-bold">${state.lang === 'bn' ? 'লাইভ স্ট্যাটাস' : 'Live Status'}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-brand-border">
+                ${state.orders.map(o => {
+                  const sub = calculateOrderSubtotal(o);
+                  const comm = calculateOrderCommission(o);
+                  return `
+                    <tr class="hover:bg-brand-canvas/60 transition-colors">
+                      <td class="p-3.5 align-top whitespace-nowrap">
+                        <div class="font-mono font-bold text-brand-dark">${o.id}</div>
+                        <div class="text-[11px] text-brand-muted">${o.createdAt}</div>
+                      </td>
+                      <td class="p-3.5 align-top">
+                        <div class="font-bold text-brand-dark">${o.customerName}</div>
+                        <div class="text-[11px] text-brand-muted">📞 ${o.customerPhone}</div>
+                        <div class="text-[11px] text-brand-muted">${o.zoneName} (${o.pincode})</div>
+                      </td>
+                      <td class="p-3.5 align-top space-y-1 min-w-[200px]">
+                        ${o.items.map(i => `
+                          <div class="text-xs">
+                            <span class="font-semibold text-brand-dark">${i.productName} ×${i.qty}</span>
+                            <span class="block text-[11px] text-brand">🏪 ${i.shopName}</span>
+                          </div>
+                        `).join('')}
+                      </td>
+                      <td class="p-3.5 align-top whitespace-nowrap">
+                        <div class="font-display font-extrabold text-brand-dark">${formatINR(sub + o.deliveryFee)}</div>
+                        <div class="text-[10px] text-brand-muted">${o.paymentMethod} (+${formatINR(o.deliveryFee)} del.)</div>
+                      </td>
+                      <td class="p-3.5 align-top whitespace-nowrap">
+                        <span class="font-display font-extrabold text-brand">${formatINR(comm)}</span>
+                      </td>
+                      <td class="p-3.5 align-top">
+                        <select onchange="updateOrderStatus('${o.id}', this.value)" class="text-xs font-bold px-2.5 py-2 rounded-xl border ${getStatusBadgeClass(o.status)} focus:outline-none focus:ring-2 focus:ring-brand/30">
+                          ${ORDER_STATUSES.map(st => `
+                            <option value="${st.key}" ${o.status === st.key ? 'selected' : ''}>${state.lang === 'bn' ? st.bn : st.en}</option>
+                          `).join('')}
+                        </select>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = newStatus;
+      saveState();
+      renderAdminDashboard();
+      showToast(state.lang === 'bn'
+        ? `${orderId} স্ট্যাটাস আপডেট হয়েছে: ${getStatusLabel(newStatus)}`
+        : `${orderId} updated to ${newStatus}`);
+    }
+
+    function renderAdminProductsTab() {
+      const container = document.getElementById('adminTabProducts');
+      container.innerHTML = state.products.map(p => {
+        const offeredShopIds = p.offers.map(o => o.shopId);
+        const remainingShops = state.shops.filter(s => !offeredShopIds.includes(s.id));
+
+        return `
+          <div class="bg-white border border-brand-border rounded-2xl p-4 sm:p-5 shadow-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-brand-border">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-brand-mint text-brand px-2 py-0.5 rounded-md">${p.brand} • ${getCategoryLabel(p.category)}</span>
+                <h3 class="font-extrabold text-brand-dark text-sm sm:text-base mt-1">${p.name}</h3>
+                <p class="text-xs text-brand-muted">${p.specs}</p>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] text-brand-muted">${state.lang === 'bn' ? 'সর্বনিম্ন দাম' : 'Lowest Live Price'}</div>
+                <div class="font-display font-extrabold text-brand text-base">${formatINR(getLowestAvailablePrice(p))}</div>
+              </div>
+            </div>
+
+            <!-- Inline Editable Offers Table -->
+            <div class="space-y-2">
+              ${p.offers.map(o => {
+                const shop = getShopById(o.shopId);
+                if (!shop) return '';
+                return `
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 bg-brand-canvas rounded-xl border border-brand-border/80">
+                    <div class="text-xs font-bold text-brand-dark flex items-center gap-2">
+                      <span>🏪 ${shop.name}</span>
+                      ${!shop.active ? `<span class="text-[10px] bg-red-100 text-red-700 px-1.5 py-0.5 rounded">${state.lang === 'bn' ? 'বন্ধ' : 'Paused'}</span>` : ''}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <label class="flex items-center gap-1 text-xs text-brand-muted">
+                        <span>₹</span>
+                        <input id="edit_price_${p.id}_${o.shopId}" type="number" min="50" value="${o.price}" class="w-24 px-2 py-1.5 bg-white border border-brand-border rounded-lg font-bold text-brand-dark text-xs" />
+                      </label>
+                      <label class="flex items-center gap-1 text-xs text-brand-muted">
+                        <span>${state.lang === 'bn' ? 'স্টক:' : 'Stock:'}</span>
+                        <input id="edit_stock_${p.id}_${o.shopId}" type="number" min="0" value="${o.stock}" class="w-16 px-2 py-1.5 bg-white border border-brand-border rounded-lg font-bold text-brand-dark text-xs" />
+                      </label>
+                      <button onclick="saveInlineOffer('${p.id}', '${o.shopId}')" class="px-3 py-1.5 bg-brand hover:bg-brand-hover text-white text-xs font-bold rounded-lg transition-colors">
+                        ${state.lang === 'bn' ? 'সেভ' : 'Save'}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Quick Add Offer for another Partner Shop -->
+            ${remainingShops.length > 0 ? `
+              <div class="pt-2 border-t border-dashed border-brand-border flex flex-wrap items-center gap-2">
+                <select id="add_offer_shop_${p.id}" class="text-xs px-2.5 py-1.5 border border-brand-border rounded-lg bg-white font-semibold">
+                  ${remainingShops.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
+                </select>
+                <input id="add_offer_price_${p.id}" type="number" min="50" placeholder="${state.lang === 'bn' ? 'দাম ₹' : 'Price ₹'}" class="w-24 text-xs px-2.5 py-1.5 border border-brand-border rounded-lg" />
+                <input id="add_offer_stock_${p.id}" type="number" min="1" value="5" class="w-16 text-xs px-2.5 py-1.5 border border-brand-border rounded-lg" />
+                <button onclick="addShopOfferToProduct('${p.id}')" class="px-3 py-1.5 bg-brand-dark hover:bg-black text-white text-xs font-bold rounded-lg">
+                  + ${state.lang === 'bn' ? 'দোকান অফার যোগ' : 'Add Offer'}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveInlineOffer(productId, shopId) {
+      const priceVal = Number(document.getElementById(`edit_price_${productId}_${shopId}`).value);
+      const stockVal = Number(document.getElementById(`edit_stock_${productId}_${shopId}`).value);
+      if (isNaN(priceVal) || priceVal < 50 || isNaN(stockVal) || stockVal < 0) {
+        showToast(state.lang === 'bn' ? 'সঠিক দাম এবং স্টক লিখুন' : 'Enter valid price and stock', 'error');
+        return;
+      }
+      const prod = state.products.find(p => p.id === productId);
+      const offer = prod && prod.offers.find(o => o.shopId === shopId);
+      if (!offer) return;
+
+      offer.price = priceVal;
+      offer.stock = stockVal;
+      saveState();
+      renderAdminDashboard();
+      showToast(state.lang === 'bn' ? 'দাম ও স্টক সফলভাবে আপডেট হয়েছে!' : 'Shop price & stock updated!');
+    }
+
+    function addShopOfferToProduct(productId) {
+      const shopId = document.getElementById(`add_offer_shop_${productId}`).value;
+      const priceVal = Number(document.getElementById(`add_offer_price_${productId}`).value);
+      const stockVal = Number(document.getElementById(`add_offer_stock_${productId}`).value);
+
+      if (!shopId || isNaN(priceVal) || priceVal < 50 || isNaN(stockVal) || stockVal < 1) {
+        showToast(state.lang === 'bn' ? 'নতুন অফারের সঠিক দাম দিন' : 'Enter a valid price for the new offer', 'error');
+        return;
+      }
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      prod.offers.push({ shopId, price: priceVal, stock: stockVal });
+      saveState();
+      renderAdminDashboard();
+      showToast(state.lang === 'bn' ? 'নতুন পার্টনার অফার যুক্ত হয়েছে!' : 'New shop offer added!');
+    }
+
+    function openAddProductModal() {
+      const sel = document.getElementById('npShopId');
+      sel.innerHTML = state.shops.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      openModal('addProductModal');
+    }
+
+    function submitNewProduct(e) {
+      e.preventDefault();
+      const cat = document.getElementById('npCategory').value;
+      const svgMap = {
+        smartphones: 'phone_redmi',
+        accessories: 'charger',
+        audio_power: 'earbuds',
+        gadgets: 'smartwatch'
+      };
+      const newProd = {
+        id: 'p_' + Date.now(),
+        name: document.getElementById('npName').value.trim(),
+        brand: document.getElementById('npBrand').value.trim(),
+        category: cat,
+        specs: document.getElementById('npSpecs').value.trim(),
+        warrantyBn: document.getElementById('npWarranty').value.trim(),
+        warrantyEn: document.getElementById('npWarranty').value.trim(),
+        svgType: svgMap[cat] || 'phone_samsung',
+        accent: '#087F5B',
+        offers: [
+          {
+            shopId: document.getElementById('npShopId').value,
+            price: Number(document.getElementById('npPrice').value),
+            stock: Number(document.getElementById('npStock').value)
+          }
+        ]
+      };
+      state.products.unshift(newProd);
+      saveState();
+      e.target.reset();
+      closeModal('addProductModal');
+      renderAdminDashboard();
+      showToast(state.lang === 'bn' ? `${newProd.name} স্টোরফ্রন্টে যুক্ত হয়েছে!` : `${newProd.name} added to storefront!`);
+    }
+
+    function renderAdminShopsTab() {
+      const container = document.getElementById('adminTabShops');
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${state.shops.map(s => {
+            const offerCount = state.products.reduce((c, p) => c + (p.offers.some(o => o.shopId === s.id) ? 1 : 0), 0);
+            return `
+              <div class="bg-white border border-brand-border rounded-2xl p-4 shadow-card flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <h4 class="font-extrabold text-brand-dark text-sm sm:text-base">${s.name}</h4>
+                    <span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-md">★ ${s.rating}</span>
+                  </div>
+                  <div class="text-xs text-brand-muted">📍 ${state.lang === 'bn' ? s.areaBn : s.areaEn} (${s.pincode})</div>
+                  <div class="text-xs text-brand-muted">📞 ${s.phone} • ${offerCount} ${state.lang === 'bn' ? 'টি পণ্যে যুক্ত' : 'products listed'}</div>
+                  <div class="text-[11px] font-semibold text-brand bg-brand-mint inline-block px-2 py-0.5 rounded-md mt-1">${s.commissionTier}</div>
+                </div>
+                <div class="flex flex-col items-end gap-2 shrink-0">
+                  <button onclick="toggleShopActive('${s.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${s.active ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-red-100 text-red-700 hover:bg-red-200'}">
+                    ${s.active ? (state.lang === 'bn' ? '● সক্রিয়' : '● Active') : (state.lang === 'bn' ? '○ বন্ধ (Paused)' : '○ Paused')}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Incoming Partner Leads from Storefront Footer -->
+        ${state.partnerLeads.length > 0 ? `
+          <div class="bg-brand-mint border border-[#B7DDC9] rounded-2xl p-4 space-y-2.5">
+            <h4 class="font-extrabold text-sm text-brand-dark">${state.lang === 'bn' ? 'নতুন পার্টনার দোকান আবেদনসমূহ' : 'Incoming Partner Shop Applications'}</h4>
+            <div class="space-y-2">
+              ${state.partnerLeads.map(l => `
+                <div class="bg-white p-3 rounded-xl border border-brand-border flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div>
+                    <span class="font-bold text-brand-dark">${l.shopName}</span>
+                    <span class="text-brand-muted"> — ${l.ownerName} (${l.area}) • 📞 ${l.phone}</span>
+                  </div>
+                  <button onclick="approvePartnerLead('${l.id}')" class="px-3 py-1.5 bg-brand text-white font-bold rounded-lg hover:bg-brand-hover">
+                    ${state.lang === 'bn' ? 'যাচাই ও যুক্ত করুন' : 'Approve & Add'}
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function toggleShopActive(shopId) {
+      const shop = getShopById(shopId);
+      if (!shop) return;
+      shop.active = !shop.active;
+      saveState();
+      renderAdminDashboard();
+      showToast(state.lang === 'bn'
+        ? `${shop.name} এখন ${shop.active ? 'সক্রিয়' : 'বন্ধ (Paused)'}`
+        : `${shop.name} is now ${shop.active ? 'Active' : 'Paused'}`, 'info');
+    }
+
+    function approvePartnerLead(leadId) {
+      const idx = state.partnerLeads.findIndex(l => l.id === leadId);
+      if (idx === -1) return;
+      const lead = state.partnerLeads[idx];
+      const zone = SERVICE_ZONES.find(z => z.nameEn === lead.area) || SERVICE_ZONES[0];
+
+      state.shops.push({
+        id: 'shop_' + Date.now(),
+        name: lead.shopName,
+        areaBn: zone.nameBn,
+        areaEn: zone.nameEn,
+        pincode: zone.pincode,
+        rating: 4.5,
+        phone: lead.phone,
+        commissionTier: '1.2% Phone / 4% Acc.',
+        active: true,
+        etaBn: zone.slaBn,
+        etaEn: zone.slaEn
+      });
+      state.partnerLeads.splice(idx, 1);
+      saveState();
+      renderAdminDashboard();
+      showToast(state.lang === 'bn' ? `${lead.shopName} পার্টনার হিসেবে যুক্ত হয়েছে!` : `${lead.shopName} approved as Partner Shop!`);
+    }
+
+    /* --- CUSTOM RESET DEMO CONFIRMATION --- */
+    function confirmResetDemo() {
+      document.getElementById('confirmTitle').textContent = state.lang === 'bn' ? 'ডেমো ডেটা রিসেট করবেন?' : 'Reset Demo Data?';
+      document.getElementById('confirmMessage').textContent = state.lang === 'bn'
+        ? 'এতে আপনার তৈরি করা নতুন অর্ডার, দাম পরিবর্তন ও নতুন পণ্য মুছে গিয়ে প্রথম অবস্থায় ফিরে যাবে।'
+        : 'This will restore all sample products, shop prices, and orders back to initial demo defaults.';
+      document.getElementById('confirmOkBtn').onclick = () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = getDefaultState();
+        lastPlacedOrderId = null;
+        saveState();
+        closeModal('confirmModal');
+        renderAll();
+        showToast(state.lang === 'bn' ? 'ডেমো ডেটা রিসেট সম্পন্ন হয়েছে!' : 'Demo data restored!', 'info');
+      };
+      openModal('confirmModal');
+    }
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
