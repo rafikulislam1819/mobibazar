@@ -5,60 +5,74 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MobiBazar — উত্তর দিনাজপুরের লোকাল মোবাইল মার্কেটপ্লেস</title>
   <meta name="description" content="MobiBazar: উত্তর দিনাজপুরের বিশ্বস্ত মোবাইল দোকানগুলো থেকে দাম তুলনা করে আসল স্মার্টফোন ও অ্যাক্সেসরিজ অর্ডার করুন।" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230D9488'/%3E%3Cstop offset='100%25' stop-color='%230F514C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='112' height='112' rx='28' fill='url(%23g)'/%3E%3Cpath d='M44 33 C44 20,76 20,76 33' fill='none' stroke='%23FBBF24' stroke-width='6' stroke-linecap='round'/%3E%3Crect x='33' y='33' width='54' height='68' rx='12' fill='%23fff'/%3E%3Cpath d='M46 73 V53 L60 66 L74 53 V73' fill='none' stroke='%230F766E' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='88' cy='36' r='11' fill='%23F59E0B' stroke='%230F514C' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%231E1B4B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='112' height='112' rx='28' fill='url(%23g)'/%3E%3Cpath d='M44 33 C44 20,76 20,76 33' fill='none' stroke='%23FB923C' stroke-width='6' stroke-linecap='round'/%3E%3Crect x='33' y='33' width='54' height='68' rx='12' fill='%23fff'/%3E%3Cpath d='M46 73 V53 L60 66 L74 53 V73' fill='none' stroke='%234F46E5' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='88' cy='36' r='11' fill='%23F97316' stroke='%231E1B4B' stroke-width='3'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* ==========================================================
-       MOBIBAZAR PROFESSIONAL DESIGN SYSTEM (COLOR CODING)
-       Theme: Deep Trust Emerald + Warm Deal Amber + Crisp Slate
-       ========================================================== */
+    /* =====================================================================
+       MOBIBAZAR v3 — MODERN TECH MARKETPLACE & SAAS ADMIN DESIGN SYSTEM
+       Primary: Royal Indigo (#4F46E5) + Electric Blue (#2563EB)
+       Accent:  Vibrant Coral-Orange (#F97316) for Deals & Energy
+       Neutral: Executive Navy (#0F172A) + Cool Pearl (#F4F6FB) + Pure White
+       ===================================================================== */
     :root {
-      /* Brand Palette */
-      --brand-950: #042F2E;
-      --brand-900: #0B3B38;
-      --brand-800: #115E59;
-      --brand-700: #0F766E;   /* Primary Brand Action */
-      --brand-600: #0D9488;   /* Interactive Hover / Highlight */
-      --brand-500: #14B8A6;
-      --brand-100: #CCFBF1;
-      --brand-50:  #F0FDFA;
+      --primary-950: #0F172A;
+      --primary-900: #1E1B4B;
+      --primary-800: #312E81;
+      --primary-700: #4338CA;
+      --primary-600: #4F46E5;
+      --primary-500: #6366F1;
+      --primary-100: #E0E7FF;
+      --primary-50:  #EEF2FF;
 
-      /* Accent Palette (Deals, Ratings, Best Price) */
-      --accent-700: #B45309;
-      --accent-600: #D97706;
-      --accent-500: #F59E0B;
-      --accent-100: #FEF3C7;
-      --accent-50:  #FFFBEB;
+      --blue-600:    #2563EB;
+      --blue-50:     #EFF6FF;
 
-      /* Neutral Surfaces & Text (High-Contrast WCAG AA) */
-      --bg-page:     #F8FAFC;
-      --bg-surface:  #FFFFFF;
-      --bg-subtle:   #F1F5F9;
+      --coral-700:   #C2410C;
+      --coral-600:   #EA580C;
+      --coral-500:   #F97316;
+      --coral-100:   #FFEDD5;
+      --coral-50:    #FFF7ED;
+
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10B981;
+      --emerald-100: #D1FAE5;
+      --emerald-50:  #ECFDF5;
+
+      --sky-700:     #0369A1;
+      --sky-100:     #E0F2FE;
+
+      --amber-700:   #B45309;
+      --amber-100:   #FEF3C7;
+
+      --rose-700:    #BE123C;
+      --rose-600:    #E11D48;
+      --rose-100:    #FFE4E6;
+
+      --bg-page:     #F4F6FB;
+      --bg-card:     #FFFFFF;
+      --bg-muted:    #F1F5F9;
       --border:      #E2E8F0;
-      --border-dark: #CBD5E1;
+      --border-md:   #CBD5E1;
 
-      --text-primary:   #0F172A;
-      --text-secondary: #475569;
-      --text-muted:     #64748B;
+      --text-main:   #0F172A;
+      --text-body:   #334155;
+      --text-muted:  #64748B;
 
-      /* Semantic Status Tokens */
-      --success-text: #15803D; --success-bg: #DCFCE7; --success-border: #BBF7D0;
-      --info-text:    #0369A1; --info-bg:    #E0F2FE; --info-border:    #BAE6FD;
-      --warn-text:    #B45309; --warn-bg:    #FEF3C7; --warn-border:    #FDE68A;
-      --danger-text:  #B91C1C; --danger-bg:  #FEE2E2; --danger-border:  #FECACA;
+      --shadow-xs:   0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm:   0 4px 12px rgba(30, 27, 75, 0.06);
+      --shadow-md:   0 10px 28px rgba(30, 27, 75, 0.09);
+      --shadow-lg:   0 24px 48px rgba(15, 23, 42, 0.16);
+      --shadow-glow: 0 8px 24px rgba(79, 70, 229, 0.28);
 
-      /* Elevation & Radius */
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.14);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 18px;
-      --radius-pill: 999px;
-      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --r-sm:   8px;
+      --r-md:   13px;
+      --r-lg:   18px;
+      --r-xl:   22px;
+      --r-pill: 999px;
+      --ease:   0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -66,7 +80,7 @@
     body {
       font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
       background: var(--bg-page);
-      color: var(--text-primary);
+      color: var(--text-main);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
@@ -75,742 +89,735 @@
 
     .container {
       width: 100%;
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 0 18px;
     }
 
-    /* ---------- Top Utility Strip ---------- */
+    /* ================= BUTTONS & TAGS ================= */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 16px; border-radius: var(--r-sm);
+      font-size: 13.5px; font-weight: 600; border: 1px solid transparent;
+      cursor: pointer; transition: all var(--ease); white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-600) 0%, var(--blue-600) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(79, 70, 229, 0.36); }
+    .btn-coral {
+      background: linear-gradient(135deg, var(--coral-500) 0%, var(--coral-600) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28);
+    }
+    .btn-coral:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(249, 115, 22, 0.38); }
+    .btn-outline {
+      background: var(--bg-card); color: var(--text-main); border-color: var(--border-md);
+    }
+    .btn-outline:hover { border-color: var(--primary-600); color: var(--primary-600); background: var(--primary-50); }
+    .btn-soft {
+      background: var(--primary-50); color: var(--primary-700); border-color: var(--primary-100);
+    }
+    .btn-soft:hover { background: var(--primary-100); }
+    .btn-dark {
+      background: var(--primary-950); color: #FFFFFF;
+    }
+    .btn-dark:hover { background: var(--primary-900); }
+    .btn-danger-soft {
+      background: var(--rose-100); color: var(--rose-700); border-color: #FECDD3;
+    }
+    .btn-danger-soft:hover { background: #FECDD3; }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%); color: #FFFFFF;
+    }
+    .btn-whatsapp:hover { filter: brightness(0.95); }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
+    .btn-xs { padding: 4px 9px; font-size: 11.5px; }
+    .btn-lg { padding: 12px 22px; font-size: 15px; border-radius: var(--r-md); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: var(--r-pill);
+      font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .badge-indigo { background: var(--primary-100); color: var(--primary-700); }
+    .badge-coral  { background: var(--coral-100); color: var(--coral-700); }
+    .badge-green  { background: var(--emerald-100); color: var(--emerald-700); }
+    .badge-sky    { background: var(--sky-100); color: var(--sky-700); }
+    .badge-amber  { background: var(--amber-100); color: var(--amber-700); }
+    .badge-rose   { background: var(--rose-100); color: var(--rose-700); }
+
+    /* ================= TOP ANNOUNCEMENT BAR ================= */
     .top-strip {
-      background: var(--brand-950);
-      color: #CCFBF1;
+      background: linear-gradient(90deg, #0F172A 0%, #1E1B4B 55%, #312E81 100%);
+      color: #E0E7FF;
       font-size: 12.5px;
       padding: 7px 0;
-      border-bottom: 1px solid rgba(94, 234, 212, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .top-strip-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
     }
-    .top-strip-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 500;
-    }
-    .pulse-dot {
+    .top-strip-left { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+    .live-dot {
       width: 8px; height: 8px; border-radius: 50%;
-      background: #34D399;
-      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+      background: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.3);
       flex-shrink: 0;
     }
-    .top-strip-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
+    .strip-btn {
+      background: rgba(249, 115, 22, 0.16);
+      border: 1px solid rgba(251, 146, 60, 0.4);
+      color: #FDBA74;
+      padding: 3px 10px; border-radius: var(--r-pill);
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      transition: all var(--ease);
     }
-    .strip-link {
-      background: none; border: none; color: #FDE68A;
-      font-size: 12.5px; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 5px;
-      transition: opacity var(--transition);
-    }
-    .strip-link:hover { opacity: 0.85; text-decoration: underline; }
+    .strip-btn:hover { background: var(--coral-500); color: #FFFFFF; }
 
-    /* ---------- Sticky Main Header ---------- */
+    /* ================= STICKY HEADER ================= */
     .header {
       position: sticky; top: 0; z-index: 90;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       box-shadow: var(--shadow-xs);
     }
     .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 11px 0;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 11px 0; flex-wrap: wrap;
     }
     .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 10px;
+      cursor: pointer; flex-shrink: 0;
     }
-    .brand-logo svg { width: 42px; height: 42px; flex-shrink: 0; }
-    .brand-wordmark { display: flex; flex-direction: column; line-height: 1.05; }
-    .brand-name {
-      font-size: 22px; font-weight: 800; letter-spacing: -0.5px;
-      color: var(--text-primary);
-    }
-    .brand-name span { color: var(--brand-700); }
-    .brand-sub {
-      font-size: 10px; font-weight: 700; letter-spacing: 1.2px;
-      text-transform: uppercase; color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .brand-logo svg { width: 42px; height: 42px; }
+    .brand-name { font-size: 22px; font-weight: 800; letter-spacing: -0.6px; color: var(--primary-950); line-height: 1.05; }
+    .brand-name span { color: var(--primary-600); }
+    .brand-sub { font-size: 10px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--text-muted); margin-top: 2px; }
 
-    .header-search {
-      flex: 1;
-      min-width: 220px;
-      max-width: 440px;
-      position: relative;
-    }
+    .header-search { flex: 1; min-width: 220px; max-width: 440px; position: relative; }
     .header-search input {
-      width: 100%;
-      padding: 10px 16px 10px 42px;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid var(--border);
-      background: var(--bg-subtle);
-      font-size: 14px;
-      color: var(--text-primary);
-      outline: none;
-      transition: all var(--transition);
+      width: 100%; padding: 10px 16px 10px 42px;
+      border-radius: var(--r-pill); border: 1.5px solid var(--border);
+      background: var(--bg-page); font-size: 14px; color: var(--text-main);
+      outline: none; transition: all var(--ease);
     }
     .header-search input:focus {
-      background: var(--bg-surface);
-      border-color: var(--brand-600);
-      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+      background: #FFFFFF; border-color: var(--primary-600);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
     }
-    .header-search .search-ico {
-      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
-      color: var(--text-muted); pointer-events: none;
-    }
+    .header-search .search-ico { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 9px 15px; border-radius: var(--radius-sm);
-      font-size: 13.5px; font-weight: 600; border: 1px solid transparent;
-      cursor: pointer; transition: all var(--transition); white-space: nowrap;
-    }
-    .btn-primary {
-      background: var(--brand-700); color: #FFFFFF;
-      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
-    }
-    .btn-primary:hover { background: var(--brand-800); transform: translateY(-1px); }
-    .btn-accent {
-      background: var(--accent-500); color: #1E1B18; font-weight: 700;
-    }
-    .btn-accent:hover { background: var(--accent-600); color: #FFFFFF; }
-    .btn-outline {
-      background: var(--bg-surface); color: var(--text-primary);
-      border-color: var(--border-dark);
-    }
-    .btn-outline:hover { border-color: var(--brand-700); color: var(--brand-700); background: var(--brand-50); }
-    .btn-soft {
-      background: var(--brand-50); color: var(--brand-800);
-      border-color: var(--brand-100);
-    }
-    .btn-soft:hover { background: var(--brand-100); }
-    .btn-dark {
-      background: var(--text-primary); color: #FFFFFF;
-    }
-    .btn-dark:hover { background: #1E293B; }
-    .btn-whatsapp {
-      background: #16A34A; color: #FFFFFF;
-    }
-    .btn-whatsapp:hover { background: #15803D; }
-    .btn-sm { padding: 6px 11px; font-size: 12.5px; }
-    .btn-lg { padding: 12px 22px; font-size: 15px; border-radius: var(--radius-md); }
-
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pincode-pill {
       display: inline-flex; align-items: center; gap: 6px;
-      background: var(--brand-50); color: var(--brand-800);
-      border: 1px solid var(--brand-100);
-      padding: 7px 12px; border-radius: var(--radius-pill);
+      background: var(--primary-50); color: var(--primary-700);
+      border: 1px solid var(--primary-100);
+      padding: 7px 12px; border-radius: var(--r-pill);
       font-size: 12.5px; font-weight: 700; cursor: pointer;
-      transition: all var(--transition);
     }
-    .pincode-pill:hover { background: var(--brand-100); }
-
+    .pincode-pill:hover { background: var(--primary-100); }
     .cart-btn { position: relative; }
     .cart-badge {
       position: absolute; top: -6px; right: -6px;
       min-width: 20px; height: 20px; padding: 0 5px;
-      border-radius: var(--radius-pill);
-      background: var(--accent-600); color: #FFFFFF;
-      font-size: 11px; font-weight: 800;
-      display: flex; align-items: center; justify-content: center;
+      border-radius: var(--r-pill); background: var(--coral-500); color: #FFFFFF;
+      font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center;
       border: 2px solid #FFFFFF;
     }
 
-    /* ---------- Hero Section ---------- */
+    /* ================= HERO SECTION ================= */
     .hero {
-      background: linear-gradient(135deg, var(--brand-950) 0%, var(--brand-900) 55%, var(--brand-800) 100%);
+      background:
+        radial-gradient(circle at 88% 18%, rgba(249, 115, 22, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 14% 85%, rgba(56, 189, 248, 0.22) 0%, transparent 42%),
+        linear-gradient(135deg, #0F172A 0%, #1E1B4B 52%, #312E81 100%);
       color: #FFFFFF;
-      padding: 36px 0 42px;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: "";
-      position: absolute; top: -80px; right: -80px;
-      width: 340px; height: 340px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(20, 184, 166, 0.24) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero::after {
-      content: "";
-      position: absolute; bottom: -100px; left: -60px;
-      width: 280px; height: 280px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.16) 0%, transparent 70%);
-      pointer-events: none;
+      padding: 38px 0 44px;
+      position: relative; overflow: hidden;
     }
     .hero-grid {
       position: relative; z-index: 2;
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 28px;
-      align-items: center;
+      display: grid; grid-template-columns: 1.25fr 0.95fr;
+      gap: 30px; align-items: center;
     }
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 7px;
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(94, 234, 212, 0.3);
-      color: #99F6E4;
-      padding: 5px 13px; border-radius: var(--radius-pill);
-      font-size: 12.5px; font-weight: 600;
-      margin-bottom: 14px;
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(165, 180, 252, 0.3);
+      color: #C7D2FE; padding: 5px 14px; border-radius: var(--r-pill);
+      font-size: 12.5px; font-weight: 600; margin-bottom: 14px;
     }
     .hero h1 {
-      font-size: clamp(26px, 3.6vw, 40px);
-      font-weight: 800; line-height: 1.2;
-      letter-spacing: -0.6px; margin-bottom: 12px;
+      font-size: clamp(27px, 3.8vw, 43px); font-weight: 800; line-height: 1.18;
+      letter-spacing: -0.8px; margin-bottom: 13px;
     }
-    .hero h1 .hl { color: #FBBF24; }
-    .hero p {
-      font-size: 15.5px; color: #CBD5E1; max-width: 560px;
-      margin-bottom: 20px;
+    .hero h1 .hl {
+      background: linear-gradient(90deg, #FB923C 0%, #FBBF24 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .trust-row {
-      display: flex; flex-wrap: wrap; gap: 10px;
-    }
+    .hero p { font-size: 15.5px; color: #CBD5E1; max-width: 560px; margin-bottom: 22px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .trust-chip {
       display: inline-flex; align-items: center; gap: 6px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 6px 12px; border-radius: var(--radius-sm);
+      padding: 7px 13px; border-radius: var(--r-sm);
       font-size: 12.5px; font-weight: 600; color: #F1F5F9;
+      backdrop-filter: blur(6px);
     }
 
-    /* Pincode Card inside Hero */
     .pincode-card {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border-radius: var(--radius-lg);
-      padding: 20px;
+      background: rgba(255, 255, 255, 0.98); color: var(--text-main);
+      border-radius: var(--r-xl); padding: 22px;
       box-shadow: var(--shadow-lg);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
-    .pincode-card h3 {
-      font-size: 16px; font-weight: 700; margin-bottom: 4px;
-      display: flex; align-items: center; gap: 8px;
-      color: var(--brand-900);
-    }
-    .pincode-card .sub {
-      font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;
-    }
-    .pin-input-row {
-      display: flex; gap: 8px; margin-bottom: 10px;
-    }
+    .pincode-card h3 { font-size: 16.5px; font-weight: 800; color: var(--primary-900); margin-bottom: 4px; }
+    .pincode-card .sub { font-size: 13px; color: var(--text-muted); margin-bottom: 13px; }
+    .pin-input-row { display: flex; gap: 8px; margin-bottom: 11px; }
     .pin-input-row input {
-      flex: 1; padding: 10px 13px;
-      border: 1.5px solid var(--border-dark); border-radius: var(--radius-sm);
-      font-size: 14.5px; font-weight: 600; letter-spacing: 0.5px; outline: none;
+      flex: 1; padding: 10px 14px; border: 1.5px solid var(--border-md);
+      border-radius: var(--r-sm); font-size: 14.5px; font-weight: 700; outline: none;
     }
-    .pin-input-row input:focus { border-color: var(--brand-700); }
-    .pin-quick-chips {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
-    }
+    .pin-input-row input:focus { border-color: var(--primary-600); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); }
+    .pin-quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .pin-chip {
-      background: var(--bg-subtle); border: 1px solid var(--border);
-      color: var(--text-secondary); padding: 4px 9px;
-      border-radius: var(--radius-pill); font-size: 11.5px; font-weight: 600;
-      cursor: pointer; transition: all var(--transition);
+      background: var(--bg-page); border: 1px solid var(--border);
+      color: var(--text-body); padding: 4px 10px; border-radius: var(--r-pill);
+      font-size: 11.5px; font-weight: 600; cursor: pointer; transition: all var(--ease);
     }
     .pin-chip:hover, .pin-chip.active {
-      background: var(--brand-50); border-color: var(--brand-600); color: var(--brand-800);
+      background: var(--primary-600); border-color: var(--primary-600); color: #FFFFFF;
     }
     .pin-result {
-      padding: 10px 12px; border-radius: var(--radius-sm);
-      font-size: 13px; font-weight: 500;
-      background: var(--success-bg); color: var(--success-text);
-      border: 1px solid var(--success-border);
+      padding: 11px 13px; border-radius: var(--r-sm); font-size: 13px; font-weight: 500;
+      background: var(--emerald-50); color: var(--emerald-700); border: 1px solid var(--emerald-100);
     }
-    .pin-result.error {
-      background: var(--danger-bg); color: var(--danger-text);
-      border-color: var(--danger-border);
+    .pin-result.error { background: var(--rose-100); color: var(--rose-700); border-color: #FECDD3; }
+
+    /* ================= BRAND SPOTLIGHT BAR ================= */
+    .brand-strip-wrap {
+      background: #FFFFFF; border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .brand-strip {
+      display: flex; align-items: center; gap: 10px; overflow-x: auto; padding-bottom: 2px;
+    }
+    .brand-strip-label { font-size: 12px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.7px; white-space: nowrap; margin-right: 4px; }
+    .brand-chip {
+      padding: 6px 14px; border-radius: var(--r-pill);
+      border: 1px solid var(--border); background: var(--bg-page);
+      color: var(--text-body); font-size: 13px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: all var(--ease);
+    }
+    .brand-chip:hover { border-color: var(--primary-500); color: var(--primary-600); }
+    .brand-chip.active {
+      background: var(--primary-950); color: #FFFFFF; border-color: var(--primary-950);
     }
 
-    /* ---------- Filter & Catalog Section ---------- */
-    .section { padding: 32px 0; }
+    /* ================= CATALOG & CARDS ================= */
+    .section { padding: 34px 0; }
     .section-head {
       display: flex; align-items: flex-end; justify-content: space-between;
       gap: 14px; flex-wrap: wrap; margin-bottom: 18px;
     }
-    .section-head h2 {
-      font-size: 22px; font-weight: 800; color: var(--text-primary);
-      letter-spacing: -0.3px;
-    }
-    .section-head p { font-size: 13.5px; color: var(--text-secondary); }
+    .section-head h2 { font-size: 23px; font-weight: 800; color: var(--primary-950); letter-spacing: -0.4px; }
+    .section-head p { font-size: 13.5px; color: var(--text-muted); }
 
     .filter-bar {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap;
-      background: var(--bg-surface);
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-xs);
+      gap: 12px; flex-wrap: wrap; background: #FFFFFF;
+      padding: 12px 15px; border-radius: var(--r-md);
+      border: 1px solid var(--border); box-shadow: var(--shadow-xs);
       margin-bottom: 22px;
     }
     .cat-pills { display: flex; flex-wrap: wrap; gap: 7px; }
     .cat-pill {
-      padding: 7px 14px; border-radius: var(--radius-pill);
+      padding: 7px 14px; border-radius: var(--r-pill);
       border: 1px solid var(--border); background: var(--bg-page);
-      color: var(--text-secondary); font-size: 13px; font-weight: 600;
-      cursor: pointer; transition: all var(--transition);
+      color: var(--text-body); font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: all var(--ease);
     }
-    .cat-pill:hover { border-color: var(--brand-600); color: var(--brand-700); }
+    .cat-pill:hover { border-color: var(--primary-500); color: var(--primary-600); }
     .cat-pill.active {
-      background: var(--brand-700); color: #FFFFFF; border-color: var(--brand-700);
-      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.22);
+      background: linear-gradient(135deg, var(--primary-600), var(--blue-600));
+      color: #FFFFFF; border-color: transparent;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
     }
-    .filter-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .select-control {
-      padding: 7px 12px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border-dark); background: var(--bg-surface);
-      color: var(--text-primary); font-size: 13px; font-weight: 600; outline: none;
+      padding: 8px 12px; border-radius: var(--r-sm);
+      border: 1px solid var(--border-md); background: #FFFFFF;
+      color: var(--text-main); font-size: 13px; font-weight: 600; outline: none;
     }
 
-    /* ---------- Product Grid & Cards ---------- */
     .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
-      gap: 18px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(276px, 1fr)); gap: 20px;
     }
     .product-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
+      background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: var(--r-lg); overflow: hidden;
       display: flex; flex-direction: column;
-      transition: all var(--transition);
-      box-shadow: var(--shadow-xs);
+      transition: all var(--ease); box-shadow: var(--shadow-xs);
     }
     .product-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--brand-500);
+      transform: translateY(-4px); border-color: var(--primary-500);
       box-shadow: var(--shadow-md);
     }
     .product-visual {
-      position: relative;
-      height: 185px;
-      background: linear-gradient(180deg, #F8FAFC 0%, #EEF6F5 100%);
+      position: relative; height: 192px;
+      background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #EEF2FF 100%);
       display: flex; align-items: center; justify-content: center;
-      padding: 16px;
-      border-bottom: 1px solid var(--border);
+      padding: 16px; border-bottom: 1px solid var(--border);
     }
     .badge-discount {
-      position: absolute; top: 11px; left: 11px;
-      background: var(--accent-100); color: var(--accent-700);
-      border: 1px solid #FDE68A;
-      font-size: 11.5px; font-weight: 800;
-      padding: 3px 9px; border-radius: var(--radius-pill);
+      position: absolute; top: 12px; left: 12px;
+      background: linear-gradient(135deg, var(--coral-500), var(--coral-600));
+      color: #FFFFFF; font-size: 11px; font-weight: 800;
+      padding: 4px 10px; border-radius: var(--r-pill);
+      box-shadow: 0 3px 8px rgba(249, 115, 22, 0.28);
     }
     .badge-shops {
-      position: absolute; top: 11px; right: 11px;
-      background: var(--brand-900); color: #FFFFFF;
-      font-size: 11px; font-weight: 700;
-      padding: 3px 9px; border-radius: var(--radius-pill);
+      position: absolute; top: 12px; right: 12px;
+      background: rgba(15, 23, 42, 0.88); color: #FFFFFF;
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: var(--r-pill);
     }
-    .product-body {
-      padding: 15px; display: flex; flex-direction: column; flex: 1;
-    }
-    .product-brand {
-      font-size: 11.5px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.6px; color: var(--brand-700); margin-bottom: 3px;
-    }
-    .product-title {
-      font-size: 15.5px; font-weight: 700; color: var(--text-primary);
-      margin-bottom: 5px; line-height: 1.3;
-    }
-    .product-specs {
-      font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px;
+    .product-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .product-meta-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .product-brand { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--primary-600); }
+    .product-rating { font-size: 12px; font-weight: 700; color: var(--amber-700); background: var(--amber-100); padding: 1px 7px; border-radius: var(--r-pill); }
+    .product-title { font-size: 15.5px; font-weight: 700; color: var(--text-main); margin-bottom: 5px; line-height: 1.32; }
+    .product-specs { font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px; }
+    .best-shop-line {
+      font-size: 12px; color: var(--emerald-700); background: var(--emerald-50);
+      border: 1px solid var(--emerald-100); padding: 5px 9px; border-radius: 8px;
+      font-weight: 600; margin-bottom: 12px;
     }
     .price-box {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      display: flex; align-items: baseline; justify-content: space-between;
-      gap: 8px; margin-bottom: 12px;
+      margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--border);
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px;
     }
-    .price-main { font-size: 20px; font-weight: 800; color: var(--text-primary); }
-    .price-mrp {
-      font-size: 12.5px; color: var(--text-muted);
-      text-decoration: line-through; margin-left: 6px;
-    }
-    .price-label { font-size: 11px; color: var(--success-text); font-weight: 700; }
+    .price-main { font-size: 21px; font-weight: 800; color: var(--primary-950); }
+    .price-mrp { font-size: 12.5px; color: var(--text-muted); text-decoration: line-through; margin-left: 6px; }
 
-    /* ---------- How It Works & Partner CTA ---------- */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
+    /* ================= STEPS & PARTNER CTA ================= */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 16px; }
     .step-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      box-shadow: var(--shadow-xs);
+      background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 20px; box-shadow: var(--shadow-xs);
     }
     .step-num {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: var(--brand-50); color: var(--brand-700);
-      border: 1px solid var(--brand-100);
-      font-weight: 800; font-size: 15px;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 10px;
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary-50), var(--primary-100));
+      color: var(--primary-700); font-weight: 800; font-size: 16px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
     }
-    .step-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
-    .step-card p { font-size: 13px; color: var(--text-secondary); }
+    .step-card h4 { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
+    .step-card p { font-size: 13px; color: var(--text-muted); }
 
     .partner-banner {
-      background: linear-gradient(120deg, var(--brand-900) 0%, #134E4A 100%);
-      color: #FFFFFF;
-      border-radius: var(--radius-lg);
-      padding: 28px;
+      background: linear-gradient(125deg, #0F172A 0%, #312E81 60%, #4F46E5 100%);
+      color: #FFFFFF; border-radius: var(--r-xl); padding: 30px;
       display: flex; align-items: center; justify-content: space-between;
-      gap: 20px; flex-wrap: wrap;
-      box-shadow: var(--shadow-md);
+      gap: 20px; flex-wrap: wrap; box-shadow: var(--shadow-md);
     }
-    .partner-banner h3 { font-size: 21px; font-weight: 800; margin-bottom: 6px; }
-    .partner-banner p { font-size: 14px; color: #CCFBF1; max-width: 600px; }
+    .partner-banner h3 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .partner-banner p { font-size: 14px; color: #E0E7FF; max-width: 610px; }
 
-    /* ---------- Footer ---------- */
+    /* ================= FOOTER ================= */
     .footer {
-      background: var(--brand-950);
-      color: #CBD5E1;
-      padding: 40px 0 24px;
-      margin-top: 28px;
-      border-top: 3px solid var(--brand-700);
+      background: var(--primary-950); color: #CBD5E1;
+      padding: 42px 0 24px; margin-top: 28px;
+      border-top: 3px solid var(--primary-600);
     }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 26px;
-    }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; margin-bottom: 26px; }
     .footer h4 { color: #FFFFFF; font-size: 14.5px; font-weight: 700; margin-bottom: 10px; }
     .footer ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
-    .footer ul li a:hover { color: #5EEAD4; }
+    .footer ul li a:hover { color: #FB923C; }
     .footer-bottom {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 16px;
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
       font-size: 12.5px; color: #94A3B8;
     }
 
-    /* ---------- Modals & Drawers ---------- */
+    /* ================= MODALS & DRAWERS ================= */
     .overlay {
       position: fixed; inset: 0; z-index: 200;
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center;
-      padding: 16px;
+      background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(5px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .overlay.open { display: flex; }
     .modal {
-      background: var(--bg-surface);
-      width: 100%; max-width: 680px; max-height: 90vh;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex; flex-direction: column;
-      box-shadow: var(--shadow-lg);
-      animation: popIn 0.18s ease-out;
+      background: #FFFFFF; width: 100%; max-width: 700px; max-height: 90vh;
+      border-radius: var(--r-xl); overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: var(--shadow-lg); animation: popIn 0.18s ease-out;
     }
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.96) translateY(8px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .modal-head {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
       background: var(--bg-page);
     }
-    .modal-head h3 { font-size: 17px; font-weight: 800; color: var(--text-primary); }
+    .modal-head h3 { font-size: 17px; font-weight: 800; color: var(--primary-950); }
     .close-btn {
-      width: 32px; height: 32px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--bg-surface);
-      color: var(--text-secondary); font-size: 18px; cursor: pointer;
+      width: 32px; height: 32px; border-radius: 9px;
+      border: 1px solid var(--border); background: #FFFFFF;
+      color: var(--text-body); font-size: 18px; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
     }
-    .close-btn:hover { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+    .close-btn:hover { background: var(--rose-100); color: var(--rose-700); border-color: #FECDD3; }
     .modal-body { padding: 20px; overflow-y: auto; }
 
-    /* Shop Offer Comparison Row */
     .offer-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     .offer-card {
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 13px 15px;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap;
-      transition: all var(--transition);
+      border: 1.5px solid var(--border); border-radius: var(--r-md); padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .offer-card.best {
-      border-color: var(--brand-600);
-      background: var(--brand-50);
-    }
-    .offer-shop-name { font-size: 14.5px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .offer-meta { font-size: 12.5px; color: var(--text-secondary); margin-top: 3px; }
-    .tag {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 2px 8px; border-radius: var(--radius-pill);
-      font-size: 11px; font-weight: 700; border: 1px solid transparent;
-    }
-    .tag-gold { background: var(--accent-100); color: var(--accent-700); border-color: #FDE68A; }
-    .tag-success { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
-    .tag-info { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
-    .tag-warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
-    .tag-danger { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+    .offer-card.best { border-color: var(--primary-600); background: var(--primary-50); }
+    .offer-shop-name { font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .offer-meta { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
 
-    /* Drawer for Cart */
     .drawer-overlay {
       position: fixed; inset: 0; z-index: 210;
-      background: rgba(15, 23, 42, 0.52);
+      background: rgba(15, 23, 42, 0.56); backdrop-filter: blur(4px);
       display: none; justify-content: flex-end;
     }
     .drawer-overlay.open { display: flex; }
     .drawer {
-      width: 100%; max-width: 420px; height: 100%;
-      background: var(--bg-surface);
-      display: flex; flex-direction: column;
-      box-shadow: -10px 0 36px rgba(15, 23, 42, 0.18);
+      width: 100%; max-width: 430px; height: 100%;
+      background: #FFFFFF; display: flex; flex-direction: column;
+      box-shadow: -12px 0 38px rgba(15, 23, 42, 0.2);
     }
-    .cart-item {
-      display: flex; gap: 12px; padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
+    .cart-item { display: flex; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--border); }
     .qty-box {
       display: inline-flex; align-items: center; gap: 8px;
-      border: 1px solid var(--border-dark); border-radius: 8px; padding: 2px 6px;
+      border: 1px solid var(--border-md); border-radius: 8px; padding: 2px 7px;
     }
-    .qty-box button {
-      background: none; border: none; font-weight: 800; font-size: 15px;
-      cursor: pointer; color: var(--brand-700); width: 22px;
-    }
+    .qty-box button { background: none; border: none; font-weight: 800; font-size: 15px; cursor: pointer; color: var(--primary-600); width: 22px; }
 
-    /* Forms */
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
     .form-group.full { grid-column: 1 / -1; }
-    .form-group label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); }
+    .form-group label { font-size: 12px; font-weight: 700; color: var(--text-body); }
     .form-group input, .form-group select, .form-group textarea {
-      padding: 9px 12px; border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border-dark); font-size: 14px; outline: none;
+      padding: 9px 12px; border-radius: var(--r-sm);
+      border: 1.5px solid var(--border-md); font-size: 13.5px; outline: none; background: #FFFFFF;
     }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      border-color: var(--brand-700);
-    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--primary-600); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
 
-    /* Tracking Timeline */
-    .timeline {
-      display: flex; flex-direction: column; gap: 10px;
-      margin: 16px 0; padding-left: 14px;
-      border-left: 2.5px solid var(--border);
-    }
+    .timeline { display: flex; flex-direction: column; gap: 11px; margin: 16px 0; padding-left: 14px; border-left: 2.5px solid var(--border); }
     .tl-step { position: relative; padding-left: 16px; }
     .tl-step::before {
       content: ""; position: absolute; left: -21px; top: 4px;
-      width: 11px; height: 11px; border-radius: 50%;
-      background: var(--border-dark); border: 2px solid #FFFFFF;
+      width: 11px; height: 11px; border-radius: 50%; background: var(--border-md); border: 2px solid #FFFFFF;
     }
-    .tl-step.done { border-color: var(--brand-600); }
-    .tl-step.done::before { background: var(--brand-600); box-shadow: 0 0 0 3px var(--brand-100); }
-    .tl-step.current::before { background: var(--accent-500); box-shadow: 0 0 0 4px var(--accent-100); }
+    .tl-step.done::before { background: var(--primary-600); box-shadow: 0 0 0 3px var(--primary-100); }
+    .tl-step.current::before { background: var(--coral-500); box-shadow: 0 0 0 4px var(--coral-100); }
 
-    /* ---------- Admin Panel View ---------- */
-    #adminView { display: none; padding-bottom: 48px; }
-    .admin-bar {
-      background: var(--brand-950); color: #FFFFFF;
-      padding: 18px 0; border-bottom: 3px solid var(--accent-500);
+    /* =====================================================================
+       PRO SAAS ADMIN DASHBOARD LAYOUT (DARK SIDEBAR + PEARL WORKSPACE)
+       ===================================================================== */
+    #adminView {
+      display: none;
+      min-height: 100vh;
+      background: var(--bg-page);
     }
-    .admin-bar-inner {
+    .admin-shell {
+      display: grid;
+      grid-template-columns: 264px 1fr;
+      min-height: 100vh;
+    }
+    .admin-sidebar {
+      background: linear-gradient(180deg, #0F172A 0%, #1E1B4B 100%);
+      color: #CBD5E1;
+      display: flex; flex-direction: column;
+      padding: 20px 14px;
+      position: sticky; top: 0; height: 100vh;
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      z-index: 120;
+    }
+    .adm-brand {
+      display: flex; align-items: center; gap: 10px;
+      padding: 4px 10px 18px; margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .adm-brand svg { width: 38px; height: 38px; flex-shrink: 0; }
+    .adm-brand-title { font-size: 18px; font-weight: 800; color: #FFFFFF; line-height: 1.1; }
+    .adm-brand-title span { color: #818CF8; }
+    .adm-brand-badge {
+      display: inline-block; font-size: 10px; font-weight: 800;
+      color: #FDBA74; background: rgba(249, 115, 22, 0.16);
+      padding: 1px 7px; border-radius: var(--r-pill); margin-top: 3px;
+    }
+
+    .adm-nav-label {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.1px; color: #64748B; padding: 10px 12px 6px;
+    }
+    .adm-nav { display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
+    .adm-nav-item {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; flex-wrap: wrap;
+      gap: 10px; padding: 10px 12px; border-radius: 10px;
+      background: transparent; border: none; color: #CBD5E1;
+      font-size: 13.5px; font-weight: 600; cursor: pointer; text-align: left;
+      transition: all var(--ease); width: 100%;
     }
-    .admin-tabs {
-      display: flex; gap: 8px; flex-wrap: wrap;
-      margin: 20px 0; border-bottom: 1px solid var(--border); padding-bottom: 12px;
+    .adm-nav-item:hover { background: rgba(255, 255, 255, 0.07); color: #FFFFFF; }
+    .adm-nav-item.active {
+      background: linear-gradient(135deg, var(--primary-600) 0%, var(--blue-600) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
     }
-    .admin-tab {
-      padding: 9px 16px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border); background: var(--bg-surface);
-      font-weight: 700; font-size: 13.5px; color: var(--text-secondary); cursor: pointer;
+    .adm-nav-count {
+      background: rgba(249, 115, 22, 0.9); color: #FFFFFF;
+      font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: var(--r-pill);
     }
-    .admin-tab.active {
-      background: var(--brand-700); color: #FFFFFF; border-color: var(--brand-700);
+
+    .adm-sidebar-foot {
+      padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex; flex-direction: column; gap: 8px;
     }
+
+    /* Admin Main Area */
+    .admin-main { display: flex; flex-direction: column; min-width: 0; }
+    .admin-topbar {
+      background: #FFFFFF; border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 80;
+    }
+    .admin-topbar-left { display: flex; align-items: center; gap: 12px; }
+    .adm-mobile-btn {
+      display: none; background: var(--bg-page); border: 1px solid var(--border-md);
+      border-radius: 8px; padding: 7px 11px; font-size: 16px; cursor: pointer;
+    }
+    .admin-page-title { font-size: 19px; font-weight: 800; color: var(--primary-950); }
+    .admin-page-sub { font-size: 12.5px; color: var(--text-muted); }
+    .admin-topbar-right { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+
+    .admin-workspace { padding: 24px; max-width: 1360px; width: 100%; margin: 0 auto; }
+
+    /* KPI Cards */
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px; margin-bottom: 22px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px; margin-bottom: 22px;
     }
     .kpi-card {
-      background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 16px;
-      border-top: 3.5px solid var(--brand-700);
-      box-shadow: var(--shadow-xs);
+      background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 18px 20px;
+      box-shadow: var(--shadow-xs); position: relative; overflow: hidden;
     }
-    .kpi-card.amber { border-top-color: var(--accent-500); }
-    .kpi-card.info { border-top-color: var(--info-text); }
-    .kpi-label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
-    .kpi-val { font-size: 24px; font-weight: 800; color: var(--text-primary); margin-top: 4px; }
+    .kpi-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: var(--primary-600);
+    }
+    .kpi-card.coral::before   { background: var(--coral-500); }
+    .kpi-card.emerald::before { background: var(--emerald-500); }
+    .kpi-card.sky::before     { background: #0EA5E9; }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .kpi-icon {
+      width: 40px; height: 40px; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center; font-size: 19px;
+      background: var(--primary-50);
+    }
+    .kpi-card.coral .kpi-icon   { background: var(--coral-50); }
+    .kpi-card.emerald .kpi-icon { background: var(--emerald-50); }
+    .kpi-card.sky .kpi-icon     { background: var(--sky-100); }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-val { font-size: 26px; font-weight: 800; color: var(--primary-950); margin-top: 2px; letter-spacing: -0.5px; }
+    .kpi-foot { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
 
-    .table-wrap {
-      background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: var(--radius-md); overflow-x: auto; box-shadow: var(--shadow-xs);
+    /* Admin Panels & Charts */
+    .adm-grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; margin-bottom: 20px; }
+    .adm-card {
+      background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 20px; box-shadow: var(--shadow-xs);
+      margin-bottom: 18px;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th {
-      background: var(--bg-subtle); color: var(--text-secondary);
-      text-align: left; padding: 11px 14px; font-size: 12px;
-      text-transform: uppercase; letter-spacing: 0.4px;
+    .adm-card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 15px;
+    }
+    .adm-card-head h3 { font-size: 15.5px; font-weight: 800; color: var(--primary-950); }
+
+    /* CSS Bar Chart */
+    .chart-bars {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px;
+      align-items: end; height: 185px; padding-top: 14px;
       border-bottom: 1px solid var(--border);
     }
-    td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .chart-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .chart-val { font-size: 10.5px; font-weight: 700; color: var(--text-muted); }
+    .chart-bar {
+      width: 100%; max-width: 38px; border-radius: 8px 8px 3px 3px;
+      background: linear-gradient(180deg, var(--primary-500) 0%, var(--primary-700) 100%);
+      transition: height 0.35s ease; min-height: 8px; position: relative;
+    }
+    .chart-bar:hover { background: linear-gradient(180deg, var(--coral-500), var(--coral-600)); }
+    .chart-day { font-size: 11.5px; font-weight: 700; color: var(--text-body); margin-top: 6px; }
+
+    /* Progress Bars */
+    .prog-row { margin-bottom: 12px; }
+    .prog-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+    .prog-track { height: 8px; border-radius: var(--r-pill); background: var(--bg-muted); overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: var(--r-pill); }
+
+    /* Admin Tables & Toolbar */
+    .adm-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .adm-search {
+      padding: 8px 13px; border-radius: var(--r-sm);
+      border: 1.5px solid var(--border-md); font-size: 13px; min-width: 220px; outline: none;
+    }
+    .adm-search:focus { border-color: var(--primary-600); }
+
+    .table-wrap {
+      background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: var(--r-md); overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      background: #F8FAFC; color: var(--text-muted);
+      text-align: left; padding: 11px 14px; font-size: 11.5px;
+      text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #FAFBFD; }
     .inline-input {
-      width: 92px; padding: 5px 8px; border-radius: 6px;
-      border: 1px solid var(--border-dark); font-size: 13px; font-weight: 600;
+      width: 88px; padding: 5px 8px; border-radius: 7px;
+      border: 1.5px solid var(--border-md); font-size: 13px; font-weight: 700;
+    }
+    .inline-input:focus { border-color: var(--primary-600); outline: none; }
+
+    /* Invoice Preview */
+    .invoice-box {
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 20px; background: #FFFFFF;
     }
 
-    /* Toast Notification */
+    /* Toast */
     .toast {
-      position: fixed; bottom: 20px; right: 20px; z-index: 300;
-      background: var(--brand-950); color: #FFFFFF;
-      padding: 12px 18px; border-radius: var(--radius-md);
-      font-size: 13.5px; font-weight: 600;
-      border-left: 4px solid var(--accent-500);
-      box-shadow: var(--shadow-lg);
-      transform: translateY(100px); opacity: 0;
-      transition: all 0.25s ease;
+      position: fixed; bottom: 22px; right: 22px; z-index: 320;
+      background: var(--primary-950); color: #FFFFFF;
+      padding: 12px 18px; border-radius: var(--r-md); font-size: 13.5px; font-weight: 600;
+      border-left: 4px solid var(--coral-500); box-shadow: var(--shadow-lg);
+      transform: translateY(100px); opacity: 0; transition: all 0.25s ease;
     }
     .toast.show { transform: translateY(0); opacity: 1; }
 
-    @media (max-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr; }
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid, .adm-grid-2 { grid-template-columns: 1fr; }
+      .admin-shell { grid-template-columns: 1fr; }
+      .admin-sidebar {
+        position: fixed; left: -280px; top: 0; bottom: 0; width: 264px;
+        transition: left 0.25s ease; box-shadow: var(--shadow-lg);
+      }
+      .admin-sidebar.open { left: 0; }
+      .adm-mobile-btn { display: inline-flex; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
       .header-search { order: 3; max-width: 100%; flex-basis: 100%; }
     }
     @media (max-width: 560px) {
-      .footer-grid { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
-      .brand-name { font-size: 19px; }
+      .footer-grid, .form-grid { grid-template-columns: 1fr; }
+      .admin-workspace { padding: 14px; }
+      .admin-topbar { padding: 12px 14px; }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #invoicePrintArea, #invoicePrintArea * { visibility: visible; }
+      #invoicePrintArea { position: fixed; inset: 0; padding: 24px; background: #fff; }
     }
   </style>
 </head>
 <body>
 
-  <!-- TOP ANNOUNCEMENT BAR -->
-  <div class="top-strip">
-    <div class="container top-strip-inner">
-      <div class="top-strip-left">
-        <span class="pulse-dot"></span>
-        <span id="stripNotice">উত্তর দিনাজপুরের নির্বাচিত পিনকোডে দ্রুত লোকাল ডেলিভারি চালু হয়েছে (পাইলট ফেজ ১)</span>
-      </div>
-      <div class="top-strip-right">
-        <button class="strip-link" onclick="openPartnerModal()" id="stripPartnerBtn">🏪 দোকান পার্টনার হোন</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- STICKY HEADER -->
-  <header class="header" id="mainHeader">
-    <div class="container header-inner">
-      <div class="brand-logo" onclick="switchView('store')">
-        <svg viewBox="0 0 120 120" aria-label="MobiBazar Logo">
-          <defs>
-            <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#0D9488"/>
-              <stop offset="100%" stop-color="#0F514C"/>
-            </linearGradient>
-            <linearGradient id="hdrGold" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FBBF24"/>
-              <stop offset="100%" stop-color="#D97706"/>
-            </linearGradient>
-          </defs>
-          <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#hdrGrad)"/>
-          <path d="M44 33 C44 20, 76 20, 76 33" fill="none" stroke="#FBBF24" stroke-width="5.5" stroke-linecap="round"/>
-          <rect x="33" y="33" width="54" height="68" rx="12" fill="#FFFFFF"/>
-          <rect x="39" y="41" width="42" height="46" rx="6" fill="#F0FDFA"/>
-          <path d="M46 73 V53 L60 66 L74 53 V73" fill="none" stroke="#0F766E" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="52" y="92" width="16" height="3.8" rx="2" fill="#0F766E" opacity="0.45"/>
-          <circle cx="88" cy="36" r="11" fill="url(#hdrGold)" stroke="#0F514C" stroke-width="3"/>
-          <path d="M88 30.5 L89.6 34.4 L93.5 36 L89.6 37.6 L88 41.5 L86.4 37.6 L82.5 36 L86.4 34.4 Z" fill="#FFFFFF"/>
-        </svg>
-        <div class="brand-wordmark">
-          <div class="brand-name">Mobi<span>Bazar</span></div>
-          <div class="brand-sub" id="brandSubText">উত্তর দিনাজপুর</div>
+  <!-- ==================== STOREFRONT WRAPPER ==================== -->
+  <div id="storeWrapper">
+    <!-- TOP STRIP -->
+    <div class="top-strip">
+      <div class="container top-strip-inner">
+        <div class="top-strip-left">
+          <span class="live-dot"></span>
+          <span id="stripNotice">উত্তর দিনাজপুরের নির্বাচিত পিনকোডে দ্রুত লোকাল ডেলিভারি চালু (পাইলট ফেজ ১)</span>
+        </div>
+        <div>
+          <button class="strip-btn" onclick="openPartnerModal()" id="stripPartnerBtn">🏪 দোকান পার্টনার হোন</button>
         </div>
       </div>
-
-      <div class="header-search" id="headerSearchWrap">
-        <span class="search-ico">🔍</span>
-        <input type="text" id="searchInput" placeholder="ফোন, চার্জার, ইয়ারবাড বা ব্র্যান্ড খুঁজুন..." oninput="renderCatalog()" />
-      </div>
-
-      <div class="header-actions">
-        <button class="pincode-pill" onclick="scrollToPincode()" id="headerPinBtn">📍 733134 • রায়গঞ্জ</button>
-        <button class="btn btn-outline btn-sm" onclick="toggleLang()" id="langBtn">EN / বাংলা</button>
-        <button class="btn btn-outline btn-sm" onclick="openTrackModal()" id="trackNavBtn">📦 ট্র্যাক অর্ডার</button>
-        <button class="btn btn-soft btn-sm cart-btn" onclick="openCart()" id="cartNavBtn">
-          🛒 <span id="cartNavLabel">কার্ট</span>
-          <span class="cart-badge" id="cartCount">0</span>
-        </button>
-        <button class="btn btn-dark btn-sm" onclick="toggleAdminView()" id="adminToggleBtn">⚙️ Admin প্যানেল</button>
-      </div>
     </div>
-  </header>
 
-  <!-- ==================== STOREFRONT VIEW ==================== -->
-  <main id="storeView">
+    <!-- STICKY HEADER -->
+    <header class="header">
+      <div class="container header-inner">
+        <div class="brand-logo" onclick="switchView('store')">
+          <svg viewBox="0 0 120 120" aria-label="MobiBazar Logo">
+            <defs>
+              <linearGradient id="hdrIndigo" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4F46E5"/>
+                <stop offset="55%" stop-color="#2563EB"/>
+                <stop offset="100%" stop-color="#1E1B4B"/>
+              </linearGradient>
+              <linearGradient id="hdrCoral" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FB923C"/>
+                <stop offset="100%" stop-color="#EA580C"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#hdrIndigo)"/>
+            <path d="M44 33 C44 20, 76 20, 76 33" fill="none" stroke="#FB923C" stroke-width="5.5" stroke-linecap="round"/>
+            <rect x="33" y="33" width="54" height="68" rx="12" fill="#FFFFFF"/>
+            <rect x="39" y="41" width="42" height="46" rx="6" fill="#EEF2FF"/>
+            <path d="M46 73 V53 L60 66 L74 53 V73" fill="none" stroke="#4F46E5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="52" y="92" width="16" height="3.8" rx="2" fill="#4F46E5" opacity="0.4"/>
+            <circle cx="88" cy="36" r="11" fill="url(#hdrCoral)" stroke="#1E1B4B" stroke-width="3"/>
+            <path d="M88 30.5 L89.6 34.4 L93.5 36 L89.6 37.6 L88 41.5 L86.4 37.6 L82.5 36 L86.4 34.4 Z" fill="#FFFFFF"/>
+          </svg>
+          <div>
+            <div class="brand-name">Mobi<span>Bazar</span></div>
+            <div class="brand-sub" id="brandSubText">উত্তর দিনাজপুর</div>
+          </div>
+        </div>
+
+        <div class="header-search">
+          <span class="search-ico">🔍</span>
+          <input type="text" id="searchInput" placeholder="ফোন, চার্জার, ইয়ারবাড বা ব্র্যান্ড খুঁজুন..." oninput="renderCatalog()" />
+        </div>
+
+        <div class="header-actions">
+          <button class="pincode-pill" onclick="scrollToPincode()" id="headerPinBtn">📍 733134 • রায়গঞ্জ</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleLang()" id="langBtn">English</button>
+          <button class="btn btn-outline btn-sm" onclick="openTrackModal()" id="trackNavBtn">📦 ট্র্যাক অর্ডার</button>
+          <button class="btn btn-soft btn-sm cart-btn" onclick="openCart()">
+            🛒 <span id="cartNavLabel">কার্ট</span>
+            <span class="cart-badge" id="cartCount">0</span>
+          </button>
+          <button class="btn btn-dark btn-sm" onclick="switchView('admin')" id="adminToggleBtn">⚡ Admin প্যানেল</button>
+        </div>
+      </div>
+    </header>
+
     <!-- HERO -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="hero-tag" id="heroTag">✨ উত্তর দিনাজপুরের প্রথম লোকাল মোবাইল মার্কেটপ্লেস</div>
+          <div class="hero-pill" id="heroTag">✨ উত্তর দিনাজপুরের স্মার্ট লোকাল মোবাইল মার্কেটপ্লেস</div>
           <h1 id="heroHeading">আপনার মোবাইল, <span class="hl">আপনার শহরের</span> সেরা দামে।</h1>
-          <p id="heroSub">একই ফোনের জন্য উত্তর দিনাজপুরের একাধিক বিশ্বস্ত মোবাইল দোকানের দাম তুলনা করুন, আসল GST বিল ও ব্র্যান্ড ওয়ারেন্টিসহ দ্রুত ডেলিভারি পান।</p>
-          <div class="trust-row" id="heroTrustRow">
-            <span class="trust-chip">✅ ১০০% অরিজিনাল ও GST বিল</span>
-            <span class="trust-chip">🏪 একাধিক দোকানের দাম তুলনা</span>
-            <span class="trust-chip">🛡️ IMEI যাচাইকৃত ডেলিভারি</span>
-            <span class="trust-chip">💵 COD ও UPI অন ডেলিভারি</span>
-          </div>
+          <p id="heroSub">একই স্মার্টফোনের জন্য উত্তর দিনাজপুরের একাধিক বিশ্বস্ত মোবাইল দোকানের লাইভ দাম তুলনা করুন—আসল GST বিল, IMEI যাচাই ও দ্রুত ডেলিভারিসহ।</p>
+          <div class="trust-row" id="heroTrustRow"></div>
         </div>
 
         <div class="pincode-card" id="pincodeSection">
           <h3 id="pinTitle">📍 আপনার এলাকার ডেলিভারি যাচাই করুন</h3>
           <div class="sub" id="pinSub">সঠিক ডেলিভারি চার্জ ও সময় জানতে উত্তর দিনাজপুরের পিনকোড দিন</div>
           <div class="pin-input-row">
-            <input type="text" id="pincodeInput" maxlength="6" value="733134" placeholder="যেমন: 733134" />
+            <input type="text" id="pincodeInput" maxlength="6" value="733134" placeholder="733134" />
             <button class="btn btn-primary" onclick="checkPincode()" id="pinCheckBtn">যাচাই</button>
           </div>
           <div class="pin-quick-chips" id="pinQuickChips"></div>
@@ -819,21 +826,25 @@
       </div>
     </section>
 
-    <!-- CATALOG -->
+    <!-- BRAND SPOTLIGHT STRIP -->
+    <div class="brand-strip-wrap">
+      <div class="container brand-strip" id="brandStrip"></div>
+    </div>
+
+    <!-- PRODUCT CATALOG -->
     <section class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 id="catalogTitle">জনপ্রিয় মোবাইল ও অ্যাক্সেসরিজ</h2>
+            <h2 id="catalogTitle">জনপ্রিয় স্মার্টফোন ও অ্যাক্সেসরিজ</h2>
             <p id="catalogSub">যেকোনো পণ্যে ক্লিক করে স্থানীয় পার্টনার দোকানগুলোর দাম ও স্টক তুলনা করুন</p>
           </div>
-          <div id="catalogCountTag" class="tag tag-info"></div>
+          <div id="catalogCountTag" class="badge badge-indigo"></div>
         </div>
 
         <div class="filter-bar">
           <div class="cat-pills" id="categoryPills"></div>
-          <div class="filter-right">
-            <select class="select-control" id="brandFilter" onchange="renderCatalog()"></select>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <select class="select-control" id="sortFilter" onchange="renderCatalog()"></select>
           </div>
         </div>
@@ -843,27 +854,27 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section class="section" style="padding-top: 8px;">
+    <section class="section" style="padding-top:6px;">
       <div class="container">
         <div class="section-head">
           <div>
             <h2 id="howTitle">MobiBazar কীভাবে কাজ করে?</h2>
-            <p id="howSub">দোকান থেকে সরাসরি যাচাইকৃত পণ্য আপনার হাতের নাগালে</p>
+            <p id="howSub">৪টি সহজ ধাপে স্থানীয় দোকান থেকে যাচাইকৃত পণ্য</p>
           </div>
         </div>
         <div class="steps-grid" id="howSteps"></div>
       </div>
     </section>
 
-    <!-- PARTNER SHOP CTA -->
-    <section class="section" style="padding-top: 8px;">
+    <!-- PARTNER BANNER -->
+    <section class="section" style="padding-top:6px;">
       <div class="container">
         <div class="partner-banner">
           <div>
             <h3 id="partnerBannerTitle">উত্তর দিনাজপুরে আপনার মোবাইল দোকান আছে?</h3>
-            <p id="partnerBannerSub">নিজস্ব ওয়েবসাইট বানানোর ঝামেলা ছাড়াই অনলাইন অর্ডার পান। সফল বিক্রির ভিত্তিতেই শুধুমাত্র স্বচ্ছ কমিশন (১%–৫%)।</p>
+            <p id="partnerBannerSub">নিজস্ব ওয়েবসাইট বানানোর খরচ ছাড়াই অনলাইন অর্ডার পান। সফল বিক্রির ভিত্তিতেই শুধুমাত্র স্বচ্ছ কমিশন (১%–৫%)।</p>
           </div>
-          <button class="btn btn-accent btn-lg" onclick="openPartnerModal()" id="partnerBannerBtn">পার্টনার হিসেবে যুক্ত হোন →</button>
+          <button class="btn btn-coral btn-lg" onclick="openPartnerModal()" id="partnerBannerBtn">পার্টনার হিসেবে যুক্ত হোন →</button>
         </div>
       </div>
     </section>
@@ -873,16 +884,16 @@
       <div class="container">
         <div class="footer-grid">
           <div>
-            <div class="brand-logo" style="margin-bottom: 12px;">
+            <div class="brand-logo" style="margin-bottom:12px;">
               <svg viewBox="0 0 120 120" style="width:38px;height:38px;">
-                <rect x="4" y="4" width="112" height="112" rx="28" fill="#0D9488"/>
-                <path d="M44 33 C44 20, 76 20, 76 33" fill="none" stroke="#FBBF24" stroke-width="5.5" stroke-linecap="round"/>
+                <rect x="4" y="4" width="112" height="112" rx="28" fill="#4F46E5"/>
+                <path d="M44 33 C44 20, 76 20, 76 33" fill="none" stroke="#FB923C" stroke-width="5.5" stroke-linecap="round"/>
                 <rect x="33" y="33" width="54" height="68" rx="12" fill="#FFFFFF"/>
-                <path d="M46 73 V53 L60 66 L74 53 V73" fill="none" stroke="#0F766E" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="88" cy="36" r="11" fill="#F59E0B" stroke="#042F2E" stroke-width="3"/>
+                <path d="M46 73 V53 L60 66 L74 53 V73" fill="none" stroke="#4F46E5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="88" cy="36" r="11" fill="#F97316" stroke="#0F172A" stroke-width="3"/>
               </svg>
-              <div class="brand-wordmark">
-                <div class="brand-name" style="color:#FFFFFF;">Mobi<span style="color:#5EEAD4;">Bazar</span></div>
+              <div>
+                <div class="brand-name" style="color:#FFFFFF;">Mobi<span style="color:#818CF8;">Bazar</span></div>
                 <div class="brand-sub" style="color:#94A3B8;">LOCAL MOBILE MARKETPLACE</div>
               </div>
             </div>
@@ -902,7 +913,7 @@
             <ul>
               <li><a href="javascript:void(0)" onclick="openTrackModal()">অর্ডার ট্র্যাকিং</a></li>
               <li><a href="javascript:void(0)" onclick="openPartnerModal()">পার্টনার দোকান রেজিস্ট্রেশন</a></li>
-              <li><a href="javascript:void(0)" onclick="toggleAdminView()">Admin ড্যাশবোর্ড ডেমো</a></li>
+              <li><a href="javascript:void(0)" onclick="switchView('admin')">Admin ড্যাশবোর্ড (Pro)</a></li>
             </ul>
           </div>
           <div>
@@ -915,51 +926,73 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© 2026 MobiBazar — Phase 1 MVP Web App</span>
+          <span>© 2026 MobiBazar — Phase 1 MVP Web App (v3)</span>
           <span id="footerNote">ডেমো সংস্করণ: টেস্ট অর্ডার ও এডিট আপনার ব্রাউজারে সেভ থাকে।</span>
         </div>
       </div>
     </footer>
-  </main>
+  </div>
 
-  <!-- ==================== ADMIN PANEL VIEW ==================== -->
+  <!-- ==================== PRO SAAS ADMIN VIEW ==================== -->
   <section id="adminView">
-    <div class="admin-bar">
-      <div class="container admin-bar-inner">
-        <div>
-          <h2 style="font-size:20px; font-weight:800;" id="admTitle">⚙️ MobiBazar Admin ড্যাশবোর্ড</h2>
-          <p style="font-size:13px; color:#99F6E4;" id="admSub">অর্ডার স্ট্যাটাস, দোকানভিত্তিক দাম/স্টক এবং পার্টনার দোকান লাইভ পরিচালনা করুন</p>
+    <div class="admin-shell">
+      <!-- DARK SIDEBAR -->
+      <aside class="admin-sidebar" id="adminSidebar">
+        <div class="adm-brand">
+          <svg viewBox="0 0 120 120">
+            <rect x="4" y="4" width="112" height="112" rx="28" fill="#4F46E5"/>
+            <path d="M44 33 C44 20, 76 20, 76 33" fill="none" stroke="#FB923C" stroke-width="5.5" stroke-linecap="round"/>
+            <rect x="33" y="33" width="54" height="68" rx="12" fill="#FFFFFF"/>
+            <path d="M46 73 V53 L60 66 L74 53 V73" fill="none" stroke="#4F46E5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="88" cy="36" r="11" fill="#F97316" stroke="#1E1B4B" stroke-width="3"/>
+          </svg>
+          <div>
+            <div class="adm-brand-title">Mobi<span>Bazar</span></div>
+            <span class="adm-brand-badge">ADMIN PRO</span>
+          </div>
         </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.25);" onclick="resetDemoData()" id="resetBtn">🔄 ডেমো ডেটা রিসেট</button>
-          <button class="btn btn-accent btn-sm" onclick="switchView('store')" id="backStoreBtn">← স্টোরে ফিরে যান</button>
-        </div>
-      </div>
-    </div>
 
-    <div class="container">
-      <div class="admin-tabs">
-        <button class="admin-tab active" onclick="setAdminTab('overview')" id="tabOverview">📊 ওভারভিউ</button>
-        <button class="admin-tab" onclick="setAdminTab('orders')" id="tabOrders">📦 অর্ডার ম্যানেজমেন্ট</button>
-        <button class="admin-tab" onclick="setAdminTab('inventory')" id="tabInventory">📱 প্রোডাক্ট ও দোকান দাম</button>
-        <button class="admin-tab" onclick="setAdminTab('shops')" id="tabShops">🏪 পার্টনার দোকান</button>
+        <div class="adm-nav" id="adminNavMenu"></div>
+
+        <div class="adm-sidebar-foot">
+          <button class="btn btn-coral btn-sm" style="width:100%;" onclick="switchView('store')" id="admBackStoreBtn">🏬 স্টোরে ফিরে যান</button>
+          <button class="btn btn-sm" style="width:100%; background:rgba(255,255,255,0.08); color:#E2E8F0;" onclick="toggleLang()" id="admLangBtn">🌐 English / বাংলা</button>
+        </div>
+      </aside>
+
+      <!-- MAIN WORKSPACE -->
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <div class="admin-topbar-left">
+            <button class="adm-mobile-btn" onclick="toggleAdminSidebar()">☰</button>
+            <div>
+              <div class="admin-page-title" id="admPageTitle">Dashboard Overview</div>
+              <div class="admin-page-sub" id="admPageSub">Live marketplace performance & operations</div>
+            </div>
+          </div>
+          <div class="admin-topbar-right">
+            <button class="btn btn-outline btn-sm" onclick="exportOrdersCSV()">📥 Export CSV</button>
+            <button class="btn btn-primary btn-sm" onclick="setAdminTab('inventory')">+ Add Product</button>
+            <button class="btn btn-dark btn-sm" onclick="switchView('store')">↗ Live Store</button>
+          </div>
+        </header>
+
+        <div class="admin-workspace" id="adminContent"></div>
       </div>
-      <div id="adminContent"></div>
     </div>
   </section>
 
-  <!-- ==================== PRODUCT COMPARE MODAL ==================== -->
+  <!-- ==================== MODALS & DRAWERS ==================== -->
   <div class="overlay" id="productModal" onclick="if(event.target===this) closeModal('productModal')">
     <div class="modal">
       <div class="modal-head">
-        <h3 id="pmTitle">পণ্যের বিবরণ ও দোকান তুলনা</h3>
+        <h3 id="pmTitle">Product Compare</h3>
         <button class="close-btn" onclick="closeModal('productModal')">×</button>
       </div>
       <div class="modal-body" id="pmBody"></div>
     </div>
   </div>
 
-  <!-- ==================== CART DRAWER ==================== -->
   <div class="drawer-overlay" id="cartDrawer" onclick="if(event.target===this) closeCart()">
     <div class="drawer">
       <div class="modal-head">
@@ -971,18 +1004,16 @@
     </div>
   </div>
 
-  <!-- ==================== CHECKOUT MODAL ==================== -->
   <div class="overlay" id="checkoutModal" onclick="if(event.target===this) closeModal('checkoutModal')">
     <div class="modal">
       <div class="modal-head">
-        <h3 id="coHeadTitle">✅ অর্ডার কনফার্ম করুন (পাইলট চেকআউট)</h3>
+        <h3 id="coHeadTitle">✅ অর্ডার কনফার্ম করুন</h3>
         <button class="close-btn" onclick="closeModal('checkoutModal')">×</button>
       </div>
       <div class="modal-body" id="checkoutBody"></div>
     </div>
   </div>
 
-  <!-- ==================== ORDER TRACKING MODAL ==================== -->
   <div class="overlay" id="trackModal" onclick="if(event.target===this) closeModal('trackModal')">
     <div class="modal">
       <div class="modal-head">
@@ -993,60 +1024,73 @@
     </div>
   </div>
 
-  <!-- ==================== PARTNER REGISTRATION MODAL ==================== -->
   <div class="overlay" id="partnerModal" onclick="if(event.target===this) closeModal('partnerModal')">
     <div class="modal">
       <div class="modal-head">
-        <h3 id="ptHeadTitle">🏪 পার্টনার দোকান হিসেবে যুক্ত হোন</h3>
+        <h3 id="ptHeadTitle">🏪 পার্টনার দোকান রেজিস্ট্রেশন</h3>
         <button class="close-btn" onclick="closeModal('partnerModal')">×</button>
       </div>
       <div class="modal-body" id="partnerBody"></div>
     </div>
   </div>
 
-  <!-- TOAST -->
+  <div class="overlay" id="invoiceModal" onclick="if(event.target===this) closeModal('invoiceModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="invHeadTitle">🧾 Order Invoice & Commission Slip</h3>
+        <button class="close-btn" onclick="closeModal('invoiceModal')">×</button>
+      </div>
+      <div class="modal-body" id="invoiceBody"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
-    /* ==========================================================
-       MOBIBAZAR PHASE 1 MVP DATA & ENGINE
-       ========================================================== */
-    const STORAGE_KEY = 'mobibazar_state_v2';
-
-    const ZONES = {
-      '733134': { areaBn: 'রায়গঞ্জ (Phase 1)', areaEn: 'Raiganj (Phase 1)', fee: 35, etaBn: '৪–৬ ঘণ্টার মধ্যে (আজই)', etaEn: 'Within 4–6 hours (Same Day)', mode: 'Local Partner' },
-      '733130': { areaBn: 'হেমতাবাদ (Phase 2)', areaEn: 'Hemtabad (Phase 2)', fee: 50, etaBn: '১২–২৪ ঘণ্টার মধ্যে', etaEn: 'Within 12–24 hours', mode: 'Local Partner' },
-      '733129': { areaBn: 'কালিয়াগঞ্জ (Phase 3)', areaEn: 'Kaliyaganj (Phase 3)', fee: 60, etaBn: '২৪ ঘণ্টার মধ্যে', etaEn: 'Within 24 hours', mode: 'Local Partner' },
-      '733128': { areaBn: 'ইটাহার (Phase 3)', areaEn: 'Itahar (Phase 3)', fee: 70, etaBn: '২৪ ঘণ্টার মধ্যে', etaEn: 'Within 24 hours', mode: 'Local + Partner' },
-      '733202': { areaBn: 'ইসলামপুর', areaEn: 'Islampur', fee: 90, etaBn: '২৪–৪৮ ঘণ্টার মধ্যে', etaEn: 'Within 24–48 hours', mode: 'Third-party Courier' },
-      '733201': { areaBn: 'ডালখোলা', areaEn: 'Dalkhola', fee: 90, etaBn: '২৪–৪৮ ঘণ্টার মধ্যে', etaEn: 'Within 24–48 hours', mode: 'Third-party Courier' }
-    };
+    /* =====================================================================
+       MOBIBAZAR v3 APPLICATION STATE & ENGINE
+       ===================================================================== */
+    const STORAGE_KEY = 'mobibazar_state_v3';
 
     const ORDER_STATUSES = [
-      { key: 'Order Received', bn: 'অর্ডার গৃহীত হয়েছে', en: 'Order Received' },
-      { key: 'Stock Verified', bn: 'দোকানে স্টক ও দাম যাচাই হয়েছে', en: 'Stock & Price Verified' },
-      { key: 'Seller Confirmed', bn: 'দোকান অর্ডার নিশ্চিত করেছে', en: 'Seller Confirmed' },
-      { key: 'Picked Up', bn: 'দোকান থেকে পিকআপ সম্পন্ন', en: 'Picked Up from Shop' },
-      { key: 'Out for Delivery', bn: 'ডেলিভারির জন্য বেরিয়েছে', en: 'Out for Delivery' },
-      { key: 'Delivered', bn: 'ডেলিভারি সম্পন্ন হয়েছে', en: 'Delivered' },
-      { key: 'Cancelled', bn: 'বাতিল করা হয়েছে', en: 'Cancelled' }
+      { key: 'Order Received', bn: 'অর্ডার গৃহীত হয়েছে', en: 'Order Received', cls: 'badge-amber' },
+      { key: 'Stock Verified', bn: 'স্টক ও দাম যাচাই হয়েছে', en: 'Stock & Price Verified', cls: 'badge-sky' },
+      { key: 'Seller Confirmed', bn: 'দোকান নিশ্চিত করেছে', en: 'Seller Confirmed', cls: 'badge-indigo' },
+      { key: 'Picked Up', bn: 'দোকান থেকে পিকআপ সম্পন্ন', en: 'Picked Up', cls: 'badge-indigo' },
+      { key: 'Out for Delivery', bn: 'ডেলিভারির পথে', en: 'Out for Delivery', cls: 'badge-coral' },
+      { key: 'Delivered', bn: 'ডেলিভারি সম্পন্ন', en: 'Delivered', cls: 'badge-green' },
+      { key: 'Cancelled', bn: 'বাতিল হয়েছে', en: 'Cancelled', cls: 'badge-rose' }
     ];
 
     const DEFAULT_STATE = {
       lang: 'bn',
       pincode: '733134',
+      settings: {
+        storeName: 'MobiBazar',
+        whatsappPhone: '919800000000',
+        defaultCommRate: 1.5,
+        supportHours: '10:00 AM – 8:00 PM'
+      },
+      zones: {
+        '733134': { areaBn: 'রায়গঞ্জ (Phase 1)', areaEn: 'Raiganj (Phase 1)', fee: 35, etaBn: '৪–৬ ঘণ্টার মধ্যে (আজই)', etaEn: 'Within 4–6 hrs (Same Day)', mode: 'Local Partner', active: true },
+        '733130': { areaBn: 'হেমতাবাদ (Phase 2)', areaEn: 'Hemtabad (Phase 2)', fee: 50, etaBn: '১২–২৪ ঘণ্টার মধ্যে', etaEn: 'Within 12–24 hrs', mode: 'Local Partner', active: true },
+        '733129': { areaBn: 'কালিয়াগঞ্জ (Phase 3)', areaEn: 'Kaliyaganj (Phase 3)', fee: 60, etaBn: '২৪ ঘণ্টার মধ্যে', etaEn: 'Within 24 hrs', mode: 'Local Partner', active: true },
+        '733128': { areaBn: 'ইটাহার (Phase 3)', areaEn: 'Itahar (Phase 3)', fee: 70, etaBn: '২৪ ঘণ্টার মধ্যে', etaEn: 'Within 24 hrs', mode: 'Local + Partner', active: true },
+        '733202': { areaBn: 'ইসলামপুর', areaEn: 'Islampur', fee: 90, etaBn: '২৪–৪৮ ঘণ্টার মধ্যে', etaEn: 'Within 24–48 hrs', mode: 'Third-party Courier', active: true },
+        '733201': { areaBn: 'ডালখোলা', areaEn: 'Dalkhola', fee: 90, etaBn: '২৪–৪৮ ঘণ্টার মধ্যে', etaEn: 'Within 24–48 hrs', mode: 'Third-party Courier', active: true }
+      },
       shops: [
-        { id: 's1', name: 'Raiganj Mobile Point', area: 'Mohanbati, Raiganj', rating: 4.8, active: true, commissionRate: 1.5, phone: '9800112233' },
-        { id: 's2', name: 'North Bengal Telecom', area: 'Station Road, Raiganj', rating: 4.7, active: true, commissionRate: 1.5, phone: '9800445566' },
-        { id: 's3', name: 'Kaliyaganj Digital Hub', area: 'Vivekananda More, Kaliyaganj', rating: 4.6, active: true, commissionRate: 2.0, phone: '9800778899' },
-        { id: 's4', name: 'Hemtabad Smart Zone', area: 'Hemtabad Bazar', rating: 4.5, active: true, commissionRate: 2.0, phone: '9800332211' }
+        { id: 's1', name: 'Raiganj Mobile Point', area: 'Mohanbati, Raiganj', rating: 4.8, active: true, commissionRate: 1.5, phone: '9800112233', settled: false },
+        { id: 's2', name: 'North Bengal Telecom', area: 'Station Road, Raiganj', rating: 4.7, active: true, commissionRate: 1.5, phone: '9800445566', settled: true },
+        { id: 's3', name: 'Kaliyaganj Digital Hub', area: 'Vivekananda More, Kaliyaganj', rating: 4.6, active: true, commissionRate: 2.0, phone: '9800778899', settled: false },
+        { id: 's4', name: 'Hemtabad Smart Zone', area: 'Hemtabad Bazar', rating: 4.5, active: true, commissionRate: 2.0, phone: '9800332211', settled: false }
       ],
       products: [
         {
           id: 'p1', name: 'Redmi Note 14 5G (8GB/128GB)', brand: 'Xiaomi', category: 'smartphones',
-          mrp: 19999, specsBn: '6.67" AMOLED 120Hz • 50MP OIS • 5110mAh • 1 বছর ব্র্যান্ড ওয়ারেন্টি',
-          specsEn: '6.67" AMOLED 120Hz • 50MP OIS • 5110mAh • 1 Yr Brand Warranty',
-          color: '#0F766E', iconType: 'phone', commRate: 1.2,
+          mrp: 19999, rating: 4.7, specsBn: '6.67" AMOLED 120Hz • 50MP OIS • 5110mAh • ১ বছর ওয়ারেন্টি',
+          specsEn: '6.67" AMOLED 120Hz • 50MP OIS • 5110mAh • 1 Yr Warranty',
+          color: '#4F46E5', iconType: 'phone', commRate: 1.2,
           offers: [
             { shopId: 's1', price: 17499, stock: 7 },
             { shopId: 's2', price: 17650, stock: 4 },
@@ -1055,9 +1099,9 @@
         },
         {
           id: 'p2', name: 'Samsung Galaxy A35 5G (8GB/128GB)', brand: 'Samsung', category: 'smartphones',
-          mrp: 30999, specsBn: 'Super AMOLED 120Hz • IP67 • 50MP OIS • Knox Security',
+          mrp: 30999, rating: 4.8, specsBn: 'Super AMOLED 120Hz • IP67 • 50MP OIS • Knox Security',
           specsEn: 'Super AMOLED 120Hz • IP67 • 50MP OIS • Knox Security',
-          color: '#1D4ED8', iconType: 'phone', commRate: 1.0,
+          color: '#2563EB', iconType: 'phone', commRate: 1.0,
           offers: [
             { shopId: 's2', price: 26999, stock: 3 },
             { shopId: 's1', price: 27490, stock: 5 },
@@ -1066,9 +1110,9 @@
         },
         {
           id: 'p3', name: 'Realme Narzo 70 Pro 5G (8GB/256GB)', brand: 'Realme', category: 'smartphones',
-          mrp: 24999, specsBn: 'Sony IMX890 OIS • 67W SuperVOOC • Air Gestures',
-          specsEn: 'Sony IMX890 OIS • 67W SuperVOOC • Air Gestures',
-          color: '#047857', iconType: 'phone', commRate: 1.5,
+          mrp: 24999, rating: 4.6, specsBn: 'Sony IMX890 OIS • 67W SuperVOOC • Glass Back',
+          specsEn: 'Sony IMX890 OIS • 67W SuperVOOC • Glass Back',
+          color: '#059669', iconType: 'phone', commRate: 1.5,
           offers: [
             { shopId: 's3', price: 19799, stock: 6 },
             { shopId: 's1', price: 19999, stock: 4 }
@@ -1076,9 +1120,9 @@
         },
         {
           id: 'p4', name: 'Vivo T3 5G (8GB/128GB)', brand: 'Vivo', category: 'smartphones',
-          mrp: 22999, specsBn: 'Dimensity 7200 • 50MP Sony IMX882 • 44W FlashCharge',
+          mrp: 22999, rating: 4.7, specsBn: 'Dimensity 7200 • 50MP Sony IMX882 • 44W FlashCharge',
           specsEn: 'Dimensity 7200 • 50MP Sony IMX882 • 44W FlashCharge',
-          color: '#0369A1', iconType: 'phone', commRate: 1.2,
+          color: '#0284C7', iconType: 'phone', commRate: 1.2,
           offers: [
             { shopId: 's1', price: 18499, stock: 8 },
             { shopId: 's4', price: 18799, stock: 3 },
@@ -1087,7 +1131,7 @@
         },
         {
           id: 'p5', name: 'OnePlus Nord CE4 Lite 5G (8GB/128GB)', brand: 'OnePlus', category: 'smartphones',
-          mrp: 20999, specsBn: '80W SUPERVOOC • 5500mAh • 120Hz AMOLED Display',
+          mrp: 20999, rating: 4.6, specsBn: '80W SUPERVOOC • 5500mAh • 120Hz AMOLED Display',
           specsEn: '80W SUPERVOOC • 5500mAh • 120Hz AMOLED Display',
           color: '#334155', iconType: 'phone', commRate: 1.2,
           offers: [
@@ -1097,9 +1141,9 @@
         },
         {
           id: 'p6', name: 'Motorola G85 5G (8GB/128GB)', brand: 'Motorola', category: 'smartphones',
-          mrp: 20999, specsBn: '3D Curved pOLED • Snapdragon 6s Gen 3 • Vegan Leather',
+          mrp: 20999, rating: 4.5, specsBn: '3D Curved pOLED • Snapdragon 6s Gen 3 • Vegan Leather',
           specsEn: '3D Curved pOLED • Snapdragon 6s Gen 3 • Vegan Leather',
-          color: '#0E7490', iconType: 'phone', commRate: 1.5,
+          color: '#4338CA', iconType: 'phone', commRate: 1.5,
           offers: [
             { shopId: 's1', price: 16999, stock: 5 },
             { shopId: 's3', price: 17250, stock: 4 }
@@ -1107,7 +1151,7 @@
         },
         {
           id: 'p7', name: 'boAt Airdopes 141 ANC TWS Earbuds', brand: 'boAt', category: 'audio',
-          mrp: 4490, specsBn: '32dB Active Noise Cancellation • 42H Playback • ASAP Charge',
+          mrp: 4490, rating: 4.5, specsBn: '32dB Active Noise Cancellation • 42H Playback • ASAP Charge',
           specsEn: '32dB Active Noise Cancellation • 42H Playback • ASAP Charge',
           color: '#0F172A', iconType: 'earbuds', commRate: 4.0,
           offers: [
@@ -1118,8 +1162,8 @@
         },
         {
           id: 'p8', name: 'Mi Power Bank 3i 20000mAh (18W Fast)', brand: 'Xiaomi', category: 'audio',
-          mrp: 2499, specsBn: 'Triple Port Output • Type-C + Micro-USB Input • 12-Layer Safety',
-          specsEn: 'Triple Port Output • Type-C + Micro-USB Input • 12-Layer Safety',
+          mrp: 2499, rating: 4.6, specsBn: 'Triple Port Output • Type-C Input • 12-Layer Circuit Safety',
+          specsEn: 'Triple Port Output • Type-C Input • 12-Layer Circuit Safety',
           color: '#1E293B', iconType: 'powerbank', commRate: 3.5,
           offers: [
             { shopId: 's2', price: 1799, stock: 12 },
@@ -1128,9 +1172,9 @@
         },
         {
           id: 'p9', name: 'Noise ColorFit Pro 5 Smartwatch', brand: 'Noise', category: 'gadgets',
-          mrp: 6999, specsBn: '1.85" AMOLED • Bluetooth Calling • SpO2 & Heart Rate',
+          mrp: 6999, rating: 4.4, specsBn: '1.85" AMOLED • Bluetooth Calling • SpO2 & Heart Rate',
           specsEn: '1.85" AMOLED • Bluetooth Calling • SpO2 & Heart Rate',
-          color: '#B45309', iconType: 'watch', commRate: 3.0,
+          color: '#EA580C', iconType: 'watch', commRate: 3.0,
           offers: [
             { shopId: 's3', price: 3299, stock: 6 },
             { shopId: 's1', price: 3399, stock: 8 }
@@ -1138,7 +1182,7 @@
         },
         {
           id: 'p10', name: 'Samsung 25W Original Type-C Fast Adapter', brand: 'Samsung', category: 'accessories',
-          mrp: 1699, specsBn: 'Super Fast Charging 25W PD • 6 মাস ব্র্যান্ড ওয়ারেন্টি',
+          mrp: 1699, rating: 4.8, specsBn: 'Super Fast Charging 25W PD • ৬ মাস ব্র্যান্ড ওয়ারেন্টি',
           specsEn: 'Super Fast Charging 25W PD • 6 Months Brand Warranty',
           color: '#475569', iconType: 'charger', commRate: 4.5,
           offers: [
@@ -1151,42 +1195,46 @@
       cart: [],
       orders: [
         {
-          id: 'MB-2026-1001',
-          createdAt: '2026-11-29 11:20 AM',
+          id: 'MB-2026-1001', createdAt: '01 Dec 2026, 10:15 AM',
           customer: { name: 'সৌরভ দত্ত', phone: '9832104567', address: 'মোহনবাটি, রায়গঞ্জ', pincode: '733134' },
-          payment: 'COD',
-          status: 'Out for Delivery',
-          deliveryFee: 35,
-          subtotal: 17499,
-          total: 17534,
-          commission: 210,
-          items: [
-            { productId: 'p1', productName: 'Redmi Note 14 5G (8GB/128GB)', shopId: 's1', shopName: 'Raiganj Mobile Point', price: 17499, qty: 1, commRate: 1.2 }
-          ]
+          payment: 'COD', status: 'Out for Delivery', deliveryFee: 35, subtotal: 17499, total: 17534, commission: 210,
+          items: [{ productId: 'p1', productName: 'Redmi Note 14 5G (8GB/128GB)', shopId: 's1', shopName: 'Raiganj Mobile Point', price: 17499, qty: 1, commRate: 1.2 }]
         },
         {
-          id: 'MB-2026-1002',
-          createdAt: '2026-11-29 03:45 PM',
+          id: 'MB-2026-1002', createdAt: '01 Dec 2026, 12:40 PM',
           customer: { name: 'অনন্যা সরকার', phone: '9733551290', address: 'বিবেকানন্দ মোড়, কালিয়াগঞ্জ', pincode: '733129' },
-          payment: 'UPI on Delivery',
-          status: 'Stock Verified',
-          deliveryFee: 60,
-          subtotal: 2498,
-          total: 2558,
-          commission: 105,
+          payment: 'UPI on Delivery', status: 'Stock Verified', deliveryFee: 60, subtotal: 2498, total: 2558, commission: 105,
           items: [
             { productId: 'p7', productName: 'boAt Airdopes 141 ANC TWS Earbuds', shopId: 's1', shopName: 'Raiganj Mobile Point', price: 1399, qty: 1, commRate: 4.0 },
             { productId: 'p10', productName: 'Samsung 25W Original Type-C Fast Adapter', shopId: 's1', shopName: 'Raiganj Mobile Point', price: 1099, qty: 1, commRate: 4.5 }
           ]
+        },
+        {
+          id: 'MB-2026-1003', createdAt: '30 Nov 2026, 05:10 PM',
+          customer: { name: 'অমিত পাল', phone: '9800229944', address: 'স্টেশন রোড, রায়গঞ্জ', pincode: '733134' },
+          payment: 'UPI on Delivery', status: 'Delivered', deliveryFee: 35, subtotal: 26999, total: 27034, commission: 270,
+          items: [{ productId: 'p2', productName: 'Samsung Galaxy A35 5G (8GB/128GB)', shopId: 's2', shopName: 'North Bengal Telecom', price: 26999, qty: 1, commRate: 1.0 }]
+        },
+        {
+          id: 'MB-2026-1004', createdAt: '29 Nov 2026, 02:20 PM',
+          customer: { name: 'তন্ময় ঘোষ', phone: '9647881122', address: 'হেমতাবাদ বাজার', pincode: '733130' },
+          payment: 'COD', status: 'Delivered', deliveryFee: 50, subtotal: 19799, total: 19849, commission: 297,
+          items: [{ productId: 'p3', productName: 'Realme Narzo 70 Pro 5G (8GB/256GB)', shopId: 's3', shopName: 'Kaliyaganj Digital Hub', price: 19799, qty: 1, commRate: 1.5 }]
         }
       ],
-      partnerRequests: []
+      partnerRequests: [
+        { id: 'req-demo-1', shopName: 'Islampur Mobile Plaza', owner: 'রহমান আলি', phone: '9832445511', area: 'Islampur Bus Stand', date: '01/12/2026' }
+      ]
     };
 
     let state = loadState();
     let currentCategory = 'all';
-    let currentAdminTab = 'overview';
+    let currentBrand = 'all';
     let currentView = 'store';
+    let currentAdminTab = 'overview';
+    let admOrderSearch = '';
+    let admOrderFilter = 'ALL';
+    let admInvSearch = '';
 
     function loadState() {
       try {
@@ -1195,10 +1243,7 @@
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     const fmtINR = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
     const t = (bn, en) => state.lang === 'bn' ? bn : en;
 
@@ -1209,29 +1254,33 @@
       setTimeout(() => el.classList.remove('show'), 2800);
     }
 
-    /* ---------- Crisp Custom Device SVG Illustrations ---------- */
+    function getStatusMeta(key) {
+      return ORDER_STATUSES.find(s => s.key === key) || { key, bn: key, en: key, cls: 'badge-indigo' };
+    }
+
+    /* ---------- Crisp Device SVGs ---------- */
     function renderProductSVG(type, color) {
       if (type === 'phone') {
-        return `<svg viewBox="0 0 120 150" width="106" height="134">
+        return `<svg viewBox="0 0 120 150" width="108" height="136">
           <rect x="24" y="8" width="72" height="134" rx="14" fill="${color}" stroke="#0F172A" stroke-width="2.5"/>
           <rect x="30" y="16" width="60" height="118" rx="9" fill="#FFFFFF"/>
-          <rect x="30" y="16" width="60" height="118" rx="9" fill="${color}" opacity="0.12"/>
+          <rect x="30" y="16" width="60" height="118" rx="9" fill="${color}" opacity="0.1"/>
           <circle cx="60" cy="23" r="3" fill="#0F172A"/>
-          <rect x="37" y="34" width="46" height="26" rx="6" fill="${color}" opacity="0.88"/>
-          <rect x="37" y="68" width="21" height="20" rx="5" fill="#F59E0B" opacity="0.85"/>
-          <rect x="62" y="68" width="21" height="20" rx="5" fill="${color}" opacity="0.35"/>
-          <rect x="37" y="96" width="46" height="8" rx="4" fill="#94A3B8" opacity="0.5"/>
-          <rect x="44" y="110" width="32" height="6" rx="3" fill="#94A3B8" opacity="0.4"/>
-          <rect x="48" y="126" width="24" height="3.5" rx="2" fill="#0F172A" opacity="0.35"/>
+          <rect x="37" y="34" width="46" height="28" rx="7" fill="${color}" opacity="0.9"/>
+          <rect x="37" y="70" width="21" height="20" rx="5" fill="#F97316" opacity="0.9"/>
+          <rect x="62" y="70" width="21" height="20" rx="5" fill="${color}" opacity="0.35"/>
+          <rect x="37" y="98" width="46" height="7" rx="3.5" fill="#94A3B8" opacity="0.5"/>
+          <rect x="44" y="111" width="32" height="6" rx="3" fill="#94A3B8" opacity="0.38"/>
+          <rect x="48" y="126" width="24" height="3.5" rx="2" fill="#0F172A" opacity="0.3"/>
         </svg>`;
       }
       if (type === 'earbuds') {
         return `<svg viewBox="0 0 140 130" width="122" height="112">
           <rect x="26" y="32" width="88" height="72" rx="26" fill="${color}" stroke="#0F172A" stroke-width="2.5"/>
-          <path d="M26 58 H114" stroke="#5EEAD4" stroke-width="2" opacity="0.6"/>
-          <circle cx="70" cy="70" r="5" fill="#F59E0B"/>
-          <circle cx="52" cy="46" r="10" fill="#FFFFFF" opacity="0.9"/>
-          <circle cx="88" cy="46" r="10" fill="#FFFFFF" opacity="0.9"/>
+          <path d="M26 58 H114" stroke="#818CF8" stroke-width="2" opacity="0.65"/>
+          <circle cx="70" cy="70" r="5" fill="#F97316"/>
+          <circle cx="52" cy="46" r="10" fill="#FFFFFF"/>
+          <circle cx="88" cy="46" r="10" fill="#FFFFFF"/>
           <rect x="49" y="46" width="6" height="14" rx="3" fill="#CBD5E1"/>
           <rect x="85" y="46" width="6" height="14" rx="3" fill="#CBD5E1"/>
         </svg>`;
@@ -1239,11 +1288,11 @@
       if (type === 'powerbank') {
         return `<svg viewBox="0 0 120 140" width="108" height="126">
           <rect x="26" y="14" width="68" height="114" rx="12" fill="${color}" stroke="#0F172A" stroke-width="2.5"/>
-          <rect x="38" y="30" width="44" height="20" rx="5" fill="#0F766E" opacity="0.35"/>
-          <circle cx="48" cy="40" r="3" fill="#34D399"/>
-          <circle cx="60" cy="40" r="3" fill="#34D399"/>
-          <circle cx="72" cy="40" r="3" fill="#FBBF24"/>
-          <path d="M62 66 L52 86 H61 L58 104 L70 82 H61 Z" fill="#F59E0B"/>
+          <rect x="38" y="30" width="44" height="20" rx="5" fill="#4F46E5" opacity="0.35"/>
+          <circle cx="48" cy="40" r="3" fill="#10B981"/>
+          <circle cx="60" cy="40" r="3" fill="#10B981"/>
+          <circle cx="72" cy="40" r="3" fill="#FB923C"/>
+          <path d="M62 66 L52 86 H61 L58 104 L70 82 H61 Z" fill="#F97316"/>
         </svg>`;
       }
       if (type === 'watch') {
@@ -1252,7 +1301,7 @@
           <rect x="42" y="106" width="36" height="28" rx="6" fill="#334155"/>
           <rect x="28" y="30" width="64" height="80" rx="18" fill="${color}" stroke="#0F172A" stroke-width="2.5"/>
           <rect x="35" y="37" width="50" height="66" rx="12" fill="#0F172A"/>
-          <circle cx="60" cy="70" r="18" fill="none" stroke="#14B8A6" stroke-width="4" stroke-dasharray="80 35"/>
+          <circle cx="60" cy="70" r="18" fill="none" stroke="#6366F1" stroke-width="4" stroke-dasharray="80 35"/>
           <text x="60" y="75" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">10:09</text>
         </svg>`;
       }
@@ -1260,16 +1309,16 @@
         <rect x="44" y="12" width="10" height="22" rx="3" fill="#94A3B8"/>
         <rect x="66" y="12" width="10" height="22" rx="3" fill="#94A3B8"/>
         <rect x="28" y="32" width="64" height="72" rx="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
-        <path d="M63 50 L51 70 H60 L57 88 L69 66 H60 Z" fill="#0F766E"/>
+        <path d="M63 50 L51 70 H60 L57 88 L69 66 H60 Z" fill="#4F46E5"/>
         <rect x="48" y="104" width="24" height="10" rx="4" fill="#CBD5E1"/>
       </svg>`;
     }
 
-    /* ---------- Language & Static UI Translation ---------- */
+    /* ---------- Storefront Rendering & Translations ---------- */
     function applyTranslations() {
       document.documentElement.lang = state.lang;
       document.getElementById('stripNotice').textContent = t(
-        'উত্তর দিনাজপুরের নির্বাচিত পিনকোডে দ্রুত লোকাল ডেলিভারি চালু হয়েছে (পাইলট ফেজ ১)',
+        'উত্তর দিনাজপুরের নির্বাচিত পিনকোডে দ্রুত লোকাল ডেলিভারি চালু (পাইলট ফেজ ১)',
         'Fast local delivery live across selected Uttar Dinajpur pincodes (Phase 1 Pilot)'
       );
       document.getElementById('stripPartnerBtn').textContent = t('🏪 দোকান পার্টনার হোন', '🏪 Become a Partner Shop');
@@ -1278,40 +1327,39 @@
       document.getElementById('langBtn').textContent = state.lang === 'bn' ? 'English' : 'বাংলা';
       document.getElementById('trackNavBtn').textContent = t('📦 ট্র্যাক অর্ডার', '📦 Track Order');
       document.getElementById('cartNavLabel').textContent = t('কার্ট', 'Cart');
-      document.getElementById('adminToggleBtn').textContent = currentView === 'admin'
-        ? t('🏬 স্টোর দেখুন', '🏬 View Store')
-        : t('⚙️ Admin প্যানেল', '⚙️ Admin Panel');
+      document.getElementById('adminToggleBtn').textContent = t('⚡ Admin প্যানেল', '⚡ Admin Panel');
+      document.getElementById('admBackStoreBtn').textContent = t('🏬 স্টোরে ফিরে যান', '🏬 Back to Store');
 
       document.getElementById('heroTag').textContent = t(
-        '✨ উত্তর দিনাজপুরের প্রথম লোকাল মোবাইল মার্কেটপ্লেস',
-        '✨ Uttar Dinajpur’s Trusted Local Mobile Marketplace'
+        '✨ উত্তর দিনাজপুরের স্মার্ট লোকাল মোবাইল মার্কেটপ্লেস',
+        '✨ Uttar Dinajpur’s Smart Local Mobile Marketplace'
       );
       document.getElementById('heroHeading').innerHTML = t(
         'আপনার মোবাইল, <span class="hl">আপনার শহরের</span> সেরা দামে।',
         'Your Next Phone, <span class="hl">Best Local Shop</span> Prices.'
       );
       document.getElementById('heroSub').textContent = t(
-        'একই ফোনের জন্য উত্তর দিনাজপুরের একাধিক বিশ্বস্ত মোবাইল দোকানের দাম তুলনা করুন, আসল GST বিল ও ব্র্যান্ড ওয়ারেন্টিসহ দ্রুত ডেলিভারি পান।',
-        'Compare live prices across verified Uttar Dinajpur mobile shops, get genuine GST bills & brand warranty with fast local delivery.'
+        'একই স্মার্টফোনের জন্য উত্তর দিনাজপুরের একাধিক বিশ্বস্ত মোবাইল দোকানের লাইভ দাম তুলনা করুন—আসল GST বিল, IMEI যাচাই ও দ্রুত ডেলিভারিসহ।',
+        'Compare live prices across verified Uttar Dinajpur mobile shops — with genuine GST bills, IMEI verification & fast doorstep delivery.'
       );
       document.getElementById('heroTrustRow').innerHTML = `
         <span class="trust-chip">${t('✅ ১০০% অরিজিনাল ও GST বিল', '✅ 100% Genuine + GST Bill')}</span>
         <span class="trust-chip">${t('🏪 একাধিক দোকানের দাম তুলনা', '🏪 Multi-Shop Price Compare')}</span>
         <span class="trust-chip">${t('🛡️ IMEI যাচাইকৃত ডেলিভারি', '🛡️ IMEI Verified Delivery')}</span>
-        <span class="trust-chip">${t('💵 COD ও UPI অন ডেলিভারি', '💵 COD & UPI on Delivery')}</span>
+        <span class="trust-chip">${t('💵 COD ও ০% চার্জ UPI', '💵 COD & 0% Fee UPI')}</span>
       `;
       document.getElementById('pinTitle').textContent = t('📍 আপনার এলাকার ডেলিভারি যাচাই করুন', '📍 Check Delivery in Your Area');
       document.getElementById('pinSub').textContent = t('সঠিক ডেলিভারি চার্জ ও সময় জানতে উত্তর দিনাজপুরের পিনকোড দিন', 'Enter your Uttar Dinajpur pincode for delivery fee & ETA');
       document.getElementById('pinCheckBtn').textContent = t('যাচাই', 'Check');
 
-      document.getElementById('catalogTitle').textContent = t('জনপ্রিয় মোবাইল ও অ্যাক্সেসরিজ', 'Popular Mobiles & Accessories');
-      document.getElementById('catalogSub').textContent = t('যেকোনো পণ্যে ক্লিক করে স্থানীয় পার্টনার দোকানগুলোর দাম ও স্টক তুলনা করুন', 'Click any product to compare prices & live stock across partner shops');
-
+      document.getElementById('catalogTitle').textContent = t('জনপ্রিয় স্মার্টফোন ও অ্যাক্সেসরিজ', 'Popular Smartphones & Accessories');
+      document.getElementById('catalogSub').textContent = t('যেকোনো পণ্যে ক্লিক করে স্থানীয় পার্টনার দোকানগুলোর দাম ও স্টক তুলনা করুন', 'Click any product to compare live prices & stock across partner shops');
       document.getElementById('howTitle').textContent = t('MobiBazar কীভাবে কাজ করে?', 'How MobiBazar Works');
-      document.getElementById('howSub').textContent = t('দোকান থেকে সরাসরি যাচাইকৃত পণ্য আপনার হাতের নাগালে', 'Verified products directly from trusted local mobile stores');
+      document.getElementById('howSub').textContent = t('৪টি সহজ ধাপে স্থানীয় দোকান থেকে যাচাইকৃত পণ্য', '4 simple steps from verified local stores to your doorstep');
+
       const steps = [
-        { n: '১', bnT: 'পণ্য ও দোকান তুলনা', enT: 'Compare Local Shops', bnD: 'একই ফোনের দাম উত্তর দিনাজপুরের একাধিক দোকানে দেখুন এবং সেরা অফার বাছুন।', enD: 'Compare prices for the same model across local partner shops and pick the best deal.' },
-        { n: '২', bnT: 'সহজ অর্ডার প্লেস', enT: 'Place Easy Order', bnD: 'COD বা UPI-on-Delivery বেছে নিয়ে অর্ডার দিন এবং WhatsApp-এ নিশ্চিত করুন।', enD: 'Place order via COD or UPI-on-Delivery with instant WhatsApp confirmation.' },
+        { n: '১', bnT: 'দোকানভিত্তিক দাম তুলনা', enT: 'Compare Local Shops', bnD: 'একই ফোনের দাম উত্তর দিনাজপুরের একাধিক দোকানে দেখুন এবং সেরা অফার বাছুন।', enD: 'Compare prices for the same model across local partner shops and pick the best deal.' },
+        { n: '২', bnT: 'সহজ অর্ডার প্লেস', enT: 'Place Easy Order', bnD: 'COD বা UPI-on-Delivery বেছে নিয়ে অর্ডার দিন এবং WhatsApp-এ নিশ্চিত করুন।', enD: 'Order via COD or UPI-on-Delivery with instant WhatsApp confirmation.' },
         { n: '৩', bnT: 'স্টক ও IMEI যাচাই', enT: 'Stock & IMEI Check', bnD: 'দোকান থেকে আসল সিল-প্যাকড বক্স, IMEI ও GST বিল যাচাই করে পিকআপ করা হয়।', enD: 'We confirm live stock, verify sealed box IMEI & GST invoice before pickup.' },
         { n: '৪', bnT: 'দ্রুত লোকাল ডেলিভারি', enT: 'Fast Local Delivery', bnD: 'আপনার এলাকার নির্ধারিত সময়ের মধ্যে নিরাপদ হাতে পণ্য পৌঁছে দেওয়া হয়।', enD: 'Fast, reliable doorstep delivery right within your pincode’s promised SLA.' }
       ];
@@ -1324,17 +1372,8 @@
       `).join('');
 
       document.getElementById('partnerBannerTitle').textContent = t('উত্তর দিনাজপুরে আপনার মোবাইল দোকান আছে?', 'Own a Mobile Shop in Uttar Dinajpur?');
-      document.getElementById('partnerBannerSub').textContent = t('নিজস্ব ওয়েবসাইট বানানোর ঝামেলা ছাড়াই অনলাইন অর্ডার পান। সফল বিক্রির ভিত্তিতেই শুধুমাত্র স্বচ্ছ কমিশন (১%–৫%)।', 'Get online customers without building your own website. Transparent 1%–5% commission only on completed sales.');
+      document.getElementById('partnerBannerSub').textContent = t('নিজস্ব ওয়েবসাইট বানানোর খরচ ছাড়াই অনলাইন অর্ডার পান। সফল বিক্রির ভিত্তিতেই শুধুমাত্র স্বচ্ছ কমিশন (১%–৫%)।', 'Get online orders without building a website. Transparent 1%–5% commission only on completed sales.');
       document.getElementById('partnerBannerBtn').textContent = t('পার্টনার হিসেবে যুক্ত হোন →', 'Register Your Shop →');
-
-      document.getElementById('admTitle').textContent = t('⚙️ MobiBazar Admin ড্যাশবোর্ড', '⚙️ MobiBazar Admin Dashboard');
-      document.getElementById('admSub').textContent = t('অর্ডার স্ট্যাটাস, দোকানভিত্তিক দাম/স্টক এবং পার্টনার দোকান লাইভ পরিচালনা করুন', 'Manage live orders, multi-shop prices/stock & partner shops');
-      document.getElementById('resetBtn').textContent = t('🔄 ডেমো ডেটা রিসেট', '🔄 Reset Demo Data');
-      document.getElementById('backStoreBtn').textContent = t('← স্টোরে ফিরে যান', '← Back to Store');
-      document.getElementById('tabOverview').textContent = t('📊 ওভারভিউ', '📊 Overview');
-      document.getElementById('tabOrders').textContent = t('📦 অর্ডার ম্যানেজমেন্ট', '📦 Orders');
-      document.getElementById('tabInventory').textContent = t('📱 প্রোডাক্ট ও দোকান দাম', '📱 Products & Prices');
-      document.getElementById('tabShops').textContent = t('🏪 পার্টনার দোকান', '🏪 Partner Shops');
 
       renderPincodeUI();
       renderFilters();
@@ -1349,26 +1388,26 @@
       applyTranslations();
     }
 
-    /* ---------- Pincode Checker ---------- */
+    /* ---------- Pincode ---------- */
     function renderPincodeUI() {
       document.getElementById('pincodeInput').value = state.pincode;
-      const chipsEl = document.getElementById('pinQuickChips');
-      chipsEl.innerHTML = Object.entries(ZONES).map(([pin, z]) => `
+      const activeZones = Object.entries(state.zones).filter(([, z]) => z.active);
+      document.getElementById('pinQuickChips').innerHTML = activeZones.map(([pin, z]) => `
         <button class="pin-chip ${state.pincode === pin ? 'active' : ''}" onclick="selectPincode('${pin}')">${pin} • ${t(z.areaBn.split(' ')[0], z.areaEn.split(' ')[0])}</button>
       `).join('');
 
-      const z = ZONES[state.pincode];
+      const z = state.zones[state.pincode];
       const resEl = document.getElementById('pinResult');
       const hdrBtn = document.getElementById('headerPinBtn');
-      if (z) {
+      if (z && z.active) {
         resEl.className = 'pin-result';
-        resEl.innerHTML = `✅ <strong>${t(z.areaBn, z.areaEn)}</strong> — ${t('ডেলিভারি চার্জ', 'Delivery')}: <strong>${fmtINR(z.fee)}</strong> • ${t('সময়', 'ETA')}: <strong>${t(z.etaBn, z.etaEn)}</strong>`;
+        resEl.innerHTML = `✅ <strong>${t(z.areaBn, z.areaEn)}</strong> — ${t('ডেলিভারি', 'Delivery')}: <strong>${fmtINR(z.fee)}</strong> • ${t('সময়', 'ETA')}: <strong>${t(z.etaBn, z.etaEn)}</strong>`;
         hdrBtn.textContent = `📍 ${state.pincode} • ${t(z.areaBn.split(' ')[0], z.areaEn.split(' ')[0])}`;
       } else {
         resEl.className = 'pin-result error';
         resEl.innerHTML = t(
-          `⚠️ পিনকোড ${state.pincode} এখনো সক্রিয় নেই। চালু এলাকা: 733134, 733130, 733129, 733128, 733202, 733201।`,
-          `⚠️ Pincode ${state.pincode} is not serviceable yet. Active pincodes: 733134, 733130, 733129, 733128, 733202, 733201.`
+          `⚠️ পিনকোড ${state.pincode} বর্তমানে সক্রিয় নেই। চালু এলাকা: ${activeZones.map(([p]) => p).join(', ')}`,
+          `⚠️ Pincode ${state.pincode} is currently not serviceable. Active: ${activeZones.map(([p]) => p).join(', ')}`
         );
         hdrBtn.textContent = `📍 ${state.pincode}`;
       }
@@ -1378,20 +1417,13 @@
       state.pincode = pin;
       saveState();
       renderPincodeUI();
-      showToast(t(`এলাকা পরিবর্তন হয়েছে: ${pin}`, `Location updated to ${pin}`));
+      showToast(t(`এলাকা আপডেট হয়েছে: ${pin}`, `Location updated to ${pin}`));
     }
-
     function checkPincode() {
       const val = document.getElementById('pincodeInput').value.trim();
-      if (!/^\d{6}$/.test(val)) {
-        showToast(t('সঠিক ৬ ডিজিটের পিনকোড দিন', 'Enter a valid 6-digit pincode'));
-        return;
-      }
-      state.pincode = val;
-      saveState();
-      renderPincodeUI();
+      if (!/^\d{6}$/.test(val)) { showToast(t('সঠিক ৬ ডিজিটের পিনকোড দিন', 'Enter a valid 6-digit pincode')); return; }
+      state.pincode = val; saveState(); renderPincodeUI();
     }
-
     function scrollToPincode() {
       switchView('store');
       document.getElementById('pincodeSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1409,6 +1441,12 @@
     }
 
     function renderFilters() {
+      const brands = [...new Set(state.products.map(p => p.brand))].sort();
+      document.getElementById('brandStrip').innerHTML =
+        `<span class="brand-strip-label">${t('ব্র্যান্ড:', 'Brands:')}</span>` +
+        `<button class="brand-chip ${currentBrand === 'all' ? 'active' : ''}" onclick="setBrand('all')">${t('সব ব্র্যান্ড', 'All')}</button>` +
+        brands.map(b => `<button class="brand-chip ${currentBrand === b ? 'active' : ''}" onclick="setBrand('${b}')">${b}</button>`).join('');
+
       const cats = [
         { id: 'all', bn: 'সব পণ্য', en: 'All Products' },
         { id: 'smartphones', bn: '📱 স্মার্টফোন', en: '📱 Smartphones' },
@@ -1419,13 +1457,6 @@
       document.getElementById('categoryPills').innerHTML = cats.map(c => `
         <button class="cat-pill ${currentCategory === c.id ? 'active' : ''}" onclick="setCategory('${c.id}')">${t(c.bn, c.en)}</button>
       `).join('');
-
-      const brands = [...new Set(state.products.map(p => p.brand))].sort();
-      const bf = document.getElementById('brandFilter');
-      const prevBrand = bf.value || 'all';
-      bf.innerHTML = `<option value="all">${t('সব ব্র্যান্ড', 'All Brands')}</option>` +
-        brands.map(b => `<option value="${b}">${b}</option>`).join('');
-      bf.value = brands.includes(prevBrand) ? prevBrand : 'all';
 
       const sf = document.getElementById('sortFilter');
       const prevSort = sf.value || 'popular';
@@ -1438,25 +1469,22 @@
       sf.value = prevSort;
     }
 
-    function setCategory(cat) {
-      currentCategory = cat;
-      renderFilters();
-      renderCatalog();
-    }
+    function setCategory(c) { currentCategory = c; renderFilters(); renderCatalog(); }
+    function setBrand(b) { currentBrand = b; renderFilters(); renderCatalog(); }
 
     function renderCatalog() {
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const brand = document.getElementById('brandFilter').value || 'all';
       const sort = document.getElementById('sortFilter').value || 'popular';
 
       let list = state.products.map(p => {
         const offers = getActiveOffers(p);
         const minPrice = offers.length ? offers[0].price : null;
+        const bestShop = offers.length ? offers[0].shop.name : null;
         const disc = minPrice ? Math.round(((p.mrp - minPrice) / p.mrp) * 100) : 0;
-        return { ...p, activeOffers: offers, minPrice, disc };
+        return { ...p, activeOffers: offers, minPrice, bestShop, disc };
       }).filter(p => {
         if (currentCategory !== 'all' && p.category !== currentCategory) return false;
-        if (brand !== 'all' && p.brand !== brand) return false;
+        if (currentBrand !== 'all' && p.brand !== currentBrand) return false;
         if (q && !(p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.specsBn.toLowerCase().includes(q) || p.specsEn.toLowerCase().includes(q))) return false;
         return true;
       });
@@ -1466,10 +1494,10 @@
       else if (sort === 'discount') list.sort((a, b) => b.disc - a.disc);
 
       document.getElementById('catalogCountTag').textContent = t(`${list.length}টি পণ্য উপলভ্য`, `${list.length} Products Available`);
-
       const grid = document.getElementById('productGrid');
+
       if (!list.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:44px; background:#fff; border-radius:16px; border:1px solid var(--border); color:var(--text-muted);">${t('কোনো পণ্য পাওয়া যায়নি। অন্য কিছু লিখে খুঁজুন।', 'No matching products found. Try another search.')}</div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:44px; background:#fff; border-radius:16px; border:1px solid var(--border); color:var(--text-muted);">${t('কোনো পণ্য পাওয়া যায়নি। অন্য কিছু লিখে খুঁজুন।', 'No matching products found.')}</div>`;
         return;
       }
 
@@ -1479,19 +1507,23 @@
           <div class="product-card">
             <div class="product-visual">
               ${p.disc > 0 ? `<span class="badge-discount">${p.disc}% OFF</span>` : ''}
-              <span class="badge-shops">${available ? t(`${p.activeOffers.length}টি দোকানে আছে`, `${p.activeOffers.length} Shops`) : t('স্টক নেই', 'Out of Stock')}</span>
+              <span class="badge-shops">${available ? t(`${p.activeOffers.length}টি দোকানে`, `${p.activeOffers.length} Shops`) : t('স্টক নেই', 'Out of Stock')}</span>
               ${renderProductSVG(p.iconType, p.color)}
             </div>
             <div class="product-body">
-              <div class="product-brand">${p.brand}</div>
+              <div class="product-meta-top">
+                <span class="product-brand">${p.brand}</span>
+                <span class="product-rating">★ ${p.rating || 4.6}</span>
+              </div>
               <div class="product-title">${p.name}</div>
               <div class="product-specs">${t(p.specsBn, p.specsEn)}</div>
+              ${available ? `<div class="best-shop-line">🏆 ${t('সেরা দাম:', 'Best:')} ${p.bestShop}</div>` : ''}
               <div class="price-box">
                 <div>
                   <span class="price-main">${available ? fmtINR(p.minPrice) : t('স্টক শেষ', 'Unavailable')}</span>
                   ${available ? `<span class="price-mrp">${fmtINR(p.mrp)}</span>` : ''}
                 </div>
-                ${available ? `<span class="price-label">${t('সর্বনিম্ন দাম', 'Lowest')}</span>` : ''}
+                ${available ? `<span class="badge badge-green">${t('সাশ্রয়', 'Save')} ${fmtINR(p.mrp - p.minPrice)}</span>` : ''}
               </div>
               <button class="btn ${available ? 'btn-primary' : 'btn-outline'}" style="width:100%;" onclick="openProductModal('${p.id}')">
                 ${available ? t('দোকানের দাম তুলনা করুন →', 'Compare Shop Prices →') : t('বিবরণ দেখুন', 'View Details')}
@@ -1502,11 +1534,12 @@
       }).join('');
     }
 
-    /* ---------- Product Multi-Shop Modal ---------- */
+    /* ---------- Multi-Shop Compare Modal ---------- */
     function openProductModal(productId) {
       const p = state.products.find(x => x.id === productId);
       if (!p) return;
       const offers = getActiveOffers(p);
+      const z = state.zones[state.pincode];
       document.getElementById('pmTitle').textContent = p.name;
       document.getElementById('pmBody').innerHTML = `
         <div style="display:flex; gap:18px; align-items:center; flex-wrap:wrap; background:var(--bg-page); padding:16px; border-radius:14px; border:1px solid var(--border); margin-bottom:16px;">
@@ -1514,41 +1547,42 @@
           <div style="flex:1; min-width:210px;">
             <div class="product-brand">${p.brand}</div>
             <h4 style="font-size:18px; font-weight:800; margin-bottom:6px;">${p.name}</h4>
-            <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:10px;">${t(p.specsBn, p.specsEn)}</p>
+            <p style="font-size:13.5px; color:var(--text-body); margin-bottom:10px;">${t(p.specsBn, p.specsEn)}</p>
             <div style="display:flex; gap:7px; flex-wrap:wrap;">
-              <span class="tag tag-success">✅ ${t('আসল GST বিল', 'Genuine GST Invoice')}</span>
-              <span class="tag tag-info">🛡️ ${t('IMEI যাচাইকৃত', 'IMEI Verified')}</span>
-              <span class="tag tag-gold">MRP: ${fmtINR(p.mrp)}</span>
+              <span class="badge badge-green">✅ ${t('আসল GST বিল', 'Genuine GST Bill')}</span>
+              <span class="badge badge-indigo">🛡️ ${t('IMEI যাচাইকৃত', 'IMEI Verified')}</span>
+              <span class="badge badge-amber">MRP: ${fmtINR(p.mrp)}</span>
             </div>
+            ${z && z.active ? `<div style="margin-top:9px; font-size:12.5px; color:var(--primary-700); font-weight:600;">🚚 ${t('ডেলিভারি:', 'Delivery to')} ${state.pincode}: ${fmtINR(z.fee)} • ${t(z.etaBn, z.etaEn)}</div>` : ''}
           </div>
         </div>
-        <h4 style="font-size:15px; font-weight:800; color:var(--text-primary);">${t('উত্তর দিনাজপুরের পার্টনার দোকানগুলোর দাম তুলনা করুন:', 'Compare Offers from Local Partner Shops:')}</h4>
+        <h4 style="font-size:15px; font-weight:800;">${t('পার্টনার দোকানগুলোর দাম তুলনা করুন:', 'Compare Offers from Partner Shops:')}</h4>
         <div class="offer-list">
           ${offers.length ? offers.map((o, idx) => `
             <div class="offer-card ${idx === 0 ? 'best' : ''}">
               <div>
                 <div class="offer-shop-name">
                   🏪 ${o.shop.name}
-                  ${idx === 0 ? `<span class="tag tag-gold">⭐ ${t('সেরা দাম', 'Best Price')}</span>` : ''}
-                  <span class="tag tag-success">${t(`স্টক: ${o.stock}টি`, `Stock: ${o.stock}`)}</span>
+                  ${idx === 0 ? `<span class="badge badge-coral">🔥 ${t('সেরা দাম', 'Best Price')}</span>` : ''}
+                  <span class="badge badge-green">${t(`স্টক: ${o.stock}টি`, `Stock: ${o.stock}`)}</span>
                 </div>
                 <div class="offer-meta">📍 ${o.shop.area} • ⭐ ${o.shop.rating}</div>
               </div>
               <div style="display:flex; align-items:center; gap:12px;">
                 <div style="text-align:right;">
-                  <div style="font-size:19px; font-weight:800; color:var(--brand-900);">${fmtINR(o.price)}</div>
-                  <div style="font-size:11.5px; color:var(--success-text); font-weight:700;">${t('সাশ্রয়', 'Save')} ${fmtINR(p.mrp - o.price)}</div>
+                  <div style="font-size:19px; font-weight:800; color:var(--primary-950);">${fmtINR(o.price)}</div>
+                  <div style="font-size:11.5px; color:var(--emerald-700); font-weight:700;">${t('সাশ্রয়', 'Save')} ${fmtINR(p.mrp - o.price)}</div>
                 </div>
-                <button class="btn btn-primary btn-sm" onclick="addToCart('${p.id}','${o.shopId}')">${t('+ কার্টে যোগ করুন', '+ Add to Cart')}</button>
+                <button class="btn btn-primary btn-sm" onclick="addToCart('${p.id}','${o.shopId}')">${t('+ কার্টে যোগ', '+ Add Cart')}</button>
               </div>
             </div>
-          `).join('') : `<div style="padding:18px; text-align:center; color:var(--danger-text); background:var(--danger-bg); border-radius:10px;">${t('বর্তমানে কোনো সক্রিয় দোকানে এই পণ্যটির স্টক নেই।', 'Currently out of stock across active partner shops.')}</div>`}
+          `).join('') : `<div style="padding:18px; text-align:center; color:var(--rose-700); background:var(--rose-100); border-radius:10px;">${t('কোনো সক্রিয় দোকানে স্টক নেই।', 'Out of stock across active shops.')}</div>`}
         </div>
       `;
       openModal('productModal');
     }
 
-    /* ---------- Cart Logic ---------- */
+    /* ---------- Cart & Pilot Checkout ---------- */
     function addToCart(productId, shopId) {
       const p = state.products.find(x => x.id === productId);
       const s = state.shops.find(x => x.id === shopId);
@@ -1558,37 +1592,24 @@
       const existing = state.cart.find(c => c.productId === productId && c.shopId === shopId);
       if (existing) {
         if (existing.qty < offer.stock) existing.qty += 1;
-        else { showToast(t('দোকানে আর অতিরিক্ত স্টক নেই', 'Maximum available stock reached')); return; }
+        else { showToast(t('দোকানে আর অতিরিক্ত স্টক নেই', 'Max available stock reached')); return; }
       } else {
-        state.cart.push({
-          productId, productName: p.name, shopId, shopName: s.name,
-          price: offer.price, qty: 1, commRate: p.commRate || s.commissionRate
-        });
+        state.cart.push({ productId, productName: p.name, shopId, shopName: s.name, price: offer.price, qty: 1, commRate: p.commRate || s.commissionRate });
       }
-      saveState();
-      updateCartBadge();
-      closeModal('productModal');
+      saveState(); updateCartBadge(); closeModal('productModal');
       showToast(t('কার্টে যুক্ত হয়েছে!', 'Added to cart!'));
       openCart();
     }
 
     function updateCartBadge() {
-      const count = state.cart.reduce((acc, c) => acc + c.qty, 0);
-      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartCount').textContent = state.cart.reduce((a, c) => a + c.qty, 0);
     }
-
-    function openCart() {
-      renderCart();
-      document.getElementById('cartDrawer').classList.add('open');
-    }
+    function openCart() { renderCart(); document.getElementById('cartDrawer').classList.add('open'); }
     function closeCart() { document.getElementById('cartDrawer').classList.remove('open'); }
-
     function changeCartQty(idx, delta) {
       state.cart[idx].qty += delta;
       if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
-      saveState();
-      updateCartBadge();
-      renderCart();
+      saveState(); updateCartBadge(); renderCart();
     }
 
     function renderCart() {
@@ -1596,20 +1617,20 @@
       const body = document.getElementById('cartBody');
       const footer = document.getElementById('cartFooter');
       if (!state.cart.length) {
-        body.innerHTML = `<div style="text-align:center; padding:48px 16px; color:var(--text-muted);">${t('আপনার কার্ট এখনো খালি। পণ্য বাছাই করে কার্টে যোগ করুন।', 'Your cart is empty. Browse products and add items.')}</div>`;
+        body.innerHTML = `<div style="text-align:center; padding:48px 16px; color:var(--text-muted);">${t('আপনার কার্ট খালি।', 'Your cart is empty.')}</div>`;
         footer.innerHTML = `<button class="btn btn-outline" style="width:100%;" onclick="closeCart()">${t('শপিং চালিয়ে যান', 'Continue Shopping')}</button>`;
         return;
       }
       const subtotal = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
-      const zone = ZONES[state.pincode];
-      const deliveryFee = zone ? zone.fee : 60;
-      const total = subtotal + deliveryFee;
+      const z = state.zones[state.pincode];
+      const fee = z && z.active ? z.fee : 60;
+      const total = subtotal + fee;
 
       body.innerHTML = state.cart.map((c, i) => `
         <div class="cart-item">
           <div style="flex:1;">
             <div style="font-weight:700; font-size:14px;">${c.productName}</div>
-            <div style="font-size:12px; color:var(--brand-700); font-weight:600; margin:2px 0 6px;">🏪 ${c.shopName}</div>
+            <div style="font-size:12px; color:var(--primary-600); font-weight:700; margin:2px 0 7px;">🏪 ${c.shopName}</div>
             <div style="display:flex; align-items:center; justify-content:space-between;">
               <div class="qty-box">
                 <button onclick="changeCartQty(${i}, -1)">−</button>
@@ -1623,65 +1644,42 @@
       `).join('');
 
       footer.innerHTML = `
-        <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:5px;">
-          <span>${t('পণ্যের মূল্য', 'Subtotal')}</span><strong>${fmtINR(subtotal)}</strong>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:8px; color:var(--text-secondary);">
-          <span>${t(`ডেলিভারি চার্জ (${state.pincode})`, `Delivery Fee (${state.pincode})`)}</span><strong>${fmtINR(deliveryFee)}</strong>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:17px; font-weight:800; padding-top:8px; border-top:1px solid var(--border); margin-bottom:12px;">
-          <span>${t('মোট প্রদেয়', 'Grand Total')}</span><span style="color:var(--brand-700);">${fmtINR(total)}</span>
-        </div>
+        <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:5px;"><span>${t('পণ্যের মূল্য', 'Subtotal')}</span><strong>${fmtINR(subtotal)}</strong></div>
+        <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:8px; color:var(--text-muted);"><span>${t(`ডেলিভারি চার্জ (${state.pincode})`, `Delivery (${state.pincode})`)}</span><strong>${fmtINR(fee)}</strong></div>
+        <div style="display:flex; justify-content:space-between; font-size:17px; font-weight:800; padding-top:8px; border-top:1px solid var(--border); margin-bottom:12px;"><span>${t('মোট প্রদেয়', 'Grand Total')}</span><span style="color:var(--primary-600);">${fmtINR(total)}</span></div>
         <button class="btn btn-primary btn-lg" style="width:100%;" onclick="openCheckoutModal()">${t('অর্ডার কনফার্ম করুন →', 'Proceed to Checkout →')}</button>
       `;
     }
 
-    /* ---------- Pilot Checkout & WhatsApp Confirmation ---------- */
     function openCheckoutModal() {
       closeCart();
       const subtotal = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
-      const zone = ZONES[state.pincode];
-      const deliveryFee = zone ? zone.fee : 60;
-      const total = subtotal + deliveryFee;
+      const z = state.zones[state.pincode];
+      const fee = z && z.active ? z.fee : 60;
+      const total = subtotal + fee;
 
       document.getElementById('coHeadTitle').textContent = t('✅ অর্ডার কনফার্ম করুন (পাইলট চেকআউট)', '✅ Confirm Order (Pilot Checkout)');
       document.getElementById('checkoutBody').innerHTML = `
         <form onsubmit="submitOrder(event)">
           <div class="form-grid">
-            <div class="form-group">
-              <label>${t('আপনার নাম *', 'Full Name *')}</label>
-              <input type="text" id="coName" required placeholder="${t('যেমন: রাহুল সরকার', 'e.g., Rahul Sarkar')}" />
-            </div>
-            <div class="form-group">
-              <label>${t('মোবাইল নম্বর *', 'Mobile Number *')}</label>
-              <input type="tel" id="coPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile" />
-            </div>
-            <div class="form-group full">
-              <label>${t('সম্পূর্ণ ঠিকানা *', 'Full Delivery Address *')}</label>
-              <input type="text" id="coAddress" required placeholder="${t('পাড়া, রাস্তা, ল্যান্ডমার্ক, শহর', 'Area, Road, Landmark, Town')}" />
-            </div>
-            <div class="form-group">
-              <label>${t('পিনকোড *', 'Pincode *')}</label>
-              <input type="text" id="coPin" required value="${state.pincode}" pattern="[0-9]{6}" />
-            </div>
-            <div class="form-group">
-              <label>${t('পেমেন্ট পদ্ধতি', 'Payment Method')}</label>
+            <div class="form-group"><label>${t('আপনার নাম *', 'Full Name *')}</label><input type="text" id="coName" required placeholder="${t('যেমন: রাহুল সরকার', 'e.g., Rahul Sarkar')}" /></div>
+            <div class="form-group"><label>${t('মোবাইল নম্বর *', 'Mobile Number *')}</label><input type="tel" id="coPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile" /></div>
+            <div class="form-group full"><label>${t('সম্পূর্ণ ঠিকানা *', 'Full Delivery Address *')}</label><input type="text" id="coAddress" required placeholder="${t('পাড়া, রাস্তা, ল্যান্ডমার্ক, শহর', 'Area, Road, Landmark, Town')}" /></div>
+            <div class="form-group"><label>${t('পিনকোড *', 'Pincode *')}</label><input type="text" id="coPin" required value="${state.pincode}" pattern="[0-9]{6}" /></div>
+            <div class="form-group"><label>${t('পেমেন্ট পদ্ধতি', 'Payment Method')}</label>
               <select id="coPay">
                 <option value="COD">${t('ক্যাশ অন ডেলিভারি (COD)', 'Cash on Delivery (COD)')}</option>
                 <option value="UPI on Delivery">${t('UPI অন ডেলিভারি (০% চার্জ)', 'UPI on Delivery (0% Fee)')}</option>
               </select>
             </div>
           </div>
-          <div style="background:var(--brand-50); border:1px solid var(--brand-100); padding:12px 14px; border-radius:10px; font-size:13.5px; margin-bottom:14px;">
-            <div style="display:flex; justify-content:space-between; font-weight:800; color:var(--brand-900);">
-              <span>${t('মোট অর্ডার মূল্য (ডেলিভারি সহ):', 'Total Payable (incl. Delivery):')}</span>
-              <span>${fmtINR(total)}</span>
+          <div style="background:var(--primary-50); border:1px solid var(--primary-100); padding:12px 14px; border-radius:10px; font-size:13.5px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-weight:800; color:var(--primary-900);">
+              <span>${t('মোট প্রদেয় (ডেলিভারি সহ):', 'Total Payable (incl. Delivery):')}</span><span>${fmtINR(total)}</span>
             </div>
-            <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">
-              ${t('পাইলট নিয়ম: অর্ডারের পর দোকান থেকে স্টক ও দাম যাচাই করে ডেলিভারি পাঠানো হবে।', 'Pilot Rule: Live stock & price will be confirmed with the partner shop before dispatch.')}
-            </div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">${t('দোকানের স্টক ও দাম যাচাই করে দ্রুত ডেলিভারি পাঠানো হবে।', 'Live shop stock & price verified before dispatch.')}</div>
           </div>
-          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">${t('অর্ডার প্লেস করুন', 'Place Order Now')}</button>
+          <button type="submit" class="btn btn-coral btn-lg" style="width:100%;">${t('অর্ডার প্লেস করুন', 'Place Order Now')}</button>
         </form>
       `;
       openModal('checkoutModal');
@@ -1690,13 +1688,12 @@
     function submitOrder(e) {
       e.preventDefault();
       const pin = document.getElementById('coPin').value.trim();
-      const zone = ZONES[pin];
-      const deliveryFee = zone ? zone.fee : 60;
+      const z = state.zones[pin];
+      const fee = z && z.active ? z.fee : 60;
       const subtotal = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
       const commission = Math.round(state.cart.reduce((s, c) => s + (c.price * c.qty * (c.commRate / 100)), 0));
       const orderId = 'MB-2026-' + Math.floor(1000 + Math.random() * 9000);
 
-      // Decrement shop stock
       state.cart.forEach(item => {
         const prod = state.products.find(p => p.id === item.productId);
         const off = prod && prod.offers.find(o => o.shopId === item.shopId);
@@ -1714,33 +1711,27 @@
         },
         payment: document.getElementById('coPay').value,
         status: 'Order Received',
-        deliveryFee,
-        subtotal,
-        total: subtotal + deliveryFee,
-        commission,
+        deliveryFee: fee, subtotal, total: subtotal + fee, commission,
         items: JSON.parse(JSON.stringify(state.cart))
       };
 
       state.orders.unshift(order);
       state.cart = [];
-      saveState();
-      updateCartBadge();
-      renderCatalog();
+      saveState(); updateCartBadge(); renderCatalog();
 
       const itemLines = order.items.map(i => `• ${i.productName} (${i.shopName}) x${i.qty} = ${fmtINR(i.price * i.qty)}`).join('\n');
       const waMsg = encodeURIComponent(
-        `নমস্কার MobiBazar! নতুন অর্ডার কনফার্মেশন:\nঅর্ডার আইডি: ${order.id}\nনাম: ${order.customer.name}\nফোন: ${order.customer.phone}\nঠিকানা: ${order.customer.address} (${order.customer.pincode})\nপেমেন্ট: ${order.payment}\n\nপণ্য:\n${itemLines}\nডেলিভারি চার্জ: ${fmtINR(order.deliveryFee)}\nমোট: ${fmtINR(order.total)}`
+        `নমস্কার MobiBazar! নতুন অর্ডার:\nঅর্ডার আইডি: ${order.id}\nনাম: ${order.customer.name}\nফোন: ${order.customer.phone}\nঠিকানা: ${order.customer.address} (${order.customer.pincode})\nপেমেন্ট: ${order.payment}\n\nপণ্য:\n${itemLines}\nডেলিভারি: ${fmtINR(order.deliveryFee)}\nমোট: ${fmtINR(order.total)}`
       );
+      const waPhone = (state.settings.whatsappPhone || '919800000000').replace(/\D/g, '');
 
       document.getElementById('checkoutBody').innerHTML = `
-        <div style="text-align:center; padding:10px 6px;">
-          <div style="font-size:44px; margin-bottom:8px;">🎉</div>
-          <h3 style="color:var(--success-text); font-size:20px; margin-bottom:6px;">${t('অর্ডার সফলভাবে গৃহীত হয়েছে!', 'Order Placed Successfully!')}</h3>
-          <p style="font-size:14px; color:var(--text-secondary); margin-bottom:14px;">
-            ${t('আপনার অর্ডার আইডি:', 'Your Order ID:')} <strong style="color:var(--brand-900); font-size:16px;">${order.id}</strong>
-          </p>
-          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
-            <a href="https://wa.me/919800000000?text=${waMsg}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">💬 ${t('WhatsApp-এ কনফার্ম করুন', 'Confirm on WhatsApp')}</a>
+        <div style="text-align:center; padding:10px;">
+          <div style="font-size:46px; margin-bottom:8px;">🎉</div>
+          <h3 style="color:var(--emerald-700); font-size:20px; margin-bottom:6px;">${t('অর্ডার সফলভাবে গৃহীত হয়েছে!', 'Order Placed Successfully!')}</h3>
+          <p style="font-size:14px; color:var(--text-body);">${t('অর্ডার আইডি:', 'Order ID:')} <strong style="color:var(--primary-700); font-size:16px;">${order.id}</strong></p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px;">
+            <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">💬 ${t('WhatsApp কনফার্ম', 'Confirm on WhatsApp')}</a>
             <button class="btn btn-primary btn-lg" onclick="closeModal('checkoutModal'); openTrackModal('${order.id}')">📦 ${t('অর্ডার ট্র্যাক করুন', 'Track Live Status')}</button>
           </div>
         </div>
@@ -1750,19 +1741,13 @@
     /* ---------- Live Order Tracking ---------- */
     function openTrackModal(prefillId = '') {
       document.getElementById('trHeadTitle').textContent = t('📦 লাইভ অর্ডার ট্র্যাকিং', '📦 Live Order Tracking');
-      const recentChips = state.orders.slice(0, 4).map(o => `
-        <button class="pin-chip" onclick="renderTrackingResult('${o.id}')">${o.id}</button>
-      `).join('');
-
+      const chips = state.orders.slice(0, 4).map(o => `<button class="pin-chip" onclick="renderTrackingResult('${o.id}')">${o.id}</button>`).join('');
       document.getElementById('trackBody').innerHTML = `
         <div class="pin-input-row">
           <input type="text" id="trackInput" value="${prefillId || (state.orders[0] ? state.orders[0].id : '')}" placeholder="MB-2026-1001" />
           <button class="btn btn-primary" onclick="renderTrackingResult()">${t('খুঁজুন', 'Track')}</button>
         </div>
-        <div style="margin-bottom:14px;">
-          <span style="font-size:12px; color:var(--text-muted); font-weight:700;">${t('সাম্প্রতিক অর্ডার:', 'Recent Orders:')}</span>
-          <div class="pin-quick-chips" style="margin-top:6px;">${recentChips}</div>
-        </div>
+        <div style="margin-bottom:14px;"><span style="font-size:12px; color:var(--text-muted); font-weight:700;">${t('সাম্প্রতিক অর্ডার:', 'Recent Orders:')}</span><div class="pin-quick-chips" style="margin-top:6px;">${chips}</div></div>
         <div id="trackResult"></div>
       `;
       openModal('trackModal');
@@ -1774,72 +1759,43 @@
       document.getElementById('trackInput').value = id;
       const order = state.orders.find(o => o.id.toLowerCase() === id.toLowerCase());
       const box = document.getElementById('trackResult');
-      if (!order) {
-        box.innerHTML = `<div class="pin-result error">${t('এই অর্ডার আইডি খুঁজে পাওয়া যায়নি।', 'Order ID not found.')}</div>`;
-        return;
-      }
-      const isCancelled = order.status === 'Cancelled';
+      if (!order) { box.innerHTML = `<div class="pin-result error">${t('অর্ডার আইডি খুঁজে পাওয়া যায়নি।', 'Order ID not found.')}</div>`; return; }
+      const meta = getStatusMeta(order.status);
       const steps = ORDER_STATUSES.filter(s => s.key !== 'Cancelled');
       const curIdx = steps.findIndex(s => s.key === order.status);
 
       box.innerHTML = `
         <div style="background:var(--bg-page); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px;">
           <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-            <div>
-              <strong style="font-size:15px;">${order.id}</strong>
-              <div style="font-size:12.5px; color:var(--text-secondary);">${order.customer.name} • ${order.customer.address} (${order.customer.pincode})</div>
-            </div>
-            <span class="tag ${isCancelled ? 'tag-danger' : order.status === 'Delivered' ? 'tag-success' : 'tag-info'}">${order.status}</span>
+            <div><strong>${order.id}</strong><div style="font-size:12.5px; color:var(--text-muted);">${order.customer.name} • ${order.customer.address} (${order.customer.pincode})</div></div>
+            <span class="badge ${meta.cls}">${t(meta.bn, meta.en)}</span>
           </div>
-          <div style="margin-top:8px; font-size:13px; color:var(--text-primary);">
-            ${order.items.map(i => `• ${i.productName} (${i.shopName}) × ${i.qty} — <strong>${fmtINR(i.price * i.qty)}</strong>`).join('<br/>')}
-          </div>
-          <div style="margin-top:8px; font-size:13px; font-weight:700; color:var(--brand-700);">
-            ${t('মোট প্রদেয়:', 'Total:')} ${fmtINR(order.total)} (${order.payment})
-          </div>
+          <div style="margin-top:8px; font-size:13px;">${order.items.map(i => `• ${i.productName} (${i.shopName}) ×${i.qty} — <strong>${fmtINR(i.price * i.qty)}</strong>`).join('<br/>')}</div>
+          <div style="margin-top:8px; font-size:13px; font-weight:800; color:var(--primary-700);">${t('মোট:', 'Total:')} ${fmtINR(order.total)} (${order.payment})</div>
         </div>
-        ${isCancelled
-          ? `<div class="pin-result error">❌ ${t('এই অর্ডারটি বাতিল করা হয়েছে।', 'This order has been cancelled.')}</div>`
+        ${order.status === 'Cancelled'
+          ? `<div class="pin-result error">❌ ${t('অর্ডারটি বাতিল করা হয়েছে।', 'Order Cancelled.')}</div>`
           : `<div class="timeline">${steps.map((s, idx) => `
               <div class="tl-step ${idx < curIdx ? 'done' : idx === curIdx ? 'done current' : ''}">
-                <div style="font-weight:${idx <= curIdx ? '700' : '500'}; color:${idx <= curIdx ? 'var(--text-primary)' : 'var(--text-muted)'}; font-size:13.5px;">
-                  ${t(s.bn, s.en)}
-                </div>
+                <div style="font-weight:${idx <= curIdx ? '700' : '500'}; color:${idx <= curIdx ? 'var(--text-main)' : 'var(--text-muted)'}; font-size:13.5px;">${t(s.bn, s.en)}</div>
               </div>
             `).join('')}</div>`
         }
-        <div style="font-size:12px; color:var(--text-muted); margin-top:8px;">
-          💡 ${t('টিপ: Admin প্যানেল থেকে এই অর্ডারের স্ট্যাটাস বদলালে এখানে সাথে সাথে আপডেট দেখতে পাবেন।', 'Tip: Change this order status in the Admin Panel to see live updates here.')}
-        </div>
       `;
     }
 
     /* ---------- Partner Registration ---------- */
     function openPartnerModal() {
-      document.getElementById('ptHeadTitle').textContent = t('🏪 পার্টনার দোকান হিসেবে যুক্ত হোন', '🏪 Register as a Partner Shop');
+      document.getElementById('ptHeadTitle').textContent = t('🏪 পার্টনার দোকান রেজিস্ট্রেশন', '🏪 Partner Shop Registration');
       document.getElementById('partnerBody').innerHTML = `
         <form onsubmit="submitPartnerReq(event)">
           <div class="form-grid">
-            <div class="form-group">
-              <label>${t('দোকানের নাম *', 'Shop Name *')}</label>
-              <input type="text" id="ptShop" required placeholder="${t('যেমন: মা তারা মোবাইল হাউস', 'e.g., Maa Tara Mobile House')}" />
-            </div>
-            <div class="form-group">
-              <label>${t('মালিকের নাম *', 'Owner Name *')}</label>
-              <input type="text" id="ptOwner" required />
-            </div>
-            <div class="form-group">
-              <label>${t('মোবাইল / WhatsApp *', 'Mobile / WhatsApp *')}</label>
-              <input type="tel" id="ptPhone" required pattern="[0-9]{10}" />
-            </div>
-            <div class="form-group">
-              <label>${t('এলাকা / বাজার *', 'Area / Market *')}</label>
-              <input type="text" id="ptArea" required placeholder="${t('রায়গঞ্জ / কালিয়াগঞ্জ / হেমতাবাদ', 'Raiganj / Kaliyaganj / Hemtabad')}" />
-            </div>
+            <div class="form-group"><label>${t('দোকানের নাম *', 'Shop Name *')}</label><input id="ptShop" required placeholder="${t('যেমন: মা তারা মোবাইল হাউস', 'e.g., Maa Tara Mobiles')}" /></div>
+            <div class="form-group"><label>${t('মালিকের নাম *', 'Owner Name *')}</label><input id="ptOwner" required /></div>
+            <div class="form-group"><label>${t('মোবাইল / WhatsApp *', 'Mobile / WhatsApp *')}</label><input type="tel" id="ptPhone" required pattern="[0-9]{10}" /></div>
+            <div class="form-group"><label>${t('এলাকা / বাজার *', 'Area / Market *')}</label><input id="ptArea" required placeholder="${t('রায়গঞ্জ / কালিয়াগঞ্জ / হেমতাবাদ', 'Raiganj / Kaliyaganj / Hemtabad')}" /></div>
           </div>
-          <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:14px;">
-            ${t('আবেদন জমা দেওয়ার পর এটি Admin প্যানেলের "পার্টনার দোকান" ট্যাবে দেখতে পাবেন এবং সেখান থেকেই Approve করা যাবে।', 'Submitted requests appear immediately inside the Admin Panel → Partner Shops tab for approval.')}
-          </p>
+          <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">${t('আবেদন জমা দিলে সাথে সাথে Admin প্যানেলের Partner Shops ট্যাবে Approve করার অপশন দেখা যাবে।', 'Submitted requests appear immediately in Admin Panel → Partner Shops for approval.')}</p>
           <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">${t('আবেদন জমা দিন', 'Submit Partner Request')}</button>
         </form>
       `;
@@ -1856,206 +1812,553 @@
         area: document.getElementById('ptArea').value.trim(),
         date: new Date().toLocaleDateString('en-IN')
       });
-      saveState();
-      closeModal('partnerModal');
-      showToast(t('পার্টনার আবেদন জমা হয়েছে! Admin প্যানেলে চেক করুন।', 'Partner request submitted! Check Admin Panel.'));
+      saveState(); closeModal('partnerModal');
+      showToast(t('আবেদন জমা হয়েছে! Admin প্যানেলে চেক করুন।', 'Request submitted! Check Admin Panel.'));
     }
 
-    /* ==================== ADMIN PANEL ==================== */
+    /* =====================================================================
+       PRO SAAS ADMIN PANEL ENGINE (7 MODULES)
+       ===================================================================== */
     function switchView(view) {
       currentView = view;
-      document.getElementById('storeView').style.display = view === 'store' ? 'block' : 'none';
+      document.getElementById('storeWrapper').style.display = view === 'store' ? 'block' : 'none';
       document.getElementById('adminView').style.display = view === 'admin' ? 'block' : 'none';
-      document.getElementById('headerSearchWrap').style.display = view === 'store' ? 'block' : 'none';
-      document.getElementById('adminToggleBtn').textContent = view === 'admin'
-        ? t('🏬 স্টোর দেখুন', '🏬 View Store')
-        : t('⚙️ Admin প্যানেল', '⚙️ Admin Panel');
       if (view === 'admin') renderAdmin();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    function toggleAdminView() { switchView(currentView === 'store' ? 'admin' : 'store'); }
-
+    function toggleAdminSidebar() {
+      document.getElementById('adminSidebar').classList.toggle('open');
+    }
     function setAdminTab(tab) {
       currentAdminTab = tab;
-      ['overview', 'orders', 'inventory', 'shops'].forEach(k => {
-        document.getElementById('tab' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('active', k === tab);
-      });
+      document.getElementById('adminSidebar').classList.remove('open');
       renderAdmin();
     }
 
+    function renderAdminSidebar() {
+      const pendingOrders = state.orders.filter(o => o.status === 'Order Received' || o.status === 'Stock Verified').length;
+      const pendingReqs = state.partnerRequests.length;
+      const navItems = [
+        { id: 'overview',    ico: '📊', bn: 'ড্যাশবোর্ড ওভারভিউ', en: 'Dashboard Overview' },
+        { id: 'orders',      ico: '📦', bn: 'অর্ডার ও ইনভয়েস',    en: 'Orders & Invoices', count: pendingOrders },
+        { id: 'inventory',   ico: '📱', bn: 'প্রোডাক্ট ও দোকান দাম', en: 'Products & Pricing' },
+        { id: 'shops',       ico: '🏪', bn: 'পার্টনার দোকান',     en: 'Partner Shops', count: pendingReqs },
+        { id: 'settlements', ico: '💰', bn: 'কমিশন ও সেটেলমেন্ট',  en: 'Commission & Payouts' },
+        { id: 'zones',       ico: '🚚', bn: 'ডেলিভারি জোন ও পিন',  en: 'Delivery Zones' },
+        { id: 'settings',    ico: '⚙️', bn: 'স্টোর সেটিংস',       en: 'Store Settings' }
+      ];
+      document.getElementById('adminNavMenu').innerHTML =
+        `<div class="adm-nav-label">${t('মেনু নেভিগেশন', 'MANAGEMENT')}</div>` +
+        navItems.map(n => `
+          <button class="adm-nav-item ${currentAdminTab === n.id ? 'active' : ''}" onclick="setAdminTab('${n.id}')">
+            <span>${n.ico} ${t(n.bn, n.en)}</span>
+            ${n.count ? `<span class="adm-nav-count">${n.count}</span>` : ''}
+          </button>
+        `).join('');
+
+      const active = navItems.find(n => n.id === currentAdminTab) || navItems[0];
+      document.getElementById('admPageTitle').textContent = `${active.ico} ${t(active.bn, active.en)}`;
+      document.getElementById('admPageSub').textContent = t(
+        'MobiBazar রিয়েল-টাইম মার্কেটপ্লেস কন্ট্রোল সেন্টার',
+        'MobiBazar Real-Time Marketplace Control Center'
+      );
+    }
+
     function renderAdmin() {
-      const container = document.getElementById('adminContent');
+      renderAdminSidebar();
+      const box = document.getElementById('adminContent');
       const validOrders = state.orders.filter(o => o.status !== 'Cancelled');
       const gmv = validOrders.reduce((s, o) => s + o.subtotal, 0);
       const totalComm = validOrders.reduce((s, o) => s + (o.commission || 0), 0);
+      const deliveredCount = state.orders.filter(o => o.status === 'Delivered').length;
       const activeShops = state.shops.filter(s => s.active).length;
       const liveOffers = state.products.reduce((s, p) => s + getActiveOffers(p).length, 0);
 
+      /* -------- 1. OVERVIEW -------- */
       if (currentAdminTab === 'overview') {
-        container.innerHTML = `
+        const weekly = [
+          { d: 'Wed', v: 18500 }, { d: 'Thu', v: 32000 }, { d: 'Fri', v: 27400 },
+          { d: 'Sat', v: 46200 }, { d: 'Sun', v: 39800 }, { d: 'Mon', v: 29500 },
+          { d: 'Today', v: Math.max(20000, gmv) }
+        ];
+        const maxV = Math.max(...weekly.map(x => x.v));
+
+        const statusCounts = [
+          { label: t('নতুন / যাচাই চলছে', 'New / Verifying'), n: state.orders.filter(o => ['Order Received', 'Stock Verified', 'Seller Confirmed'].includes(o.status)).length, color: '#4F46E5' },
+          { label: t('ডেলিভারির পথে', 'In Transit / Delivery'), n: state.orders.filter(o => ['Picked Up', 'Out for Delivery'].includes(o.status)).length, color: '#F97316' },
+          { label: t('সফল ডেলিভারি', 'Delivered'), n: deliveredCount, color: '#10B981' },
+          { label: t('বাতিল', 'Cancelled'), n: state.orders.filter(o => o.status === 'Cancelled').length, color: '#E11D48' }
+        ];
+        const totalOrd = Math.max(1, state.orders.length);
+
+        box.innerHTML = `
           <div class="kpi-grid">
-            <div class="kpi-card"><div class="kpi-label">${t('মোট অর্ডার', 'Total Orders')}</div><div class="kpi-val">${state.orders.length}</div></div>
-            <div class="kpi-card amber"><div class="kpi-label">${t('মোট বিক্রি (GMV)', 'Total GMV')}</div><div class="kpi-val">${fmtINR(gmv)}</div></div>
-            <div class="kpi-card"><div class="kpi-label">${t('আনুমানিক কমিশন আয়', 'Est. Commission')}</div><div class="kpi-val" style="color:var(--brand-700);">${fmtINR(totalComm)}</div></div>
-            <div class="kpi-card info"><div class="kpi-label">${t('সক্রিয় দোকান / অফার', 'Active Shops / Offers')}</div><div class="kpi-val">${activeShops} / ${liveOffers}</div></div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span class="kpi-label">${t('মোট বিক্রি (GMV)', 'Total GMV')}</span><span class="kpi-icon">💎</span></div>
+              <div class="kpi-val">${fmtINR(gmv)}</div>
+              <div class="kpi-foot"><span class="badge badge-green">↑ +18%</span> ${t('গত সপ্তাহের তুলনায়', 'vs last week')}</div>
+            </div>
+            <div class="kpi-card emerald">
+              <div class="kpi-top"><span class="kpi-label">${t('মোট কমিশন আয়', 'Commission Earned')}</span><span class="kpi-icon">💰</span></div>
+              <div class="kpi-val" style="color:var(--emerald-700);">${fmtINR(totalComm)}</div>
+              <div class="kpi-foot">${t('গড় মার্জিন:', 'Avg Margin:')} <strong>${gmv ? ((totalComm / gmv) * 100).toFixed(2) : 0}%</strong></div>
+            </div>
+            <div class="kpi-card coral">
+              <div class="kpi-top"><span class="kpi-label">${t('মোট অর্ডার', 'Total Orders')}</span><span class="kpi-icon">📦</span></div>
+              <div class="kpi-val">${state.orders.length}</div>
+              <div class="kpi-foot">${t('ডেলিভারি সম্পন্ন:', 'Delivered:')} <strong>${deliveredCount}</strong></div>
+            </div>
+            <div class="kpi-card sky">
+              <div class="kpi-top"><span class="kpi-label">${t('সক্রিয় দোকান / অফার', 'Active Shops / Offers')}</span><span class="kpi-icon">🏪</span></div>
+              <div class="kpi-val">${activeShops} <span style="font-size:15px; color:var(--text-muted); font-weight:600;">/ ${liveOffers} offers</span></div>
+              <div class="kpi-foot">${t('পেন্ডিং আবেদন:', 'Pending Requests:')} <strong>${state.partnerRequests.length}</strong></div>
+            </div>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr>
-                <th>${t('অর্ডার আইডি', 'Order ID')}</th>
-                <th>${t('কাস্টমার', 'Customer')}</th>
-                <th>${t('মোট মূল্য', 'Total')}</th>
-                <th>${t('কমিশন', 'Commission')}</th>
-                <th>${t('স্ট্যাটাস', 'Status')}</th>
-              </tr></thead>
-              <tbody>
-                ${state.orders.slice(0, 6).map(o => `
-                  <tr>
-                    <td><strong>${o.id}</strong></td>
-                    <td>${o.customer.name} (${o.customer.pincode})</td>
-                    <td><strong>${fmtINR(o.total)}</strong></td>
-                    <td style="color:var(--brand-700); font-weight:700;">${fmtINR(o.commission)}</td>
-                    <td><span class="tag ${o.status === 'Cancelled' ? 'tag-danger' : o.status === 'Delivered' ? 'tag-success' : 'tag-info'}">${o.status}</span></td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        `;
-      } else if (currentAdminTab === 'orders') {
-        container.innerHTML = `
-          <div class="table-wrap">
-            <table>
-              <thead><tr>
-                <th>${t('অর্ডার ও তারিখ', 'Order & Time')}</th>
-                <th>${t('কাস্টমার ও ঠিকানা', 'Customer & Address')}</th>
-                <th>${t('পণ্য ও দোকান', 'Items & Shop')}</th>
-                <th>${t('মূল্য / কমিশন', 'Amount / Comm.')}</th>
-                <th>${t('স্ট্যাটাস আপডেট করুন', 'Update Status')}</th>
-              </tr></thead>
-              <tbody>
-                ${state.orders.map(o => `
-                  <tr>
-                    <td><strong>${o.id}</strong><div style="font-size:11.5px; color:var(--text-muted);">${o.createdAt}</div></td>
-                    <td><strong>${o.customer.name}</strong><div style="font-size:12px; color:var(--text-secondary);">${o.customer.phone} • ${o.customer.address} (${o.customer.pincode})</div></td>
-                    <td style="font-size:12.5px;">${o.items.map(i => `${i.productName} <span style="color:var(--brand-700);">(${i.shopName})</span> ×${i.qty}`).join('<br/>')}</td>
-                    <td><strong>${fmtINR(o.total)}</strong><div style="font-size:11.5px; color:var(--success-text); font-weight:700;">Comm: ${fmtINR(o.commission)} • ${o.payment}</div></td>
-                    <td>
-                      <select class="select-control" onchange="updateOrderStatus('${o.id}', this.value)">
-                        ${ORDER_STATUSES.map(st => `<option value="${st.key}" ${o.status === st.key ? 'selected' : ''}>${t(st.bn, st.en)}</option>`).join('')}
-                      </select>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        `;
-      } else if (currentAdminTab === 'inventory') {
-        container.innerHTML = `
-          <div style="background:var(--bg-surface); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:18px;">
-            <h4 style="font-size:15.5px; font-weight:800; margin-bottom:12px;">➕ ${t('নতুন পণ্য যোগ করুন', 'Add New Product Live')}</h4>
-            <form onsubmit="addNewProduct(event)" class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));">
-              <div class="form-group"><label>${t('পণ্যের নাম', 'Product Name')}</label><input id="npName" required placeholder="Samsung Galaxy M35 5G" /></div>
-              <div class="form-group"><label>${t('ব্র্যান্ড', 'Brand')}</label><input id="npBrand" required placeholder="Samsung" /></div>
-              <div class="form-group"><label>${t('বিভাগ', 'Category')}</label>
-                <select id="npCat">
-                  <option value="smartphones">Smartphones</option>
-                  <option value="accessories">Accessories</option>
-                  <option value="audio">Audio & Power</option>
-                  <option value="gadgets">Smart Gadgets</option>
-                </select>
+
+          <div class="adm-grid-2">
+            <div class="adm-card" style="margin-bottom:0;">
+              <div class="adm-card-head">
+                <h3>📈 ${t('সাপ্তাহিক বিক্রয় প্রবণতা (GMV)', '7-Day Marketplace GMV Trend')}</h3>
+                <span class="badge badge-indigo">${t('লাইভ ডেটা', 'Live Metric')}</span>
               </div>
-              <div class="form-group"><label>MRP (₹)</label><input type="number" id="npMrp" required min="100" value="18999" /></div>
-              <div class="form-group"><label>${t('দোকানের দাম (₹)', 'Shop Price (₹)')}</label><input type="number" id="npPrice" required min="50" value="16499" /></div>
-              <div class="form-group"><label>${t('স্টক', 'Stock')}</label><input type="number" id="npStock" required min="1" value="5" /></div>
-              <div class="form-group"><label>${t('পার্টনার দোকান', 'Partner Shop')}</label>
-                <select id="npShop">${state.shops.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select>
-              </div>
-              <div class="form-group" style="justify-content:flex-end;">
-                <button type="submit" class="btn btn-primary">${t('+ স্টোরে যুক্ত করুন', '+ Add to Store')}</button>
-              </div>
-            </form>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr>
-                <th>${t('পণ্য', 'Product')}</th>
-                <th>${t('দোকান', 'Partner Shop')}</th>
-                <th>${t('দাম (₹)', 'Price (₹)')}</th>
-                <th>${t('স্টক', 'Stock')}</th>
-                <th>${t('অ্যাকশন', 'Action')}</th>
-              </tr></thead>
-              <tbody>
-                ${state.products.flatMap(p => p.offers.map((o, oi) => {
-                  const shop = state.shops.find(s => s.id === o.shopId);
-                  return `<tr>
-                    <td><strong>${p.name}</strong><div style="font-size:11.5px; color:var(--text-muted);">MRP ${fmtINR(p.mrp)}</div></td>
-                    <td>${shop ? shop.name : o.shopId} ${shop && !shop.active ? '<span class="tag tag-danger">Paused</span>' : ''}</td>
-                    <td><input type="number" class="inline-input" id="pr_${p.id}_${oi}" value="${o.price}" /></td>
-                    <td><input type="number" class="inline-input" style="width:68px;" id="st_${p.id}_${oi}" value="${o.stock}" /></td>
-                    <td><button class="btn btn-soft btn-sm" onclick="saveOfferInline('${p.id}', ${oi})">${t('সেভ', 'Save')}</button></td>
-                  </tr>`;
-                })).join('')}
-              </tbody>
-            </table>
-          </div>
-        `;
-      } else if (currentAdminTab === 'shops') {
-        container.innerHTML = `
-          <div class="table-wrap" style="margin-bottom:20px;">
-            <table>
-              <thead><tr>
-                <th>${t('দোকানের নাম', 'Shop Name')}</th>
-                <th>${t('এলাকা ও ফোন', 'Area & Phone')}</th>
-                <th>${t('রেটিং', 'Rating')}</th>
-                <th>${t('কমিশন হার', 'Commission')}</th>
-                <th>${t('অবস্থা', 'Status')}</th>
-                <th>${t('নিয়ন্ত্রণ', 'Action')}</th>
-              </tr></thead>
-              <tbody>
-                ${state.shops.map(s => `
-                  <tr>
-                    <td><strong>🏪 ${s.name}</strong></td>
-                    <td>${s.area} • ${s.phone}</td>
-                    <td>⭐ ${s.rating}</td>
-                    <td><strong>${s.commissionRate}%</strong></td>
-                    <td><span class="tag ${s.active ? 'tag-success' : 'tag-danger'}">${s.active ? t('সক্রিয়', 'Active') : t('বন্ধ (Paused)', 'Paused')}</span></td>
-                    <td><button class="btn ${s.active ? 'btn-outline' : 'btn-primary'} btn-sm" onclick="toggleShop('${s.id}')">${s.active ? t('Pause করুন', 'Pause Shop') : t('চালু করুন', 'Activate')}</button></td>
-                  </tr>
+              <div class="chart-bars">
+                ${weekly.map(w => `
+                  <div class="chart-col">
+                    <span class="chart-val">₹${Math.round(w.v / 1000)}k</span>
+                    <div class="chart-bar" style="height:${Math.round((w.v / maxV) * 125)}px;" title="${fmtINR(w.v)}"></div>
+                    <span class="chart-day">${w.d}</span>
+                  </div>
                 `).join('')}
-              </tbody>
-            </table>
+              </div>
+            </div>
+
+            <div class="adm-card" style="margin-bottom:0;">
+              <div class="adm-card-head">
+                <h3>🎯 ${t('অর্ডার স্ট্যাটাস বিশ্লেষণ', 'Order Fulfillment Breakdown')}</h3>
+              </div>
+              ${statusCounts.map(st => {
+                const pct = Math.round((st.n / totalOrd) * 100);
+                return `<div class="prog-row">
+                  <div class="prog-head"><span>${st.label}</span><span>${st.n} (${pct}%)</span></div>
+                  <div class="prog-track"><div class="prog-fill" style="width:${pct}%; background:${st.color};"></div></div>
+                </div>`;
+              }).join('')}
+              <div style="margin-top:16px; padding:12px; border-radius:10px; background:var(--primary-50); border:1px solid var(--primary-100); font-size:12.5px; color:var(--primary-900);">
+                💡 <strong>${t('কুইক অ্যাকশন:', 'Quick Tip:')}</strong> ${t('Orders ট্যাবে গিয়ে যেকোনো অর্ডারের Invoice প্রিন্ট বা CSV ডাউনলোড করতে পারবেন।', 'Go to Orders tab to print GST/Commission invoices or export CSV reports.')}
+              </div>
+            </div>
           </div>
-          ${state.partnerRequests.length ? `
-            <h4 style="font-size:15px; font-weight:800; margin-bottom:10px;">📩 ${t('নতুন পার্টনার দোকানের আবেদন', 'Incoming Partner Shop Requests')}</h4>
+
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3>🕒 ${t('সাম্প্রতিক অর্ডারসমূহ', 'Recent Live Orders')}</h3>
+              <button class="btn btn-soft btn-xs" onclick="setAdminTab('orders')">${t('সব অর্ডার দেখুন →', 'Manage All →')}</button>
+            </div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>${t('দোকান', 'Shop')}</th><th>${t('মালিক ও ফোন', 'Owner & Phone')}</th><th>${t('এলাকা', 'Area')}</th><th>${t('অ্যাকশন', 'Action')}</th></tr></thead>
+                <thead><tr>
+                  <th>${t('অর্ডার আইডি', 'Order ID')}</th>
+                  <th>${t('কাস্টমার', 'Customer')}</th>
+                  <th>${t('মূল্য', 'Total')}</th>
+                  <th>${t('কমিশন', 'Commission')}</th>
+                  <th>${t('স্ট্যাটাস', 'Status')}</th>
+                  <th>${t('ইনভয়েস', 'Invoice')}</th>
+                </tr></thead>
                 <tbody>
-                  ${state.partnerRequests.map(r => `
+                  ${state.orders.slice(0, 5).map(o => {
+                    const sm = getStatusMeta(o.status);
+                    return `<tr>
+                      <td><strong>${o.id}</strong><div style="font-size:11px; color:var(--text-muted);">${o.createdAt}</div></td>
+                      <td>${o.customer.name} <span class="badge badge-indigo">${o.customer.pincode}</span></td>
+                      <td><strong>${fmtINR(o.total)}</strong></td>
+                      <td style="color:var(--emerald-700); font-weight:800;">+${fmtINR(o.commission)}</td>
+                      <td><span class="badge ${sm.cls}">${t(sm.bn, sm.en)}</span></td>
+                      <td><button class="btn btn-outline btn-xs" onclick="openInvoiceModal('${o.id}')">🧾 ${t('স্লিপ', 'Slip')}</button></td>
+                    </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      /* -------- 2. ORDERS & INVOICES -------- */
+      else if (currentAdminTab === 'orders') {
+        const filtered = state.orders.filter(o => {
+          if (admOrderFilter !== 'ALL' && o.status !== admOrderFilter) return false;
+          if (admOrderSearch) {
+            const q = admOrderSearch.toLowerCase();
+            return o.id.toLowerCase().includes(q) || o.customer.name.toLowerCase().includes(q) || o.customer.phone.includes(q);
+          }
+          return true;
+        });
+
+        box.innerHTML = `
+          <div class="adm-card">
+            <div class="adm-toolbar">
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <input class="adm-search" placeholder="${t('অর্ডার আইডি, নাম বা ফোন খুঁজুন...', 'Search Order ID, Name or Phone...')}" value="${admOrderSearch}" oninput="admOrderSearch=this.value; renderAdmin()" />
+                <select class="select-control" onchange="admOrderFilter=this.value; renderAdmin()">
+                  <option value="ALL">${t('সব স্ট্যাটাস', 'All Statuses')}</option>
+                  ${ORDER_STATUSES.map(s => `<option value="${s.key}" ${admOrderFilter === s.key ? 'selected' : ''}>${t(s.bn, s.en)}</option>`).join('')}
+                </select>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="exportOrdersCSV()">📥 ${t('CSV ডাউনলোড করুন', 'Export Orders CSV')}</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>
+                  <th>${t('অর্ডার আইডি', 'Order')}</th>
+                  <th>${t('কাস্টমার ও ঠিকানা', 'Customer & Address')}</th>
+                  <th>${t('পণ্য ও দোকান', 'Items & Partner Shop')}</th>
+                  <th>${t('মূল্য ও কমিশন', 'Amount & Comm.')}</th>
+                  <th>${t('স্ট্যাটাস পরিবর্তন', 'Live Status')}</th>
+                  <th>${t('ইনভয়েস', 'Slip')}</th>
+                </tr></thead>
+                <tbody>
+                  ${filtered.length ? filtered.map(o => `
                     <tr>
-                      <td><strong>${r.shopName}</strong></td>
-                      <td>${r.owner} • ${r.phone}</td>
-                      <td>${r.area}</td>
-                      <td><button class="btn btn-primary btn-sm" onclick="approvePartner('${r.id}')">✅ ${t('Approve করুন', 'Approve')}</button></td>
+                      <td><strong>${o.id}</strong><div style="font-size:11px; color:var(--text-muted);">${o.createdAt}</div></td>
+                      <td><strong>${o.customer.name}</strong><div style="font-size:12px; color:var(--text-muted);">${o.customer.phone} • ${o.customer.address} (${o.customer.pincode})</div></td>
+                      <td style="font-size:12.5px;">${o.items.map(i => `${i.productName} <span style="color:var(--primary-600); font-weight:600;">(${i.shopName})</span> ×${i.qty}`).join('<br/>')}</td>
+                      <td><strong>${fmtINR(o.total)}</strong><div style="font-size:11.5px; color:var(--emerald-700); font-weight:700;">Comm: ${fmtINR(o.commission)} • ${o.payment}</div></td>
+                      <td>
+                        <select class="select-control" onchange="updateOrderStatus('${o.id}', this.value)">
+                          ${ORDER_STATUSES.map(st => `<option value="${st.key}" ${o.status === st.key ? 'selected' : ''}>${t(st.bn, st.en)}</option>`).join('')}
+                        </select>
+                      </td>
+                      <td><button class="btn btn-soft btn-xs" onclick="openInvoiceModal('${o.id}')">🧾 ${t('প্রিন্ট', 'Invoice')}</button></td>
+                    </tr>
+                  `).join('') : `<tr><td colspan="6" style="text-align:center; padding:28px; color:var(--text-muted);">${t('কোনো অর্ডার পাওয়া যায়নি।', 'No matching orders found.')}</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      /* -------- 3. INVENTORY & MULTI-SHOP PRICING -------- */
+      else if (currentAdminTab === 'inventory') {
+        const prods = state.products.filter(p => !admInvSearch || p.name.toLowerCase().includes(admInvSearch.toLowerCase()) || p.brand.toLowerCase().includes(admInvSearch.toLowerCase()));
+        box.innerHTML = `
+          <div class="adm-grid-2">
+            <div class="adm-card" style="margin-bottom:0;">
+              <div class="adm-card-head"><h3>➕ ${t('নতুন পণ্য যোগ করুন', 'Add New Product')}</h3></div>
+              <form onsubmit="addNewProduct(event)" class="form-grid">
+                <div class="form-group"><label>${t('পণ্যের নাম', 'Product Name')}</label><input id="npName" required placeholder="Samsung Galaxy M35 5G" /></div>
+                <div class="form-group"><label>${t('ব্র্যান্ড', 'Brand')}</label><input id="npBrand" required placeholder="Samsung" /></div>
+                <div class="form-group"><label>${t('বিভাগ', 'Category')}</label>
+                  <select id="npCat"><option value="smartphones">Smartphones</option><option value="accessories">Accessories</option><option value="audio">Audio & Power</option><option value="gadgets">Smart Gadgets</option></select>
+                </div>
+                <div class="form-group"><label>MRP (₹)</label><input type="number" id="npMrp" required min="100" value="18999" /></div>
+                <div class="form-group"><label>${t('দোকানের দাম (₹)', 'Shop Price (₹)')}</label><input type="number" id="npPrice" required min="50" value="16499" /></div>
+                <div class="form-group"><label>${t('স্টক ও কমিশন %', 'Stock')}</label><input type="number" id="npStock" required min="1" value="6" /></div>
+                <div class="form-group full"><label>${t('পার্টনার দোকান', 'Partner Shop')}</label>
+                  <select id="npShop">${state.shops.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select>
+                </div>
+                <div class="form-group full"><button type="submit" class="btn btn-primary" style="width:100%;">+ ${t('স্টোরে যুক্ত করুন', 'Publish Product Live')}</button></div>
+              </form>
+            </div>
+
+            <div class="adm-card" style="margin-bottom:0;">
+              <div class="adm-card-head"><h3>🏪 ${t('বিদ্যমান পণ্যে নতুন দোকান যুক্ত করুন', 'Attach Another Shop Offer')}</h3></div>
+              <form onsubmit="addShopOfferToProduct(event)" class="form-grid">
+                <div class="form-group full"><label>${t('পণ্য বাছাই করুন', 'Select Product')}</label>
+                  <select id="aoProd">${state.products.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}</select>
+                </div>
+                <div class="form-group full"><label>${t('দোকান বাছাই করুন', 'Select Partner Shop')}</label>
+                  <select id="aoShop">${state.shops.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select>
+                </div>
+                <div class="form-group"><label>${t('দাম (₹)', 'Offer Price (₹)')}</label><input type="number" id="aoPrice" required min="50" value="17299" /></div>
+                <div class="form-group"><label>${t('স্টক', 'Stock')}</label><input type="number" id="aoStock" required min="1" value="5" /></div>
+                <div class="form-group full"><button type="submit" class="btn btn-coral" style="width:100%;">+ ${t('অফার যুক্ত / আপডেট করুন', 'Add / Update Shop Offer')}</button></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="adm-card">
+            <div class="adm-toolbar">
+              <h3 style="font-size:15.5px; font-weight:800;">📋 ${t('লাইভ ইনভেন্টরি ও দোকানভিত্তিক দাম', 'Live Multi-Shop Inventory')}</h3>
+              <input class="adm-search" placeholder="${t('পণ্য বা ব্র্যান্ড খুঁজুন...', 'Filter product or brand...')}" value="${admInvSearch}" oninput="admInvSearch=this.value; renderAdmin()" />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>
+                  <th>${t('পণ্য', 'Product')}</th>
+                  <th>${t('পার্টনার দোকান', 'Partner Shop')}</th>
+                  <th>${t('দাম (₹)', 'Price (₹)')}</th>
+                  <th>${t('স্টক', 'Stock')}</th>
+                  <th>${t('কমিশন %', 'Comm.')}</th>
+                  <th>${t('অ্যাকশন', 'Actions')}</th>
+                </tr></thead>
+                <tbody>
+                  ${prods.flatMap(p => p.offers.map((o, oi) => {
+                    const shop = state.shops.find(s => s.id === o.shopId);
+                    return `<tr>
+                      <td><strong>${p.name}</strong><div style="font-size:11px; color:var(--text-muted);">${p.brand} • MRP ${fmtINR(p.mrp)}</div></td>
+                      <td>${shop ? shop.name : o.shopId} ${shop && !shop.active ? '<span class="badge badge-rose">Paused</span>' : ''}</td>
+                      <td><input type="number" class="inline-input" id="pr_${p.id}_${oi}" value="${o.price}" /></td>
+                      <td><input type="number" class="inline-input" style="width:66px;" id="st_${p.id}_${oi}" value="${o.stock}" /></td>
+                      <td><span class="badge badge-indigo">${p.commRate}%</span></td>
+                      <td style="white-space:nowrap;">
+                        <button class="btn btn-soft btn-xs" onclick="saveOfferInline('${p.id}', ${oi})">💾 ${t('সেভ', 'Save')}</button>
+                        <button class="btn btn-danger-soft btn-xs" onclick="deleteOffer('${p.id}', ${oi})">🗑️</button>
+                      </td>
+                    </tr>`;
+                  })).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      /* -------- 4. PARTNER SHOPS -------- */
+      else if (currentAdminTab === 'shops') {
+        box.innerHTML = `
+          <div class="adm-card">
+            <div class="adm-card-head"><h3>➕ ${t('নতুন পার্টনার দোকান যোগ করুন', 'Add Partner Shop Directly')}</h3></div>
+            <form onsubmit="addShopDirect(event)" class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));">
+              <div class="form-group"><label>${t('দোকানের নাম', 'Shop Name')}</label><input id="nsName" required placeholder="Raiganj Tech World" /></div>
+              <div class="form-group"><label>${t('এলাকা', 'Area')}</label><input id="nsArea" required placeholder="Super Market, Raiganj" /></div>
+              <div class="form-group"><label>${t('ফোন', 'Phone')}</label><input id="nsPhone" required pattern="[0-9]{10}" placeholder="9800123456" /></div>
+              <div class="form-group"><label>${t('কমিশন %', 'Commission %')}</label><input type="number" step="0.1" id="nsComm" required value="1.5" /></div>
+              <div class="form-group" style="justify-content:flex-end;"><button type="submit" class="btn btn-primary">+ ${t('দোকান যুক্ত করুন', 'Add Shop')}</button></div>
+            </form>
+          </div>
+
+          <div class="adm-card">
+            <div class="adm-card-head"><h3>🏪 ${t('অনুমোদিত পার্টনার দোকানসমূহ', 'Verified Partner Shops')}</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>
+                  <th>${t('দোকান', 'Shop')}</th><th>${t('এলাকা ও যোগাযোগ', 'Area & Phone')}</th>
+                  <th>${t('রেটিং', 'Rating')}</th><th>${t('কমিশন হার', 'Comm. Rate')}</th>
+                  <th>${t('অবস্থা', 'Status')}</th><th>${t('নিয়ন্ত্রণ', 'Control')}</th>
+                </tr></thead>
+                <tbody>
+                  ${state.shops.map(s => `
+                    <tr>
+                      <td><strong>🏪 ${s.name}</strong></td>
+                      <td>${s.area}<div style="font-size:11.5px; color:var(--text-muted);">📞 ${s.phone}</div></td>
+                      <td><span class="badge badge-amber">★ ${s.rating}</span></td>
+                      <td><strong>${s.commissionRate}%</strong></td>
+                      <td><span class="badge ${s.active ? 'badge-green' : 'badge-rose'}">${s.active ? t('সক্রিয়', 'Active') : t('বন্ধ', 'Paused')}</span></td>
+                      <td><button class="btn ${s.active ? 'btn-outline' : 'btn-primary'} btn-xs" onclick="toggleShop('${s.id}')">${s.active ? t('Pause করুন', 'Pause') : t('চালু করুন', 'Activate')}</button></td>
                     </tr>
                   `).join('')}
                 </tbody>
               </table>
             </div>
-          ` : `<div style="padding:16px; background:var(--bg-surface); border:1px dashed var(--border-dark); border-radius:12px; font-size:13px; color:var(--text-muted);">${t('কোনো পেন্ডিং পার্টনার আবেদন নেই। হোমপেজ থেকে "দোকান পার্টনার হোন" ফর্ম সাবমিট করলে এখানে দেখা যাবে।', 'No pending partner requests. Submit the "Become a Partner Shop" form from the storefront to test approval here.')}</div>`}
+          </div>
+
+          <div class="adm-card">
+            <div class="adm-card-head"><h3>📩 ${t('নতুন পার্টনার আবেদন', 'Pending Partner Shop Applications')} <span class="badge badge-coral">${state.partnerRequests.length}</span></h3></div>
+            ${state.partnerRequests.length ? `
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>${t('দোকান', 'Shop')}</th><th>${t('মালিক ও ফোন', 'Owner & Phone')}</th><th>${t('এলাকা', 'Area')}</th><th>${t('অ্যাকশন', 'Action')}</th></tr></thead>
+                  <tbody>
+                    ${state.partnerRequests.map(r => `
+                      <tr>
+                        <td><strong>${r.shopName}</strong><div style="font-size:11px; color:var(--text-muted);">${r.date}</div></td>
+                        <td>${r.owner} • ${r.phone}</td>
+                        <td>${r.area}</td>
+                        <td style="white-space:nowrap;">
+                          <button class="btn btn-primary btn-xs" onclick="approvePartner('${r.id}')">✅ ${t('Approve', 'Approve')}</button>
+                          <button class="btn btn-danger-soft btn-xs" onclick="rejectPartner('${r.id}')">✕</button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : `<div style="padding:18px; text-align:center; color:var(--text-muted); font-size:13px;">${t('কোনো পেন্ডিং আবেদন নেই।', 'No pending partner requests.')}</div>`}
+          </div>
+        `;
+      }
+
+      /* -------- 5. COMMISSION & SHOP SETTLEMENTS -------- */
+      else if (currentAdminTab === 'settlements') {
+        const shopStats = state.shops.map(s => {
+          let sales = 0, comm = 0, ordCount = 0;
+          validOrders.forEach(o => {
+            let matched = false;
+            o.items.forEach(i => {
+              if (i.shopId === s.id) {
+                matched = true;
+                const lineVal = i.price * i.qty;
+                sales += lineVal;
+                comm += Math.round(lineVal * ((i.commRate || s.commissionRate) / 100));
+              }
+            });
+            if (matched) ordCount++;
+          });
+          return { ...s, sales, comm, netPayable: sales - comm, ordCount };
+        });
+
+        box.innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">${t('মোট বিক্রয়মূল্য (GMV)', 'Gross Shop Sales')}</div><div class="kpi-val">${fmtINR(gmv)}</div></div>
+            <div class="kpi-card emerald"><div class="kpi-label">${t('MobiBazar কমিশন আয়', 'MobiBazar Commission')}</div><div class="kpi-val" style="color:var(--emerald-700);">${fmtINR(totalComm)}</div></div>
+            <div class="kpi-card coral"><div class="kpi-label">${t('দোকানদারদের মোট পাওনা', 'Total Shop Payouts')}</div><div class="kpi-val">${fmtINR(gmv - totalComm)}</div></div>
+          </div>
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3>💰 ${t('দোকানভিত্তিক কমিশন ও সেটেলমেন্ট হিসাব', 'Per-Shop Commission & Settlement Ledger')}</h3>
+              <span class="badge badge-indigo">${t('অটো-ক্যালকুলেটেড', 'Auto-Calculated')}</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>
+                  <th>${t('দোকানের নাম', 'Partner Shop')}</th>
+                  <th>${t('অর্ডার', 'Orders')}</th>
+                  <th>${t('মোট বিক্রি', 'Gross Sales')}</th>
+                  <th>${t('কমিশন কর্তন', 'Commission')}</th>
+                  <th>${t('দোকানের নিট পাওনা', 'Net Payable')}</th>
+                  <th>${t('সেটেলমেন্ট অবস্থা', 'Payout Status')}</th>
+                </tr></thead>
+                <tbody>
+                  ${shopStats.map(st => `
+                    <tr>
+                      <td><strong>🏪 ${st.name}</strong><div style="font-size:11.5px; color:var(--text-muted);">${st.area}</div></td>
+                      <td><strong>${st.ordCount}</strong></td>
+                      <td>${fmtINR(st.sales)}</td>
+                      <td style="color:var(--emerald-700); font-weight:800;">− ${fmtINR(st.comm)}</td>
+                      <td><strong style="font-size:14.5px; color:var(--primary-950);">${fmtINR(st.netPayable)}</strong></td>
+                      <td>
+                        <button class="btn ${st.settled ? 'btn-soft' : 'btn-coral'} btn-xs" onclick="toggleSettlement('${st.id}')">
+                          ${st.settled ? '✅ ' + t('Settled (পরিশোধিত)', 'Settled') : '⏳ ' + t('Mark Settled', 'Mark Settled')}
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      /* -------- 6. DELIVERY ZONES & PINCODES -------- */
+      else if (currentAdminTab === 'zones') {
+        box.innerHTML = `
+          <div class="adm-card">
+            <div class="adm-card-head"><h3>➕ ${t('নতুন ডেলিভারি পিনকোড যোগ করুন', 'Add New Serviceable Pincode')}</h3></div>
+            <form onsubmit="addNewZone(event)" class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+              <div class="form-group"><label>${t('পিনকোড', 'Pincode')}</label><input id="nzPin" required pattern="[0-9]{6}" placeholder="733207" /></div>
+              <div class="form-group"><label>${t('এলাকার নাম', 'Area Name')}</label><input id="nzArea" required placeholder="Chopra" /></div>
+              <div class="form-group"><label>${t('ডেলিভারি চার্জ (₹)', 'Fee (₹)')}</label><input type="number" id="nzFee" required value="80" /></div>
+              <div class="form-group"><label>${t('ডেলিভারি সময় (ETA)', 'ETA')}</label><input id="nzEta" required value="24–48 hrs" /></div>
+              <div class="form-group" style="justify-content:flex-end;"><button type="submit" class="btn btn-primary">+ ${t('পিনকোড যুক্ত করুন', 'Add Zone')}</button></div>
+            </form>
+          </div>
+          <div class="adm-card">
+            <div class="adm-card-head"><h3>🚚 ${t('সক্রিয় ডেলিভারি জোন তালিকা', 'Uttar Dinajpur Delivery Zones')}</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>
+                  <th>${t('পিনকোড', 'Pincode')}</th><th>${t('এলাকা', 'Area')}</th>
+                  <th>${t('চার্জ (₹)', 'Fee (₹)')}</th><th>${t('ডেলিভারি সময়', 'ETA')}</th>
+                  <th>${t('অবস্থা', 'Status')}</th><th>${t('সেভ', 'Action')}</th>
+                </tr></thead>
+                <tbody>
+                  ${Object.entries(state.zones).map(([pin, z]) => `
+                    <tr>
+                      <td><strong>📍 ${pin}</strong></td>
+                      <td>${t(z.areaBn, z.areaEn)}</td>
+                      <td><input type="number" class="inline-input" id="zf_${pin}" value="${z.fee}" /></td>
+                      <td><span style="font-size:12.5px;">${t(z.etaBn, z.etaEn)}</span></td>
+                      <td><span class="badge ${z.active ? 'badge-green' : 'badge-rose'}">${z.active ? t('চালু', 'Active') : t('বন্ধ', 'Off')}</span></td>
+                      <td style="white-space:nowrap;">
+                        <button class="btn btn-soft btn-xs" onclick="saveZoneFee('${pin}')">💾 ${t('সেভ', 'Save')}</button>
+                        <button class="btn btn-outline btn-xs" onclick="toggleZone('${pin}')">${z.active ? 'Pause' : 'Enable'}</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      /* -------- 7. STORE SETTINGS -------- */
+      else if (currentAdminTab === 'settings') {
+        box.innerHTML = `
+          <div class="adm-card" style="max-width:680px;">
+            <div class="adm-card-head"><h3>⚙️ ${t('মার্কেটপ্লেস কনফিগারেশন', 'Marketplace Configuration')}</h3></div>
+            <form onsubmit="saveSettings(event)" class="form-grid">
+              <div class="form-group"><label>${t('WhatsApp অর্ডার নম্বর (91 সহ)', 'WhatsApp Order Number (with 91)')}</label><input id="setWa" value="${state.settings.whatsappPhone}" required /></div>
+              <div class="form-group"><label>${t('ডিফল্ট কমিশন %', 'Default Commission %')}</label><input type="number" step="0.1" id="setComm" value="${state.settings.defaultCommRate}" required /></div>
+              <div class="form-group full"><label>${t('সাপোর্ট সময়সূচি', 'Support Hours')}</label><input id="setHours" value="${state.settings.supportHours}" /></div>
+              <div class="form-group full" style="display:flex; gap:10px; flex-wrap:wrap; flex-direction:row;">
+                <button type="submit" class="btn btn-primary">💾 ${t('সেটিংস সেভ করুন', 'Save Settings')}</button>
+                <button type="button" class="btn btn-danger-soft" onclick="resetDemoData()">🔄 ${t('সব ডেমো ডেটা রিসেট করুন', 'Reset All Demo Data')}</button>
+              </div>
+            </form>
+          </div>
         `;
       }
     }
 
+    /* ---------- Admin Action Functions ---------- */
     function updateOrderStatus(orderId, newStatus) {
       const o = state.orders.find(x => x.id === orderId);
-      if (o) {
-        o.status = newStatus;
-        saveState();
-        showToast(t(`${orderId} এর স্ট্যাটাস আপডেট হয়েছে: ${newStatus}`, `${orderId} updated to ${newStatus}`));
-      }
+      if (o) { o.status = newStatus; saveState(); renderAdmin(); showToast(`${orderId} → ${newStatus}`); }
+    }
+
+    function openInvoiceModal(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      document.getElementById('invoiceBody').innerHTML = `
+        <div class="invoice-box" id="invoicePrintArea">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; border-bottom:2px solid var(--primary-600); padding-bottom:14px; margin-bottom:16px;">
+            <div>
+              <div style="font-size:22px; font-weight:800; color:var(--primary-950);">Mobi<span style="color:var(--primary-600);">Bazar</span></div>
+              <div style="font-size:12px; color:var(--text-muted);">Local Mobile Marketplace • Uttar Dinajpur, WB</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:15px; font-weight:800;">ORDER SLIP: ${o.id}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${o.createdAt}</div>
+              <span class="badge badge-indigo">${o.payment}</span>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; font-size:13px;">
+            <div><strong>Customer:</strong><br/>${o.customer.name}<br/>📞 ${o.customer.phone}<br/>📍 ${o.customer.address} (${o.customer.pincode})</div>
+            <div style="text-align:right;"><strong>Status:</strong> ${o.status}<br/><strong>Commission:</strong> <span style="color:var(--emerald-700); font-weight:700;">${fmtINR(o.commission)}</span><br/><strong>Net Shop Payout:</strong> ${fmtINR(o.subtotal - o.commission)}</div>
+          </div>
+          <table style="margin-bottom:14px;">
+            <thead><tr><th>Product & Partner Shop</th><th>Qty</th><th style="text-align:right;">Amount</th></tr></thead>
+            <tbody>
+              ${o.items.map(i => `<tr><td><strong>${i.productName}</strong><br/><span style="font-size:11.5px; color:var(--text-muted);">Shop: ${i.shopName}</span></td><td>${i.qty}</td><td style="text-align:right;"><strong>${fmtINR(i.price * i.qty)}</strong></td></tr>`).join('')}
+              <tr><td colspan="2" style="text-align:right;">Delivery Charge</td><td style="text-align:right;">${fmtINR(o.deliveryFee)}</td></tr>
+              <tr><td colspan="2" style="text-align:right; font-weight:800; font-size:15px;">Grand Total</td><td style="text-align:right; font-weight:800; font-size:15px; color:var(--primary-700);">${fmtINR(o.total)}</td></tr>
+            </tbody>
+          </table>
+          <div style="font-size:11.5px; color:var(--text-muted); text-align:center;">Verify sealed box IMEI & partner shop GST bill upon delivery.</div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+          <button class="btn btn-primary" onclick="window.print()">🖨️ ${t('প্রিন্ট / PDF সেভ', 'Print / Save PDF')}</button>
+        </div>
+      `;
+      openModal('invoiceModal');
+    }
+
+    function exportOrdersCSV() {
+      const headers = ['OrderID', 'Date', 'Customer', 'Phone', 'Pincode', 'Payment', 'Status', 'Subtotal', 'DeliveryFee', 'Total', 'Commission'];
+      const rows = state.orders.map(o => [
+        o.id, `"${o.createdAt}"`, `"${o.customer.name}"`, o.customer.phone, o.customer.pincode,
+        o.payment, o.status, o.subtotal, o.deliveryFee, o.total, o.commission
+      ].join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'MobiBazar_Orders_Report.csv'; a.click();
+      URL.revokeObjectURL(url);
+      showToast(t('Orders CSV ডাউনলোড হয়েছে!', 'Orders CSV exported!'));
     }
 
     function saveOfferInline(productId, offerIdx) {
@@ -2065,9 +2368,17 @@
       if (p && p.offers[offerIdx]) {
         p.offers[offerIdx].price = Math.max(1, price);
         p.offers[offerIdx].stock = Math.max(0, stock);
-        saveState();
-        renderCatalog();
-        showToast(t('দাম ও স্টক লাইভ আপডেট হয়েছে!', 'Price & stock updated live!'));
+        saveState(); renderCatalog();
+        showToast(t('দাম ও স্টক আপডেট হয়েছে!', 'Price & stock saved live!'));
+      }
+    }
+
+    function deleteOffer(productId, offerIdx) {
+      const p = state.products.find(x => x.id === productId);
+      if (p) {
+        p.offers.splice(offerIdx, 1);
+        saveState(); renderCatalog(); renderAdmin();
+        showToast(t('অফার মুছে ফেলা হয়েছে', 'Shop offer removed'));
       }
     }
 
@@ -2075,74 +2386,112 @@
       e.preventDefault();
       const cat = document.getElementById('npCat').value;
       const iconMap = { smartphones: 'phone', accessories: 'charger', audio: 'earbuds', gadgets: 'watch' };
-      const newProd = {
+      state.products.unshift({
         id: 'p' + Date.now(),
         name: document.getElementById('npName').value.trim(),
         brand: document.getElementById('npBrand').value.trim(),
-        category: cat,
+        category: cat, rating: 4.7,
         mrp: Number(document.getElementById('npMrp').value),
         specsBn: 'নতুন যুক্ত পণ্য • আসল GST বিল ও ব্র্যান্ড ওয়ারেন্টি',
-        specsEn: 'Newly added product • Genuine GST Bill & Brand Warranty',
-        color: '#0F766E',
-        iconType: iconMap[cat] || 'phone',
-        commRate: cat === 'smartphones' ? 1.5 : 3.5,
-        offers: [{
-          shopId: document.getElementById('npShop').value,
-          price: Number(document.getElementById('npPrice').value),
-          stock: Number(document.getElementById('npStock').value)
-        }]
-      };
-      state.products.unshift(newProd);
-      saveState();
-      renderFilters();
-      renderCatalog();
-      renderAdmin();
-      showToast(t('নতুন পণ্য স্টোরে লাইভ যুক্ত হয়েছে!', 'New product added live to storefront!'));
+        specsEn: 'Newly added product • Genuine GST Bill & Warranty',
+        color: '#4F46E5', iconType: iconMap[cat] || 'phone',
+        commRate: cat === 'smartphones' ? state.settings.defaultCommRate : 3.5,
+        offers: [{ shopId: document.getElementById('npShop').value, price: Number(document.getElementById('npPrice').value), stock: Number(document.getElementById('npStock').value) }]
+      });
+      saveState(); renderFilters(); renderCatalog(); renderAdmin();
+      showToast(t('নতুন পণ্য স্টোরে যুক্ত হয়েছে!', 'Product published live!'));
+    }
+
+    function addShopOfferToProduct(e) {
+      e.preventDefault();
+      const prod = state.products.find(p => p.id === document.getElementById('aoProd').value);
+      const shopId = document.getElementById('aoShop').value;
+      const price = Number(document.getElementById('aoPrice').value);
+      const stock = Number(document.getElementById('aoStock').value);
+      if (!prod) return;
+      const existing = prod.offers.find(o => o.shopId === shopId);
+      if (existing) { existing.price = price; existing.stock = stock; }
+      else prod.offers.push({ shopId, price, stock });
+      saveState(); renderCatalog(); renderAdmin();
+      showToast(t('দোকানের অফার যুক্ত হয়েছে!', 'Shop offer attached live!'));
+    }
+
+    function addShopDirect(e) {
+      e.preventDefault();
+      state.shops.push({
+        id: 's' + Date.now(),
+        name: document.getElementById('nsName').value.trim(),
+        area: document.getElementById('nsArea').value.trim(),
+        phone: document.getElementById('nsPhone').value.trim(),
+        commissionRate: Number(document.getElementById('nsComm').value) || 1.5,
+        rating: 4.6, active: true, settled: false
+      });
+      saveState(); renderAdmin();
+      showToast(t('নতুন পার্টনার দোকান যুক্ত হয়েছে!', 'New partner shop added!'));
     }
 
     function toggleShop(shopId) {
       const s = state.shops.find(x => x.id === shopId);
-      if (s) {
-        s.active = !s.active;
-        saveState();
-        renderCatalog();
-        renderAdmin();
-        showToast(s.active ? t(`${s.name} চালু হয়েছে`, `${s.name} activated`) : t(`${s.name} সাময়িকভাবে বন্ধ হয়েছে`, `${s.name} paused`));
-      }
+      if (s) { s.active = !s.active; saveState(); renderCatalog(); renderAdmin(); showToast(`${s.name}: ${s.active ? 'Active' : 'Paused'}`); }
     }
-
     function approvePartner(reqId) {
       const idx = state.partnerRequests.findIndex(r => r.id === reqId);
       if (idx === -1) return;
       const r = state.partnerRequests[idx];
-      state.shops.push({
-        id: 's' + Date.now(),
-        name: r.shopName,
-        area: r.area,
-        rating: 4.5,
-        active: true,
-        commissionRate: 2.0,
-        phone: r.phone
-      });
+      state.shops.push({ id: 's' + Date.now(), name: r.shopName, area: r.area, rating: 4.5, active: true, commissionRate: state.settings.defaultCommRate, phone: r.phone, settled: false });
       state.partnerRequests.splice(idx, 1);
-      saveState();
-      renderAdmin();
-      showToast(t(`${r.shopName} পার্টনার হিসেবে অনুমোদিত হয়েছে!`, `${r.shopName} approved as Partner Shop!`));
+      saveState(); renderAdmin();
+      showToast(`${r.shopName} Approved!`);
     }
-
+    function rejectPartner(reqId) {
+      state.partnerRequests = state.partnerRequests.filter(r => r.id !== reqId);
+      saveState(); renderAdmin();
+      showToast(t('আবেদন বাতিল হয়েছে', 'Request dismissed'));
+    }
+    function toggleSettlement(shopId) {
+      const s = state.shops.find(x => x.id === shopId);
+      if (s) { s.settled = !s.settled; saveState(); renderAdmin(); showToast(`${s.name}: ${s.settled ? 'Settled' : 'Pending'}`); }
+    }
+    function addNewZone(e) {
+      e.preventDefault();
+      const pin = document.getElementById('nzPin').value.trim();
+      const area = document.getElementById('nzArea').value.trim();
+      const fee = Number(document.getElementById('nzFee').value);
+      const eta = document.getElementById('nzEta').value.trim();
+      state.zones[pin] = { areaBn: area, areaEn: area, fee, etaBn: eta, etaEn: eta, mode: 'Local Partner', active: true };
+      saveState(); renderPincodeUI(); renderAdmin();
+      showToast(`Pincode ${pin} added live!`);
+    }
+    function saveZoneFee(pin) {
+      if (state.zones[pin]) {
+        state.zones[pin].fee = Math.max(0, Number(document.getElementById('zf_' + pin).value));
+        saveState(); renderPincodeUI(); showToast(`Pincode ${pin} fee updated!`);
+      }
+    }
+    function toggleZone(pin) {
+      if (state.zones[pin]) {
+        state.zones[pin].active = !state.zones[pin].active;
+        saveState(); renderPincodeUI(); renderAdmin();
+      }
+    }
+    function saveSettings(e) {
+      e.preventDefault();
+      state.settings.whatsappPhone = document.getElementById('setWa').value.trim();
+      state.settings.defaultCommRate = Number(document.getElementById('setComm').value) || 1.5;
+      state.settings.supportHours = document.getElementById('setHours').value.trim();
+      saveState(); showToast(t('সেটিংস সেভ হয়েছে!', 'Settings saved!'));
+    }
     function resetDemoData() {
       localStorage.removeItem(STORAGE_KEY);
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      saveState();
-      applyTranslations();
-      showToast(t('ডেমো ডেটা রিসেট হয়েছে', 'Demo data reset to defaults'));
+      saveState(); applyTranslations();
+      showToast(t('ডেমো ডেটা রিসেট হয়েছে', 'Demo data reset!'));
     }
 
-    /* ---------- Modal Helpers ---------- */
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    // Init
+    // Boot
     applyTranslations();
   </script>
 </body>
