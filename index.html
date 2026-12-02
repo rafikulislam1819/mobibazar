@@ -702,6 +702,123 @@
       border: 1.5px solid var(--border); border-radius: 14px; padding: 20px; background: #FFFFFF;
     }
 
+    
+    /* ================= AUTH, PROFILE DROPDOWN & SECURITY UI ================= */
+    .user-menu-wrap { position: relative; display: inline-flex; align-items: center; }
+    .user-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px 5px 6px; border-radius: var(--r-pill);
+      background: var(--primary-50); border: 1.5px solid var(--primary-100);
+      color: var(--primary-900); font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: all var(--ease);
+    }
+    .user-pill:hover { background: var(--primary-100); border-color: var(--primary-500); }
+    .user-avatar {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-600), var(--blue-600));
+      color: #FFFFFF; font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+      text-transform: uppercase;
+    }
+    .user-dropdown {
+      position: absolute; top: calc(100% + 8px); right: 0; width: 225px;
+      background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: var(--r-md); box-shadow: var(--shadow-lg);
+      padding: 8px; display: none; z-index: 150;
+      animation: popIn 0.14s ease-out;
+    }
+    .user-dropdown.open { display: block; }
+    .ud-head {
+      padding: 8px 10px 10px; border-bottom: 1px solid var(--border); margin-bottom: 6px;
+    }
+    .ud-name { font-size: 13.5px; font-weight: 800; color: var(--primary-950); }
+    .ud-sub  { font-size: 11.5px; color: var(--text-muted); word-break: break-all; }
+    .ud-item {
+      width: 100%; display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px; border-radius: 8px; border: none; background: transparent;
+      color: var(--text-body); font-size: 13px; font-weight: 600;
+      cursor: pointer; text-align: left; transition: all var(--ease);
+    }
+    .ud-item:hover { background: var(--bg-page); color: var(--primary-700); }
+    .ud-item.danger { color: var(--rose-700); }
+    .ud-item.danger:hover { background: var(--rose-100); }
+
+    .auth-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: var(--bg-muted); padding: 5px; border-radius: var(--r-md);
+      margin-bottom: 18px;
+    }
+    .auth-tab {
+      padding: 9px 10px; border-radius: 9px; border: none; background: transparent;
+      font-size: 13px; font-weight: 700; color: var(--text-muted);
+      cursor: pointer; transition: all var(--ease);
+    }
+    .auth-tab:hover { color: var(--text-main); }
+    .auth-tab.active {
+      background: #FFFFFF; color: var(--primary-700);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .auth-tab.admin-tab-btn.active {
+      background: linear-gradient(135deg, #0F172A, #1E1B4B);
+      color: #FFFFFF;
+    }
+
+    .pw-wrap { position: relative; display: flex; align-items: center; }
+    .pw-wrap input { width: 100%; padding-right: 40px; }
+    .pw-eye {
+      position: absolute; right: 8px; background: none; border: none;
+      color: var(--text-muted); cursor: pointer; font-size: 15px; padding: 4px;
+    }
+    .pw-eye:hover { color: var(--primary-600); }
+
+    .auth-error {
+      background: var(--rose-100); color: var(--rose-700); border: 1px solid #FECDD3;
+      padding: 9px 12px; border-radius: var(--r-sm); font-size: 12.5px; font-weight: 600;
+      margin-bottom: 12px; display: none;
+    }
+    .auth-error.show { display: block; }
+
+    .demo-hint {
+      margin-top: 14px; padding: 11px 13px; border-radius: var(--r-sm);
+      background: var(--primary-50); border: 1px dashed var(--primary-500);
+      font-size: 12px; color: var(--primary-900);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .demo-hint.admin-hint {
+      background: #F8FAFC; border-color: var(--border-md); color: var(--text-body);
+    }
+
+    .admin-lock-banner {
+      display: flex; align-items: center; gap: 12px;
+      background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%);
+      color: #FFFFFF; padding: 14px 16px; border-radius: var(--r-md);
+      margin-bottom: 16px;
+    }
+    .admin-lock-ico {
+      width: 42px; height: 42px; border-radius: 11px; flex-shrink: 0;
+      background: rgba(249, 115, 22, 0.2); border: 1px solid rgba(251, 146, 60, 0.45);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .acct-tabs {
+      display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px;
+    }
+    .acct-tab {
+      padding: 7px 14px; border-radius: var(--r-pill); border: 1px solid var(--border);
+      background: var(--bg-page); font-size: 13px; font-weight: 700; color: var(--text-body); cursor: pointer;
+    }
+    .acct-tab.active {
+      background: var(--primary-600); color: #FFFFFF; border-color: var(--primary-600);
+    }
+    .checkout-auth-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--amber-100); border: 1px solid #FDE68A; color: var(--amber-700);
+      padding: 10px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .checkout-auth-strip.logged {
+      background: var(--emerald-50); border-color: var(--emerald-100); color: var(--emerald-700);
+    }
+
     /* Toast */
     .toast {
       position: fixed; bottom: 22px; right: 22px; z-index: 320;
@@ -798,7 +915,8 @@
             🛒 <span id="cartNavLabel">কার্ট</span>
             <span class="cart-badge" id="cartCount">0</span>
           </button>
-          <button class="btn btn-dark btn-sm" onclick="switchView('admin')" id="adminToggleBtn">⚡ Admin প্যানেল</button>
+          <div class="user-menu-wrap" id="headerAuthArea"></div>
+          <button class="btn btn-dark btn-sm" onclick="requestAdminAccess()" id="adminToggleBtn">🔐 Admin</button>
         </div>
       </div>
     </header>
@@ -913,7 +1031,7 @@
             <ul>
               <li><a href="javascript:void(0)" onclick="openTrackModal()">অর্ডার ট্র্যাকিং</a></li>
               <li><a href="javascript:void(0)" onclick="openPartnerModal()">পার্টনার দোকান রেজিস্ট্রেশন</a></li>
-              <li><a href="javascript:void(0)" onclick="switchView('admin')">Admin ড্যাশবোর্ড (Pro)</a></li>
+              <li><a href="javascript:void(0)" onclick="requestAdminAccess()">Admin ড্যাশবোর্ড (Pro Login)</a></li>
             </ul>
           </div>
           <div>
@@ -926,7 +1044,7 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© 2026 MobiBazar — Phase 1 MVP Web App (v3)</span>
+          <span>© 2026 MobiBazar — Phase 1 MVP Web App (v4 — Auth & Admin Security)</span>
           <span id="footerNote">ডেমো সংস্করণ: টেস্ট অর্ডার ও এডিট আপনার ব্রাউজারে সেভ থাকে।</span>
         </div>
       </div>
@@ -955,8 +1073,12 @@
         <div class="adm-nav" id="adminNavMenu"></div>
 
         <div class="adm-sidebar-foot">
+          <div id="admSessionInfo" style="font-size:11.5px; color:#94A3B8; padding:0 4px 4px;">👤 Admin: <strong style="color:#E0E7FF;">admin</strong></div>
           <button class="btn btn-coral btn-sm" style="width:100%;" onclick="switchView('store')" id="admBackStoreBtn">🏬 স্টোরে ফিরে যান</button>
-          <button class="btn btn-sm" style="width:100%; background:rgba(255,255,255,0.08); color:#E2E8F0;" onclick="toggleLang()" id="admLangBtn">🌐 English / বাংলা</button>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm" style="flex:1; background:rgba(255,255,255,0.08); color:#E2E8F0;" onclick="toggleLang()" id="admLangBtn">🌐 EN/BN</button>
+            <button class="btn btn-sm" style="flex:1; background:rgba(225,29,72,0.22); border:1px solid rgba(251,113,133,0.35); color:#FDA4AF;" onclick="logoutAdmin()" id="admLogoutBtn">🚪 Logout</button>
+          </div>
         </div>
       </aside>
 
@@ -974,6 +1096,7 @@
             <button class="btn btn-outline btn-sm" onclick="exportOrdersCSV()">📥 Export CSV</button>
             <button class="btn btn-primary btn-sm" onclick="setAdminTab('inventory')">+ Add Product</button>
             <button class="btn btn-dark btn-sm" onclick="switchView('store')">↗ Live Store</button>
+            <button class="btn btn-danger-soft btn-sm" onclick="logoutAdmin()">🚪 Logout</button>
           </div>
         </header>
 
@@ -1044,13 +1167,98 @@
     </div>
   </div>
 
+  
+  <!-- AUTH MODAL (SIGN IN / SIGN UP / ADMIN LOGIN) -->
+  <div class="overlay" id="authModal" onclick="if(event.target===this) closeModal('authModal')">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-head">
+        <h3 id="authHeadTitle">🔐 MobiBazar অ্যাকাউন্ট</h3>
+        <button class="close-btn" onclick="closeModal('authModal')">×</button>
+      </div>
+      <div class="modal-body" id="authBody"></div>
+    </div>
+  </div>
+
+  <!-- CUSTOMER ACCOUNT & MY ORDERS MODAL -->
+  <div class="overlay" id="accountModal" onclick="if(event.target===this) closeModal('accountModal')">
+    <div class="modal" style="max-width:660px;">
+      <div class="modal-head">
+        <h3 id="acctHeadTitle">👤 আমার অ্যাকাউন্ট</h3>
+        <button class="close-btn" onclick="closeModal('accountModal')">×</button>
+      </div>
+      <div class="modal-body" id="acctBody"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
     /* =====================================================================
        MOBIBAZAR v3 APPLICATION STATE & ENGINE
        ===================================================================== */
-    const STORAGE_KEY = 'mobibazar_state_v3';
+    const STORAGE_KEY = 'mobibazar_state_v4';
+    const AUTH_SALT = 'MobiBazar_UD_2026::';
+
+    // Pure-JS SHA-256 so salted password hashing works reliably on https://, http://, and file://
+    function sha256(ascii) {
+      function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+      const mathPow = Math.pow, maxWord = mathPow(2, 32);
+      let result = '', words = [], asciiBitLength = ascii.length * 8;
+      const hash = sha256.h = sha256.h || [], k = sha256.k = sha256.k || [];
+      let primeCounter = k.length, isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      const h = hash.slice(0, 8);
+      ascii += '\x80';
+      while (ascii.length % 64 !== 56) ascii += '\x00';
+      for (let i = 0; i < ascii.length; i++) {
+        const j = ascii.charCodeAt(i);
+        if (j >> 8) return '';
+        words[i >> 2] |= j << ((3 - (i % 4)) * 8);
+      }
+      words[words.length] = ((asciiBitLength / maxWord) | 0);
+      words[words.length] = (asciiBitLength);
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, j += 16), oldHash = h.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = h[0], e = h[4];
+          const temp1 = h[7]
+            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & h[5]) ^ ((~e) & h[6])) + k[i]
+            + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16]
+              + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7]
+              + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+          h.unshift((temp1 + temp2) | 0);
+          h[4] = (h[4] + temp1) | 0;
+          h.pop();
+        }
+        for (let i = 0; i < 8; i++) h[i] = (h[i] + oldHash[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (h[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? 0 : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    function hashPassword(plain) {
+      // UTF-8 encode to ASCII byte string before SHA-256
+      const utf8 = unescape(encodeURIComponent(AUTH_SALT + String(plain)));
+      return sha256(utf8);
+    }
 
     const ORDER_STATUSES = [
       { key: 'Order Received', bn: 'অর্ডার গৃহীত হয়েছে', en: 'Order Received', cls: 'badge-amber' },
@@ -1065,6 +1273,17 @@
     const DEFAULT_STATE = {
       lang: 'bn',
       pincode: '733134',
+      auth: {
+        currentUserId: null,
+        adminLoggedIn: false,
+        adminUserId: 'admin',
+        adminPasswordHash: '82ea17941cbec124976f147120ce090542d5d5e88dc043e51ac8a22a45038f97',
+        adminLastLogin: null
+      },
+      users: [
+        { id: 'u1', name: 'সৌরভ দত্ত', phone: '9832104567', email: 'sourav@mobibazar.in', address: 'মোহনবাটি, রায়গঞ্জ', pincode: '733134', passwordHash: '8e4cb7518ec04570526941fc755de3016933f1ce242d604ec12b8988b0bc6bf5', createdAt: '28 Nov 2026' },
+        { id: 'u2', name: 'অনন্যা সরকার', phone: '9733551290', email: 'ananya@mobibazar.in', address: 'বিবেকানন্দ মোড়, কালিয়াগঞ্জ', pincode: '733129', passwordHash: '8e4cb7518ec04570526941fc755de3016933f1ce242d604ec12b8988b0bc6bf5', createdAt: '29 Nov 2026' }
+      ],
       settings: {
         storeName: 'MobiBazar',
         whatsappPhone: '919800000000',
@@ -1235,13 +1454,26 @@
     let admOrderSearch = '';
     let admOrderFilter = 'ALL';
     let admInvSearch = '';
+    let admCustSearch = '';
+    let currentAuthTab = 'signin';
+    let currentAccountTab = 'profile';
+    let returnToCheckoutAfterAuth = false;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!parsed.auth) parsed.auth = JSON.parse(JSON.stringify(DEFAULT_STATE.auth));
+          if (!parsed.users) parsed.users = JSON.parse(JSON.stringify(DEFAULT_STATE.users));
+          return parsed;
+        }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+    function getCurrentUser() {
+      if (!state.auth || !state.auth.currentUserId) return null;
+      return (state.users || []).find(u => u.id === state.auth.currentUserId) || null;
     }
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     const fmtINR = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
@@ -1327,7 +1559,7 @@
       document.getElementById('langBtn').textContent = state.lang === 'bn' ? 'English' : 'বাংলা';
       document.getElementById('trackNavBtn').textContent = t('📦 ট্র্যাক অর্ডার', '📦 Track Order');
       document.getElementById('cartNavLabel').textContent = t('কার্ট', 'Cart');
-      document.getElementById('adminToggleBtn').textContent = t('⚡ Admin প্যানেল', '⚡ Admin Panel');
+      document.getElementById('adminToggleBtn').textContent = state.auth.adminLoggedIn ? t('⚡ Admin প্যানেল', '⚡ Admin Panel') : t('🔐 Admin লগইন', '🔐 Admin Login');
       document.getElementById('admBackStoreBtn').textContent = t('🏬 স্টোরে ফিরে যান', '🏬 Back to Store');
 
       document.getElementById('heroTag').textContent = t(
@@ -1375,6 +1607,7 @@
       document.getElementById('partnerBannerSub').textContent = t('নিজস্ব ওয়েবসাইট বানানোর খরচ ছাড়াই অনলাইন অর্ডার পান। সফল বিক্রির ভিত্তিতেই শুধুমাত্র স্বচ্ছ কমিশন (১%–৫%)।', 'Get online orders without building a website. Transparent 1%–5% commission only on completed sales.');
       document.getElementById('partnerBannerBtn').textContent = t('পার্টনার হিসেবে যুক্ত হোন →', 'Register Your Shop →');
 
+      renderHeaderAuth();
       renderPincodeUI();
       renderFilters();
       renderCatalog();
@@ -1653,19 +1886,32 @@
 
     function openCheckoutModal() {
       closeCart();
+      const user = getCurrentUser();
       const subtotal = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
-      const z = state.zones[state.pincode];
+      const activePin = (user && user.pincode) ? user.pincode : state.pincode;
+      const z = state.zones[activePin];
       const fee = z && z.active ? z.fee : 60;
       const total = subtotal + fee;
 
+      const authBanner = user
+        ? `<div class="checkout-auth-strip logged">
+             <span>✅ ${t(`সাইন ইন করা আছে: ${user.name} (${user.phone})`, `Signed in as ${user.name} (${user.phone})`)}</span>
+             <span class="badge badge-green">${t('তথ্য অটো-ফিল হয়েছে', 'Auto-filled')}</span>
+           </div>`
+        : `<div class="checkout-auth-strip">
+             <span>👤 ${t('অর্ডার হিস্ট্রি সেভ করতে সাইন ইন করুন অথবা গেস্ট হিসেবে অর্ডার দিন।', 'Sign in to save order history or continue as guest.')}</span>
+             <button type="button" class="btn btn-primary btn-xs" onclick="openAuthFromCheckout()">${t('সাইন ইন / সাইন আপ', 'Sign In / Up')}</button>
+           </div>`;
+
       document.getElementById('coHeadTitle').textContent = t('✅ অর্ডার কনফার্ম করুন (পাইলট চেকআউট)', '✅ Confirm Order (Pilot Checkout)');
       document.getElementById('checkoutBody').innerHTML = `
+        ${authBanner}
         <form onsubmit="submitOrder(event)">
           <div class="form-grid">
-            <div class="form-group"><label>${t('আপনার নাম *', 'Full Name *')}</label><input type="text" id="coName" required placeholder="${t('যেমন: রাহুল সরকার', 'e.g., Rahul Sarkar')}" /></div>
-            <div class="form-group"><label>${t('মোবাইল নম্বর *', 'Mobile Number *')}</label><input type="tel" id="coPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile" /></div>
-            <div class="form-group full"><label>${t('সম্পূর্ণ ঠিকানা *', 'Full Delivery Address *')}</label><input type="text" id="coAddress" required placeholder="${t('পাড়া, রাস্তা, ল্যান্ডমার্ক, শহর', 'Area, Road, Landmark, Town')}" /></div>
-            <div class="form-group"><label>${t('পিনকোড *', 'Pincode *')}</label><input type="text" id="coPin" required value="${state.pincode}" pattern="[0-9]{6}" /></div>
+            <div class="form-group"><label>${t('আপনার নাম *', 'Full Name *')}</label><input type="text" id="coName" required value="${user ? user.name : ''}" placeholder="${t('যেমন: রাহুল সরকার', 'e.g., Rahul Sarkar')}" /></div>
+            <div class="form-group"><label>${t('মোবাইল নম্বর *', 'Mobile Number *')}</label><input type="tel" id="coPhone" required pattern="[0-9]{10}" value="${user ? user.phone : ''}" placeholder="10-digit mobile" /></div>
+            <div class="form-group full"><label>${t('সম্পূর্ণ ঠিকানা *', 'Full Delivery Address *')}</label><input type="text" id="coAddress" required value="${user && user.address ? user.address : ''}" placeholder="${t('পাড়া, রাস্তা, ল্যান্ডমার্ক, শহর', 'Area, Road, Landmark, Town')}" /></div>
+            <div class="form-group"><label>${t('পিনকোড *', 'Pincode *')}</label><input type="text" id="coPin" required value="${activePin}" pattern="[0-9]{6}" /></div>
             <div class="form-group"><label>${t('পেমেন্ট পদ্ধতি', 'Payment Method')}</label>
               <select id="coPay">
                 <option value="COD">${t('ক্যাশ অন ডেলিভারি (COD)', 'Cash on Delivery (COD)')}</option>
@@ -1700,8 +1946,14 @@
         if (off) off.stock = Math.max(0, off.stock - item.qty);
       });
 
+      const loggedUser = getCurrentUser();
+      if (loggedUser) {
+        if (!loggedUser.address) loggedUser.address = document.getElementById('coAddress').value.trim();
+        if (!loggedUser.pincode) loggedUser.pincode = pin;
+      }
       const order = {
         id: orderId,
+        userId: loggedUser ? loggedUser.id : null,
         createdAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
         customer: {
           name: document.getElementById('coName').value.trim(),
@@ -1819,12 +2071,35 @@
     /* =====================================================================
        PRO SAAS ADMIN PANEL ENGINE (7 MODULES)
        ===================================================================== */
+    function requestAdminAccess() {
+      if (state.auth && state.auth.adminLoggedIn) {
+        switchView('admin');
+      } else {
+        openAuthModal('admin');
+      }
+    }
+
     function switchView(view) {
+      if (view === 'admin' && (!state.auth || !state.auth.adminLoggedIn)) {
+        openAuthModal('admin');
+        return;
+      }
       currentView = view;
       document.getElementById('storeWrapper').style.display = view === 'store' ? 'block' : 'none';
       document.getElementById('adminView').style.display = view === 'admin' ? 'block' : 'none';
+      renderHeaderAuth();
+      document.getElementById('adminToggleBtn').textContent = state.auth.adminLoggedIn
+        ? t('⚡ Admin প্যানেল', '⚡ Admin Panel')
+        : t('🔐 Admin লগইন', '🔐 Admin Login');
       if (view === 'admin') renderAdmin();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function logoutAdmin() {
+      state.auth.adminLoggedIn = false;
+      saveState();
+      switchView('store');
+      showToast(t('Admin সেশন নিরাপদে লগআউট হয়েছে।', 'Admin logged out safely.'));
     }
     function toggleAdminSidebar() {
       document.getElementById('adminSidebar').classList.toggle('open');
@@ -1838,14 +2113,19 @@
     function renderAdminSidebar() {
       const pendingOrders = state.orders.filter(o => o.status === 'Order Received' || o.status === 'Stock Verified').length;
       const pendingReqs = state.partnerRequests.length;
+      const sessionEl = document.getElementById('admSessionInfo');
+      if (sessionEl) {
+        sessionEl.innerHTML = `👤 Admin ID: <strong style="color:#E0E7FF;">${state.auth.adminUserId}</strong>`;
+      }
       const navItems = [
         { id: 'overview',    ico: '📊', bn: 'ড্যাশবোর্ড ওভারভিউ', en: 'Dashboard Overview' },
         { id: 'orders',      ico: '📦', bn: 'অর্ডার ও ইনভয়েস',    en: 'Orders & Invoices', count: pendingOrders },
         { id: 'inventory',   ico: '📱', bn: 'প্রোডাক্ট ও দোকান দাম', en: 'Products & Pricing' },
         { id: 'shops',       ico: '🏪', bn: 'পার্টনার দোকান',     en: 'Partner Shops', count: pendingReqs },
+        { id: 'customers',   ico: '👥', bn: 'কাস্টমার তালিকা',     en: 'Customers', count: (state.users || []).length },
         { id: 'settlements', ico: '💰', bn: 'কমিশন ও সেটেলমেন্ট',  en: 'Commission & Payouts' },
         { id: 'zones',       ico: '🚚', bn: 'ডেলিভারি জোন ও পিন',  en: 'Delivery Zones' },
-        { id: 'settings',    ico: '⚙️', bn: 'স্টোর সেটিংস',       en: 'Store Settings' }
+        { id: 'settings',    ico: '⚙️', bn: 'সেটিংস ও সিকিউরিটি',  en: 'Settings & Security' }
       ];
       document.getElementById('adminNavMenu').innerHTML =
         `<div class="adm-nav-label">${t('মেনু নেভিগেশন', 'MANAGEMENT')}</div>` +
@@ -2284,20 +2564,95 @@
         `;
       }
 
-      /* -------- 7. STORE SETTINGS -------- */
+      /* -------- 4B. REGISTERED CUSTOMERS -------- */
+      else if (currentAdminTab === 'customers') {
+        const custList = (state.users || []).filter(u => {
+          if (!admCustSearch) return true;
+          const q = admCustSearch.toLowerCase();
+          return u.name.toLowerCase().includes(q) || u.phone.includes(q) || (u.email || '').toLowerCase().includes(q);
+        });
+        box.innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">${t('মোট রেজিস্টার্ড কাস্টমার', 'Registered Customers')}</div><div class="kpi-val">${(state.users || []).length}</div></div>
+            <div class="kpi-card emerald"><div class="kpi-label">${t('অর্ডারকৃত কাস্টমার', 'Customers with Orders')}</div><div class="kpi-val">${(state.users || []).filter(u => state.orders.some(o => o.userId === u.id || o.customer.phone === u.phone)).length}</div></div>
+          </div>
+          <div class="adm-card">
+            <div class="adm-toolbar">
+              <h3 style="font-size:15.5px; font-weight:800;">👥 ${t('সাইন-আপ করা কাস্টমার তালিকা', 'Signed-Up Customer Directory')}</h3>
+              <input class="adm-search" placeholder="${t('নাম, ফোন বা ইমেইল খুঁজুন...', 'Search name, phone or email...')}" value="${admCustSearch}" oninput="admCustSearch=this.value; renderAdmin()" />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>
+                  <th>${t('নাম ও জয়েনিং', 'Customer & Joined')}</th>
+                  <th>${t('মোবাইল ও ইমেইল', 'Phone & Email')}</th>
+                  <th>${t('ঠিকানা ও পিনকোড', 'Address & Pincode')}</th>
+                  <th>${t('মোট অর্ডার', 'Orders')}</th>
+                  <th>${t('অ্যাকশন', 'Action')}</th>
+                </tr></thead>
+                <tbody>
+                  ${custList.length ? custList.map(u => {
+                    const uOrders = state.orders.filter(o => o.userId === u.id || o.customer.phone === u.phone);
+                    return `<tr>
+                      <td><strong>${u.name}</strong><div style="font-size:11px; color:var(--text-muted);">${u.createdAt || '—'}</div></td>
+                      <td><strong>📞 ${u.phone}</strong><div style="font-size:11.5px; color:var(--text-muted);">${u.email || '—'}</div></td>
+                      <td>${u.address || '—'} ${u.pincode ? `<span class="badge badge-indigo">${u.pincode}</span>` : ''}</td>
+                      <td><span class="badge ${uOrders.length ? 'badge-green' : 'badge-amber'}">${uOrders.length} ${t('টি অর্ডার', 'Orders')}</span></td>
+                      <td><button class="btn btn-danger-soft btn-xs" onclick="deleteCustomer('${u.id}')">🗑️ ${t('মুছুন', 'Remove')}</button></td>
+                    </tr>`;
+                  }).join('') : `<tr><td colspan="5" style="text-align:center; padding:26px; color:var(--text-muted);">${t('কোনো কাস্টমার পাওয়া যায়নি।', 'No matching customers found.')}</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      /* -------- 7. STORE SETTINGS & ADMIN SECURITY -------- */
       else if (currentAdminTab === 'settings') {
         box.innerHTML = `
-          <div class="adm-card" style="max-width:680px;">
-            <div class="adm-card-head"><h3>⚙️ ${t('মার্কেটপ্লেস কনফিগারেশন', 'Marketplace Configuration')}</h3></div>
-            <form onsubmit="saveSettings(event)" class="form-grid">
-              <div class="form-group"><label>${t('WhatsApp অর্ডার নম্বর (91 সহ)', 'WhatsApp Order Number (with 91)')}</label><input id="setWa" value="${state.settings.whatsappPhone}" required /></div>
-              <div class="form-group"><label>${t('ডিফল্ট কমিশন %', 'Default Commission %')}</label><input type="number" step="0.1" id="setComm" value="${state.settings.defaultCommRate}" required /></div>
-              <div class="form-group full"><label>${t('সাপোর্ট সময়সূচি', 'Support Hours')}</label><input id="setHours" value="${state.settings.supportHours}" /></div>
-              <div class="form-group full" style="display:flex; gap:10px; flex-wrap:wrap; flex-direction:row;">
-                <button type="submit" class="btn btn-primary">💾 ${t('সেটিংস সেভ করুন', 'Save Settings')}</button>
-                <button type="button" class="btn btn-danger-soft" onclick="resetDemoData()">🔄 ${t('সব ডেমো ডেটা রিসেট করুন', 'Reset All Demo Data')}</button>
+          <div class="adm-grid-2">
+            <div class="adm-card" style="margin-bottom:0;">
+              <div class="adm-card-head"><h3>🔐 ${t('Admin User ID ও Password পরিবর্তন', 'Admin User ID & Password Security')}</h3><span class="badge badge-indigo">SHA-256 Protected</span></div>
+              <div id="admSecErr" class="auth-error"></div>
+              <form onsubmit="updateAdminCredentials(event)" class="form-grid">
+                <div class="form-group full">
+                  <label>${t('বর্তমান Password *', 'Current Password *')}</label>
+                  <div class="pw-wrap"><input type="password" id="secCurPw" required placeholder="••••••••" /><button type="button" class="pw-eye" onclick="togglePw('secCurPw')">👁️</button></div>
+                </div>
+                <div class="form-group full">
+                  <label>${t('নতুন Admin User ID *', 'New Admin User ID *')}</label>
+                  <input type="text" id="secNewId" required minlength="3" value="${state.auth.adminUserId}" />
+                </div>
+                <div class="form-group">
+                  <label>${t('নতুন Password *', 'New Password *')}</label>
+                  <div class="pw-wrap"><input type="password" id="secNewPw" required minlength="6" placeholder="${t('কমপক্ষে ৬ অক্ষর', 'Min 6 chars')}" /><button type="button" class="pw-eye" onclick="togglePw('secNewPw')">👁️</button></div>
+                </div>
+                <div class="form-group">
+                  <label>${t('নতুন Password নিশ্চিত করুন *', 'Confirm New Password *')}</label>
+                  <div class="pw-wrap"><input type="password" id="secConfPw" required minlength="6" placeholder="••••••••" /><button type="button" class="pw-eye" onclick="togglePw('secConfPw')">👁️</button></div>
+                </div>
+                <div class="form-group full">
+                  <button type="submit" class="btn btn-coral" style="width:100%;">🔒 ${t('Admin ইউজার আইডি ও পাসওয়ার্ড আপডেট করুন', 'Update Admin Credentials')}</button>
+                </div>
+              </form>
+              <div style="margin-top:10px; font-size:12px; color:var(--text-muted);">
+                ${t('সর্বশেষ লগইন:', 'Last Admin Login:')} <strong>${state.auth.adminLastLogin || 'Active Session'}</strong>
               </div>
-            </form>
+            </div>
+
+            <div class="adm-card" style="margin-bottom:0;">
+              <div class="adm-card-head"><h3>⚙️ ${t('মার্কেটপ্লেস কনফিগারেশন', 'Marketplace Configuration')}</h3></div>
+              <form onsubmit="saveSettings(event)" class="form-grid">
+                <div class="form-group full"><label>${t('WhatsApp অর্ডার নম্বর (91 সহ)', 'WhatsApp Order Number (with 91)')}</label><input id="setWa" value="${state.settings.whatsappPhone}" required /></div>
+                <div class="form-group"><label>${t('ডিফল্ট কমিশন %', 'Default Commission %')}</label><input type="number" step="0.1" id="setComm" value="${state.settings.defaultCommRate}" required /></div>
+                <div class="form-group"><label>${t('সাপোর্ট সময়সূচি', 'Support Hours')}</label><input id="setHours" value="${state.settings.supportHours}" /></div>
+                <div class="form-group full" style="display:flex; gap:10px; flex-wrap:wrap; flex-direction:row; margin-top:6px;">
+                  <button type="submit" class="btn btn-primary">💾 ${t('সেটিংস সেভ করুন', 'Save Settings')}</button>
+                  <button type="button" class="btn btn-danger-soft" onclick="resetDemoData()">🔄 ${t('ডেমো ডেটা রিসেট', 'Reset Demo Data')}</button>
+                </div>
+              </form>
+            </div>
           </div>
         `;
       }
@@ -2482,14 +2837,425 @@
       saveState(); showToast(t('সেটিংস সেভ হয়েছে!', 'Settings saved!'));
     }
     function resetDemoData() {
+      const wasAdmin = currentView === 'admin' && state.auth && state.auth.adminLoggedIn;
       localStorage.removeItem(STORAGE_KEY);
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      if (wasAdmin) state.auth.adminLoggedIn = true;
       saveState(); applyTranslations();
-      showToast(t('ডেমো ডেটা রিসেট হয়েছে', 'Demo data reset!'));
+      showToast(t('ডেমো ডেটা ও ডিফল্ট পাসওয়ার্ড রিসেট হয়েছে', 'Demo data & default credentials reset!'));
     }
 
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+
+    /* =====================================================================
+       CUSTOMER SIGN IN / SIGN UP, PROFILE & ADMIN LOGIN ENGINE
+       ===================================================================== */
+    function togglePw(inputId) {
+      const el = document.getElementById(inputId);
+      if (el) el.type = el.type === 'password' ? 'text' : 'password';
+    }
+
+    function renderHeaderAuth() {
+      const wrap = document.getElementById('headerAuthArea');
+      if (!wrap) return;
+      const user = getCurrentUser();
+      if (!user) {
+        wrap.innerHTML = `<button class="btn btn-primary btn-sm" onclick="openAuthModal('signin')">👤 ${t('সাইন ইন', 'Sign In')}</button>`;
+      } else {
+        const initial = (user.name || 'U').trim().charAt(0);
+        const firstName = user.name.trim().split(' ')[0];
+        wrap.innerHTML = `
+          <button class="user-pill" onclick="toggleUserDropdown(event)">
+            <span class="user-avatar">${initial}</span>
+            <span>${firstName}</span>
+            <span style="font-size:10px; opacity:0.7;">▾</span>
+          </button>
+          <div class="user-dropdown" id="userDropdown">
+            <div class="ud-head">
+              <div class="ud-name">${user.name}</div>
+              <div class="ud-sub">📞 ${user.phone}${user.email ? '<br/>✉️ ' + user.email : ''}</div>
+            </div>
+            <button class="ud-item" onclick="openAccountModal('profile')">👤 ${t('আমার প্রোফাইল ও ঠিকানা', 'My Profile & Address')}</button>
+            <button class="ud-item" onclick="openAccountModal('orders')">📦 ${t('আমার অর্ডারসমূহ', 'My Orders')}</button>
+            <button class="ud-item danger" onclick="logoutCustomer()">🚪 ${t('লগআউট করুন', 'Sign Out')}</button>
+          </div>
+        `;
+      }
+    }
+
+    function toggleUserDropdown(e) {
+      e.stopPropagation();
+      const dd = document.getElementById('userDropdown');
+      if (dd) dd.classList.toggle('open');
+    }
+    document.addEventListener('click', () => {
+      const dd = document.getElementById('userDropdown');
+      if (dd) dd.classList.remove('open');
+    });
+
+    function openAuthFromCheckout() {
+      returnToCheckoutAfterAuth = true;
+      closeModal('checkoutModal');
+      openAuthModal('signin');
+    }
+
+    function openAuthModal(tab = 'signin') {
+      currentAuthTab = tab;
+      renderAuthModal();
+      openModal('authModal');
+    }
+
+    function setAuthTab(tab) {
+      currentAuthTab = tab;
+      renderAuthModal();
+    }
+
+    function showAuthError(msg, elId = 'authErrBox') {
+      const box = document.getElementById(elId);
+      if (box) { box.textContent = '⚠️ ' + msg; box.classList.add('show'); }
+    }
+
+    function fillDemoCustomer() {
+      const idEl = document.getElementById('siIdentifier');
+      const pwEl = document.getElementById('siPassword');
+      if (idEl && pwEl) { idEl.value = '9832104567'; pwEl.value = 'demo123'; }
+    }
+
+    function fillDemoAdmin() {
+      const idEl = document.getElementById('admLoginId');
+      const pwEl = document.getElementById('admLoginPw');
+      if (idEl && pwEl) { idEl.value = state.auth.adminUserId; pwEl.value = 'Mobi@2026'; }
+    }
+
+    function renderAuthModal() {
+      const titles = {
+        signin: t('👤 কাস্টমার সাইন ইন', '👤 Customer Sign In'),
+        signup: t('✨ নতুন অ্যাকাউন্ট তৈরি করুন', '✨ Create New Account'),
+        admin:  t('🔐 Admin প্যানেল লগইন', '🔐 Admin Panel Login')
+      };
+      document.getElementById('authHeadTitle').textContent = titles[currentAuthTab] || titles.signin;
+
+      const tabsHtml = `
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab ${currentAuthTab === 'signin' ? 'active' : ''}" onclick="setAuthTab('signin')">${t('সাইন ইন', 'Sign In')}</button>
+          <button type="button" class="auth-tab ${currentAuthTab === 'signup' ? 'active' : ''}" onclick="setAuthTab('signup')">${t('সাইন আপ', 'Sign Up')}</button>
+          <button type="button" class="auth-tab admin-tab-btn ${currentAuthTab === 'admin' ? 'active' : ''}" onclick="setAuthTab('admin')">🔐 Admin</button>
+        </div>
+        <div class="auth-error" id="authErrBox"></div>
+      `;
+
+      let formHtml = '';
+      if (currentAuthTab === 'signin') {
+        formHtml = `
+          <form onsubmit="handleCustomerSignIn(event)">
+            <div class="form-group">
+              <label>${t('মোবাইল নম্বর অথবা ইমেইল *', 'Mobile Number or Email *')}</label>
+              <input type="text" id="siIdentifier" required placeholder="${t('যেমন: 9832104567 বা email', 'e.g., 9832104567 or email')}" />
+            </div>
+            <div class="form-group">
+              <label>${t('পাসওয়ার্ড *', 'Password *')}</label>
+              <div class="pw-wrap">
+                <input type="password" id="siPassword" required placeholder="••••••••" />
+                <button type="button" class="pw-eye" onclick="togglePw('siPassword')">👁️</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%; margin-top:4px;">${t('সাইন ইন করুন →', 'Sign In →')}</button>
+          </form>
+          <div class="demo-hint">
+            <span><strong>${t('ডেমো কাস্টমার:', 'Demo Customer:')}</strong> 9832104567 / <code>demo123</code></span>
+            <button type="button" class="btn btn-soft btn-xs" onclick="fillDemoCustomer()">${t('অটো-ফিল', 'Auto-fill')}</button>
+          </div>
+          <div style="text-align:center; margin-top:12px; font-size:13px; color:var(--text-muted);">
+            ${t('অ্যাকাউন্ট নেই?', "Don't have an account?")}
+            <a href="javascript:void(0)" style="color:var(--primary-600); font-weight:700;" onclick="setAuthTab('signup')">${t('নতুন সাইন আপ করুন', 'Create Account')}</a>
+          </div>
+        `;
+      } else if (currentAuthTab === 'signup') {
+        formHtml = `
+          <form onsubmit="handleCustomerSignUp(event)">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label>${t('সম্পূর্ণ নাম *', 'Full Name *')}</label>
+                <input type="text" id="suName" required placeholder="${t('যেমন: রাহুল সরকার', 'e.g., Rahul Sarkar')}" />
+              </div>
+              <div class="form-group">
+                <label>${t('মোবাইল নম্বর (১০ ডিজিট) *', 'Mobile (10 digits) *')}</label>
+                <input type="tel" id="suPhone" required pattern="[0-9]{10}" placeholder="98XXXXXXXX" />
+              </div>
+              <div class="form-group">
+                <label>${t('পিনকোড', 'Pincode')}</label>
+                <input type="text" id="suPin" pattern="[0-9]{6}" value="${state.pincode}" placeholder="733134" />
+              </div>
+              <div class="form-group full">
+                <label>${t('ইমেইল (ঐচ্ছিক)', 'Email (Optional)')}</label>
+                <input type="email" id="suEmail" placeholder="name@example.com" />
+              </div>
+              <div class="form-group">
+                <label>${t('পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর) *', 'Password (min 6 chars) *')}</label>
+                <div class="pw-wrap">
+                  <input type="password" id="suPassword" required minlength="6" placeholder="••••••••" />
+                  <button type="button" class="pw-eye" onclick="togglePw('suPassword')">👁️</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>${t('পাসওয়ার্ড নিশ্চিত করুন *', 'Confirm Password *')}</label>
+                <div class="pw-wrap">
+                  <input type="password" id="suConfirm" required minlength="6" placeholder="••••••••" />
+                  <button type="button" class="pw-eye" onclick="togglePw('suConfirm')">👁️</button>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-coral btn-lg" style="width:100%; margin-top:4px;">${t('অ্যাকাউন্ট তৈরি করুন →', 'Create Account →')}</button>
+          </form>
+        `;
+      } else {
+        formHtml = `
+          <div class="admin-lock-banner">
+            <div class="admin-lock-ico">🛡️</div>
+            <div>
+              <div style="font-size:14.5px; font-weight:800;">${t('সুরক্ষিত Admin কন্ট্রোল সেন্টার', 'Protected Admin Control Center')}</div>
+              <div style="font-size:12px; color:#CBD5E1;">${t('ড্যাশবোর্ডে প্রবেশ করতে অনুমোদিত Admin User ID এবং Password দিন।', 'Enter authorized Admin User ID & Password to access operations.')}</div>
+            </div>
+          </div>
+          <form onsubmit="handleAdminLogin(event)">
+            <div class="form-group">
+              <label>${t('Admin User ID *', 'Admin User ID *')}</label>
+              <input type="text" id="admLoginId" required autocomplete="username" placeholder="admin" />
+            </div>
+            <div class="form-group">
+              <label>${t('Admin Password *', 'Admin Password *')}</label>
+              <div class="pw-wrap">
+                <input type="password" id="admLoginPw" required autocomplete="current-password" placeholder="••••••••" />
+                <button type="button" class="pw-eye" onclick="togglePw('admLoginPw')">👁️</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-dark btn-lg" style="width:100%; margin-top:4px;">🔐 ${t('Admin প্যানেলে প্রবেশ করুন', 'Sign In to Admin Panel')}</button>
+          </form>
+          <div class="demo-hint admin-hint">
+            <span><strong>${t('ডিফল্ট ডেমো Admin:', 'Default Demo Admin:')}</strong> ID: <code>${state.auth.adminUserId}</code> | Pass: <code>Mobi@2026</code></span>
+            <button type="button" class="btn btn-outline btn-xs" onclick="fillDemoAdmin()">${t('অটো-ফিল', 'Fill')}</button>
+          </div>
+        `;
+      }
+
+      document.getElementById('authBody').innerHTML = tabsHtml + formHtml;
+    }
+
+    function handleCustomerSignUp(e) {
+      e.preventDefault();
+      const name = document.getElementById('suName').value.trim();
+      const phone = document.getElementById('suPhone').value.trim();
+      const email = document.getElementById('suEmail').value.trim().toLowerCase();
+      const pin = document.getElementById('suPin').value.trim();
+      const pw = document.getElementById('suPassword').value;
+      const conf = document.getElementById('suConfirm').value;
+
+      if (pw !== conf) {
+        showAuthError(t('দুটি পাসওয়ার্ড মেলেনি। আবার চেষ্টা করুন।', 'Passwords do not match.'));
+        return;
+      }
+      if ((state.users || []).some(u => u.phone === phone)) {
+        showAuthError(t('এই মোবাইল নম্বর দিয়ে আগেই অ্যাকাউন্ট খোলা আছে। সাইন ইন করুন।', 'This mobile number is already registered. Please sign in.'));
+        return;
+      }
+      if (email && (state.users || []).some(u => (u.email || '').toLowerCase() === email)) {
+        showAuthError(t('এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা আছে।', 'This email is already registered.'));
+        return;
+      }
+
+      const newUser = {
+        id: 'u' + Date.now(),
+        name, phone, email,
+        address: '',
+        pincode: pin || state.pincode,
+        passwordHash: hashPassword(pw),
+        createdAt: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+      };
+      state.users.unshift(newUser);
+      state.auth.currentUserId = newUser.id;
+      if (pin && state.zones[pin]) state.pincode = pin;
+      saveState();
+      renderHeaderAuth();
+      renderPincodeUI();
+      closeModal('authModal');
+      showToast(t(`স্বাগতম, ${name}! আপনার অ্যাকাউন্ট তৈরি হয়েছে।`, `Welcome, ${name}! Account created.`));
+
+      if (returnToCheckoutAfterAuth) {
+        returnToCheckoutAfterAuth = false;
+        if (state.cart.length) openCheckoutModal();
+      }
+    }
+
+    function handleCustomerSignIn(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('siIdentifier').value.trim().toLowerCase();
+      const pw = document.getElementById('siPassword').value;
+      const pwHash = hashPassword(pw);
+
+      const user = (state.users || []).find(u =>
+        (u.phone === identifier || (u.email && u.email.toLowerCase() === identifier)) &&
+        u.passwordHash === pwHash
+      );
+      if (!user) {
+        showAuthError(t('ভুল মোবাইল/ইমেইল অথবা পাসওয়ার্ড। আবার চেক করুন।', 'Invalid mobile/email or password.'));
+        return;
+      }
+
+      state.auth.currentUserId = user.id;
+      if (user.pincode && state.zones[user.pincode]) state.pincode = user.pincode;
+      saveState();
+      renderHeaderAuth();
+      renderPincodeUI();
+      closeModal('authModal');
+      showToast(t(`স্বাগতম ফিরে আসার জন্য, ${user.name}!`, `Welcome back, ${user.name}!`));
+
+      if (returnToCheckoutAfterAuth) {
+        returnToCheckoutAfterAuth = false;
+        if (state.cart.length) openCheckoutModal();
+      }
+    }
+
+    function logoutCustomer() {
+      state.auth.currentUserId = null;
+      saveState();
+      renderHeaderAuth();
+      closeModal('accountModal');
+      showToast(t('আপনি সফলভাবে লগআউট করেছেন।', 'Signed out successfully.'));
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const uid = document.getElementById('admLoginId').value.trim();
+      const pw = document.getElementById('admLoginPw').value;
+      if (uid === state.auth.adminUserId && hashPassword(pw) === state.auth.adminPasswordHash) {
+        state.auth.adminLoggedIn = true;
+        state.auth.adminLastLogin = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+        saveState();
+        closeModal('authModal');
+        showToast(t('Admin লগইন সফল হয়েছে!', 'Admin authenticated!'));
+        switchView('admin');
+      } else {
+        showAuthError(t('ভুল Admin User ID অথবা Password।', 'Invalid Admin User ID or Password.'));
+      }
+    }
+
+    function updateAdminCredentials(e) {
+      e.preventDefault();
+      const curPw = document.getElementById('secCurPw').value;
+      const newId = document.getElementById('secNewId').value.trim();
+      const newPw = document.getElementById('secNewPw').value;
+      const confPw = document.getElementById('secConfPw').value;
+
+      if (hashPassword(curPw) !== state.auth.adminPasswordHash) {
+        showAuthError(t('বর্তমান পাসওয়ার্ড সঠিক নয়।', 'Current password is incorrect.'), 'admSecErr');
+        return;
+      }
+      if (newId.length < 3) {
+        showAuthError(t('User ID কমপক্ষে ৩ অক্ষরের হতে হবে।', 'User ID must be at least 3 characters.'), 'admSecErr');
+        return;
+      }
+      if (newPw !== confPw) {
+        showAuthError(t('নতুন দুটি পাসওয়ার্ড মেলেনি।', 'New passwords do not match.'), 'admSecErr');
+        return;
+      }
+      state.auth.adminUserId = newId;
+      state.auth.adminPasswordHash = hashPassword(newPw);
+      saveState();
+      renderAdmin();
+      showToast(t('Admin User ID ও Password সফলভাবে আপডেট হয়েছে!', 'Admin User ID & Password updated!'));
+    }
+
+    function deleteCustomer(userId) {
+      if (state.auth.currentUserId === userId) state.auth.currentUserId = null;
+      state.users = (state.users || []).filter(u => u.id !== userId);
+      saveState();
+      renderHeaderAuth();
+      renderAdmin();
+      showToast(t('কাস্টমার অ্যাকাউন্ট মুছে ফেলা হয়েছে', 'Customer account removed'));
+    }
+
+    /* ---------- Customer Profile & My Orders Modal ---------- */
+    function openAccountModal(tab = 'profile') {
+      const dd = document.getElementById('userDropdown');
+      if (dd) dd.classList.remove('open');
+      if (!getCurrentUser()) { openAuthModal('signin'); return; }
+      currentAccountTab = tab;
+      renderAccountModal();
+      openModal('accountModal');
+    }
+
+    function renderAccountModal() {
+      const user = getCurrentUser();
+      if (!user) return;
+      document.getElementById('acctHeadTitle').textContent = t(`👤 ${user.name} — আমার অ্যাকাউন্ট`, `👤 ${user.name} — My Account`);
+      const userOrders = state.orders.filter(o => o.userId === user.id || o.customer.phone === user.phone);
+
+      const tabs = `
+        <div class="acct-tabs">
+          <button class="acct-tab ${currentAccountTab === 'profile' ? 'active' : ''}" onclick="currentAccountTab='profile'; renderAccountModal()">👤 ${t('প্রোফাইল ও ঠিকানা', 'Profile & Address')}</button>
+          <button class="acct-tab ${currentAccountTab === 'orders' ? 'active' : ''}" onclick="currentAccountTab='orders'; renderAccountModal()">📦 ${t(`আমার অর্ডার (${userOrders.length})`, `My Orders (${userOrders.length})`)}</button>
+        </div>
+      `;
+
+      if (currentAccountTab === 'profile') {
+        document.getElementById('acctBody').innerHTML = tabs + `
+          <form onsubmit="saveCustomerProfile(event)" class="form-grid">
+            <div class="form-group"><label>${t('সম্পূর্ণ নাম *', 'Full Name *')}</label><input id="pfName" required value="${user.name}" /></div>
+            <div class="form-group"><label>${t('মোবাইল নম্বর *', 'Mobile Number *')}</label><input id="pfPhone" required pattern="[0-9]{10}" value="${user.phone}" /></div>
+            <div class="form-group"><label>${t('ইমেইল', 'Email')}</label><input type="email" id="pfEmail" value="${user.email || ''}" /></div>
+            <div class="form-group"><label>${t('পিনকোড', 'Pincode')}</label><input id="pfPin" pattern="[0-9]{6}" value="${user.pincode || ''}" /></div>
+            <div class="form-group full"><label>${t('সেভ করা ডেলিভারি ঠিকানা', 'Saved Delivery Address')}</label><input id="pfAddr" value="${user.address || ''}" placeholder="${t('পাড়া, রাস্তা, ল্যান্ডমার্ক, শহর', 'Area, Road, Landmark, Town')}" /></div>
+            <div class="form-group full" style="display:flex; gap:10px; flex-direction:row; justify-content:space-between; flex-wrap:wrap; margin-top:6px;">
+              <button type="submit" class="btn btn-primary">💾 ${t('প্রোফাইল সেভ করুন', 'Save Profile')}</button>
+              <button type="button" class="btn btn-danger-soft" onclick="logoutCustomer()">🚪 ${t('লগআউট', 'Sign Out')}</button>
+            </div>
+          </form>
+        `;
+      } else {
+        document.getElementById('acctBody').innerHTML = tabs + (userOrders.length ? `
+          <div style="display:flex; flex-direction:column; gap:11px;">
+            ${userOrders.map(o => {
+              const sm = getStatusMeta(o.status);
+              return `<div style="border:1px solid var(--border); border-radius:12px; padding:13px 15px; background:var(--bg-page);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+                  <div><strong>${o.id}</strong> <span style="font-size:11.5px; color:var(--text-muted);">• ${o.createdAt}</span></div>
+                  <span class="badge ${sm.cls}">${t(sm.bn, sm.en)}</span>
+                </div>
+                <div style="font-size:13px; margin-bottom:8px;">
+                  ${o.items.map(i => `• ${i.productName} (${i.shopName}) ×${i.qty}`).join('<br/>')}
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                  <strong style="color:var(--primary-700);">${t('মোট:', 'Total:')} ${fmtINR(o.total)} (${o.payment})</strong>
+                  <div style="display:flex; gap:7px;">
+                    <button class="btn btn-primary btn-xs" onclick="closeModal('accountModal'); openTrackModal('${o.id}')">📦 ${t('ট্র্যাক করুন', 'Track')}</button>
+                    <button class="btn btn-outline btn-xs" onclick="openInvoiceModal('${o.id}')">🧾 ${t('স্লিপ', 'Slip')}</button>
+                  </div>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        ` : `<div style="text-align:center; padding:36px 16px; color:var(--text-muted);">${t('আপনার এখনো কোনো অর্ডার নেই।', 'You have not placed any orders yet.')}</div>`);
+      }
+    }
+
+    function saveCustomerProfile(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+      user.name = document.getElementById('pfName').value.trim();
+      user.phone = document.getElementById('pfPhone').value.trim();
+      user.email = document.getElementById('pfEmail').value.trim().toLowerCase();
+      user.pincode = document.getElementById('pfPin').value.trim();
+      user.address = document.getElementById('pfAddr').value.trim();
+      if (user.pincode && state.zones[user.pincode]) state.pincode = user.pincode;
+      saveState();
+      renderHeaderAuth();
+      renderPincodeUI();
+      renderAccountModal();
+      showToast(t('আপনার প্রোফাইল ও ঠিকানা আপডেট হয়েছে!', 'Profile & address updated!'));
+    }
 
     // Boot
     applyTranslations();
