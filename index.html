@@ -826,6 +826,103 @@
       .gw-card { padding: 18px; }
     }
 
+    
+    /* =====================================================================
+       v10 SELLER LISTING STUDIO — STRUCTURED SPECS & 7-8 PHOTO SLOT GRID
+       ===================================================================== */
+    .spec-section-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 8px 0 14px;
+    }
+    .spec-section-title {
+      font-size: 13px; font-weight: 800; color: var(--petrol-800);
+      margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;
+    }
+    body.dark-mode .spec-section-title { color: #7DD3C8; }
+
+    .photo-grid-8 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 10px 0 8px;
+    }
+    .photo-slot-card {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      border: 1.5px dashed var(--border-md);
+      background: var(--bg-canvas);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; overflow: hidden;
+      transition: all var(--ease);
+      text-align: center; padding: 6px;
+    }
+    .photo-slot-card:hover {
+      border-color: var(--petrol-800);
+      background: var(--bg-mint);
+    }
+    .photo-slot-card.uploaded {
+      border-style: solid;
+      border-color: var(--sage-700);
+      background: var(--bg-surface);
+      padding: 0;
+    }
+    .photo-slot-card img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .slot-plus-ico { font-size: 20px; font-weight: 800; color: var(--petrol-800); line-height: 1; }
+    body.dark-mode .slot-plus-ico { color: #7DD3C8; }
+    .slot-lbl-txt {
+      font-size: 10.5px; font-weight: 700; color: var(--text-body);
+      margin-top: 4px; line-height: 1.2;
+    }
+    .slot-req-tag {
+      font-size: 9px; font-weight: 800; color: var(--terra-700);
+      background: var(--bg-terra); padding: 1px 6px; border-radius: 99px;
+      margin-top: 3px;
+    }
+    .slot-check-badge {
+      position: absolute; top: 6px; right: 6px; z-index: 3;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--sage-700); color: #FFFFFF;
+      font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+      border: 2px solid #FFFFFF;
+    }
+    .slot-remove-btn {
+      position: absolute; bottom: 5px; right: 5px; z-index: 4;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(15, 38, 37, 0.82); color: #FFFFFF;
+      border: none; font-size: 12px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .slot-caption-bar {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(15, 38, 37, 0.72); color: #FAF8F5;
+      font-size: 9.5px; font-weight: 700; padding: 2px 6px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      padding-right: 28px;
+    }
+
+    .pmodal-gallery-strip {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+    }
+    .pmodal-photo-thumb {
+      width: 78px; height: 78px; border-radius: 12px; flex-shrink: 0;
+      border: 1px solid var(--border); background: var(--bg-canvas);
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    .pmodal-photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    @media (max-width: 560px) {
+      .photo-grid-8 { grid-template-columns: repeat(2, 1fr); }
+    }
+
     /* Toast (strictly non-blocking so bottom dock taps are NEVER intercepted) */
     .toast {
       position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%) translateY(16px);
@@ -1169,10 +1266,10 @@
     /* =====================================================================
        MOBIBAZAR SIGNATURE v7 ENGINE
        ===================================================================== */
-    const STORAGE_KEY = 'mobibazar_live_v9';
-    const CLOUD_CFG_KEY = 'mobibazar_cloud_cfg_v9';
+    const STORAGE_KEY = 'mobibazar_live_v10';
+    const CLOUD_CFG_KEY = 'mobibazar_cloud_cfg_v10';
     // Optional: Paste your Supabase Project URL & Anon Key here for permanent multi-device live sync
-    const HARDCODED_CLOUD = { url: 'https://onehpwetkckccbqoakyy.supabase.co', anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uZWhwd2V0a2NrY2NicW9ha3l5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMTIyMjMsImV4cCI6MjExMTc4ODIyM30.bqIg8RJXwIs9n2rdJ8nLbguoFyJrLLXtkdstMnAtLpk' };
+    const HARDCODED_CLOUD = { url: '', anonKey: '' };
     const AUTH_SALT = 'MobiBazar_UD_2026::';
 
     function sha256(ascii) {
@@ -1300,6 +1397,72 @@
 
     let state = loadState();
     let currentView = 'gateway', activeTab = 'home', radarIdx = 0, gwAuthTab = 'signin', sellerTab = 'overview';
+
+    let sellerDraftCat = 'smartphones';
+    let sellerDraftPhotos = [null, null, null, null, null, null, null, null];
+    let activePhotoSlotIdx = 0;
+
+    const LISTING_SCHEMAS = {
+      smartphones: {
+        minPhotos: 7,
+        maxPhotos: 8,
+        slotLabelsBn: ['ফ্রন্ট স্ক্রিন', 'ব্যাক প্যানেল', 'ক্যামেরা বাম্প', 'বাম ও ডান পাশ', 'চার্জিং পোর্ট', 'বক্স ও চার্জার', 'ইন-বক্স অ্যাক্সেসরিজ', 'হ্যান্ড ফিল / কালার'],
+        slotLabelsEn: ['Front Screen', 'Back Panel', 'Camera Module', 'Side Profile', 'Charging Port', 'Retail Box', 'In-Box Items', 'In-Hand View'],
+        fields: [
+          { key: 'ram',       bn: 'RAM (যেমন: 4, 8 বা 12 GB)',    en: 'RAM (e.g. 4, 8 or 12 GB)',       ph: '4 / 8 / 12 GB' },
+          { key: 'storage',   bn: 'Internal Storage (ROM)',        en: 'Internal Storage (ROM)',         ph: '128 GB / 256 GB' },
+          { key: 'processor', bn: 'Processor / Chipset',           en: 'Processor / Chipset',            ph: 'Dimensity 7200 / Snapdragon' },
+          { key: 'display',   bn: 'Display Size & Refresh Rate',   en: 'Display Size & Refresh Rate',    ph: '6.67" AMOLED 120Hz' },
+          { key: 'camera',    bn: 'Rear & Front Camera',           en: 'Rear & Front Camera',            ph: '50MP OIS + 16MP Selfie' },
+          { key: 'battery',   bn: 'Battery & Fast Charging',       en: 'Battery & Fast Charging',        ph: '5000mAh • 44W Fast Charge' },
+          { key: 'network',   bn: 'Network & SIM Type',            en: 'Network & SIM Type',             ph: '5G Dual Nano SIM + VoLTE' },
+          { key: 'os',        bn: 'OS / Android Version',          en: 'OS / Android Version',           ph: 'Android 15 / HyperOS' }
+        ]
+      },
+      audio: {
+        minPhotos: 4,
+        maxPhotos: 6,
+        slotLabelsBn: ['মেইন ইউনিট (Eardrops/Headphone)', 'চার্জিং কেস / কন্ট্রোল', 'ইয়ার টিপস / কুশন', 'বক্স ও কেবল', 'ব্যবহারের দৃশ্য', 'কানেক্ট / ফিচার ভিউ'],
+        slotLabelsEn: ['Main Unit', 'Case / Controls', 'Ear Tips / Cushion', 'Box & Cable', 'In-Use View', 'Connectivity Detail'],
+        fields: [
+          { key: 'deviceType',    bn: 'ডিভাইসের ধরন',              en: 'Device Type',                    ph: 'TWS Eardrops / Over-Ear Headphone / Powerbank' },
+          { key: 'battery',       bn: 'ব্যাটারি / প্লেব্যাক টাইম', en: 'Battery / Playback Time',        ph: '42 Hrs / 20000mAh' },
+          { key: 'ancMic',        bn: 'ANC / সাউন্ড ও মাইক ফিচার', en: 'ANC / Audio & Mic',              ph: '32dB ANC • Quad Mic ENC' },
+          { key: 'connectivity',  bn: 'কানেক্টিভিটি ও ভার্সন',    en: 'Connectivity & Version',         ph: 'Bluetooth 5.3 / Type-C Fast' },
+          { key: 'charging',      bn: 'চার্জিং পোর্ট ও সময়',       en: 'Charging Port & Speed',          ph: 'USB Type-C • Fast Charge' },
+          { key: 'compatibility', bn: 'কম্প্যাটিবিলিটি',           en: 'Compatibility',                  ph: 'Android, iOS, Laptop' }
+        ]
+      },
+      accessories: {
+        minPhotos: 4,
+        maxPhotos: 6,
+        slotLabelsBn: ['প্রোডাক্ট ফ্রন্ট ভিউ', 'পোর্ট / কানেক্টর / টেক্সচার', 'ব্যাক / ফিট ভিউ', 'প্যাকেজিং / বক্স', 'ডিভাইসের সাথে ভিউ', 'ক্লোজ-আপ কোয়ালিটি'],
+        slotLabelsEn: ['Product Front', 'Port / Texture', 'Back / Fit View', 'Retail Packaging', 'With Device View', 'Close-Up Quality'],
+        fields: [
+          { key: 'accType',       bn: 'অ্যাক্সেসরিজের ধরন',       en: 'Accessory Type',                 ph: 'Fast Charger / Phone Cover / Tempered Glass / Cable' },
+          { key: 'compatibility', bn: 'কোন কোন মডেলে চলবে',       en: 'Compatible Models',              ph: 'All Type-C Phones / Galaxy A35 / Note 14' },
+          { key: 'outputSpec',    bn: 'আউটপুট / ম্যাটেরিয়াল',     en: 'Output Wattage / Material',      ph: '25W PD / Matte Silicone / 9H Glass' },
+          { key: 'connector',     bn: 'কানেক্টর / ফিটিং টাইপ',   en: 'Connector / Fit Type',           ph: 'USB-C to C / Shockproof Edge' },
+          { key: 'lengthCable',   bn: 'তারের দৈর্ঘ্য / পুরুত্ব',   en: 'Cable Length / Thickness',       ph: '1 Meter / 0.33mm 2.5D' },
+          { key: 'safety',        bn: 'সেফটি / সুরক্ষা ফিচার',     en: 'Safety Protection',              ph: 'Over-Voltage & Short-Circuit Guard' }
+        ]
+      },
+      gadgets: {
+        minPhotos: 4,
+        maxPhotos: 6,
+        slotLabelsBn: ['ডায়াল ও ডিসপ্লে ভিউ', 'স্ট্র্যাপ / বেল্ট ভিউ', 'ব্যাক সেন্সর ভিউ', 'চার্জার ও বক্স', 'হাতে পরা ভিউ', 'সাইড বাটন / ক্রাউন'],
+        slotLabelsEn: ['Dial & Display', 'Strap / Band View', 'Sensor Back', 'Box & Charger', 'On-Wrist View', 'Crown & Buttons'],
+        fields: [
+          { key: 'display',     bn: 'ডিসপ্লে সাইজ ও টাইপ',       en: 'Display Size & Type',            ph: '1.85" AMOLED Always-On' },
+          { key: 'calling',     bn: 'কলিং ও কানেক্টিভিটি',       en: 'Calling & Connectivity',         ph: 'Bluetooth Calling • BT 5.3' },
+          { key: 'health',      bn: 'হেলথ ও স্পোর্টস সেন্সর',   en: 'Health & Sports Modes',          ph: 'SpO2, Heart Rate, 100+ Sports' },
+          { key: 'battery',     bn: 'ব্যাটারি ব্যাকআপ',          en: 'Battery Backup',                 ph: 'Up to 7 Days Normal Use' },
+          { key: 'waterRating', bn: 'ওয়াটার / ডাস্ট রেটিং',      en: 'Water / Dust Resistance',        ph: 'IP67 / IP68 Water Resistant' },
+          { key: 'strapSize',   bn: 'স্ট্র্যাপ ম্যাটেরিয়াল ও সাইজ', en: 'Strap Material & Fit',        ph: 'Silicone / Metallic • 22mm' }
+        ]
+      }
+    };
+
     let catFilter = 'all', brandFilter = 'all', priceFilter = 'all', sortMode = 'popular';
     let selectedShopId = null, appliedCoupon = null, deliverySlot = 'today_eve';
     let currentAdminTab = 'overview', admOrderSearch = '', admOrderFilter = 'ALL', admInvSearch = '', admCustSearch = '';
@@ -1411,6 +1574,11 @@
     }
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openImageLightbox(src, caption) {
+      document.getElementById('infoModTitle').textContent = caption || 'Photo Preview';
+      document.getElementById('infoModBody').innerHTML = `<div style="text-align:center;"><img src="${src}" style="max-width:100%; max-height:62vh; border-radius:14px; object-fit:contain;" /></div>`;
+      openModal('infoModal');
+    }
 
     /* ---------- Soft Minimal Device Artwork ---------- */
     function renderArt(type, color, scale = 1) {
@@ -1850,8 +2018,17 @@
       const z = state.zones[state.pincode];
       document.getElementById('pmTitle').textContent = p.name;
       document.getElementById('pmBody').innerHTML = `
+        ${(p.photos && p.photos.length) ? `
+          <div class="pmodal-gallery-strip no-scrollbar">
+            ${p.photos.map((ph, idx) => `
+              <div class="pmodal-photo-thumb" onclick="openImageLightbox('${ph.dataUrl}','${p.name} — ${ph.label || ''}')">
+                <img src="${ph.dataUrl}" alt="${ph.label || p.name}" title="${ph.label || ''}" />
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
         <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--bg-canvas); padding:16px; border-radius:16px; margin-bottom:16px;">
-          <div style="flex-shrink:0;">${renderArt(p.iconType, p.color, 0.92)}</div>
+          <div style="flex-shrink:0;">${(p.photos && p.photos.length) ? `<img src="${p.photos[0].dataUrl}" style="width:88px;height:106px;object-fit:cover;border-radius:12px;" />` : renderArt(p.iconType, p.color, 0.92)}</div>
           <div style="flex:1; min-width:200px;">
             <span class="tag tag-petrol">${p.brand} • ★ ${p.rating}</span>
             <h4 style="font-size:17.5px; font-weight:800; margin:6px 0 4px;">${p.name}</h4>
@@ -1861,6 +2038,14 @@
             </div>
           </div>
         </div>
+        ${(p.specsMap && Object.keys(p.specsMap).length) ? `
+          <div style="background:var(--bg-canvas); border:1px solid var(--border); border-radius:14px; padding:12px 14px; margin-bottom:14px;">
+            <div style="font-size:13px; font-weight:800; margin-bottom:8px;">📋 ${t('বিস্তারিত ফিচার', 'Specifications')}</div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; font-size:12.5px;">
+              ${Object.entries(p.specsMap).map(([k, v]) => `<div><span style="color:var(--text-muted); text-transform:uppercase; font-size:10.5px; font-weight:700;">${k}:</span><br/><strong>${v}</strong></div>`).join('')}
+            </div>
+          </div>
+        ` : ''}
 
         <h4 style="font-size:14.5px; font-weight:800; margin-bottom:10px;">${t('দোকান অনুযায়ী আসল দাম:', 'Verified Local Shop Offers:')}</h4>
         ${offers.length ? offers.map((o, i) => `
@@ -2135,7 +2320,7 @@
         </div>
 
         ${u ? `<button class="btn btn-danger-soft" style="width:100%;" onclick="logoutCustomer()">🚪 ${t('লগ আউট করুন', 'Sign Out')}</button>` : ''}
-        <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:14px;">MobiBazar Live v9 • Uttar Dinajpur</div>
+        <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:14px;">MobiBazar Live v10 • Uttar Dinajpur</div>
       `;
     }
 
@@ -2759,32 +2944,90 @@
           </div>
         `;
       } else if (sellerTab === 'add') {
+        const schema = LISTING_SCHEMAS[sellerDraftCat] || LISTING_SCHEMAS.smartphones;
+        const totalSlots = schema.maxPhotos || 8;
+        const minReq = schema.minPhotos || 7;
+        const uploadedCount = sellerDraftPhotos.slice(0, totalSlots).filter(Boolean).length;
+        const labels = state.lang === 'bn' ? schema.slotLabelsBn : schema.slotLabelsEn;
+
+        const photoSlotsHtml = Array.from({ length: totalSlots }, (_, idx) => {
+          const item = sellerDraftPhotos[idx];
+          const lbl = labels[idx] || `${t('ফটো', 'Photo')} ${idx + 1}`;
+          if (item && item.dataUrl) {
+            return `
+              <div class="photo-slot-card uploaded" onclick="triggerSlotUpload(${idx})">
+                <span class="slot-check-badge" title="Uploaded">✓</span>
+                <button type="button" class="slot-remove-btn" onclick="event.stopPropagation(); clearSlotPhoto(${idx})" title="Remove">×</button>
+                <img src="${item.dataUrl}" alt="${lbl}" />
+                <div class="slot-caption-bar">${idx + 1}. ${lbl}</div>
+              </div>
+            `;
+          }
+          return `
+            <div class="photo-slot-card" onclick="triggerSlotUpload(${idx})">
+              <span class="slot-plus-ico">+</span>
+              <span class="slot-lbl-txt">${idx + 1}. ${lbl}</span>
+              <span class="slot-req-tag">${idx < minReq ? t('আবশ্যক', 'Required') : t('ঐচ্ছিক', 'Optional')}</span>
+            </div>
+          `;
+        }).join('');
+
         box.innerHTML = `
           <div class="adm-grid-2">
-            <!-- Form A: Publish Brand-New Accessory or Phone -->
             <div class="surface-card" style="margin:0;">
-              <h3 style="font-size:16px; font-weight:800; margin-bottom:12px;">➕ ${t('নতুন অ্যাক্সেসরিজ বা স্মার্টফোন লিস্ট করুন', 'List a New Accessory or Smartphone')}</h3>
+              <h3 style="font-size:16px; font-weight:800; margin-bottom:10px;">➕ ${t('নতুন প্রোডাক্ট বা অ্যাক্সেসরিজ লিস্ট করুন', 'List Product or Accessory')}</h3>
+              <div class="auth-error" id="slpErr"></div>
               <form onsubmit="sellerPublishNewProduct(event)" class="form-grid">
-                <div class="form-group full"><label>${t('পণ্যের নাম *', 'Product / Accessory Name *')}</label><input id="slpName" required placeholder="${t('যেমন: Original 65W Type-C Charger / Back Cover / Redmi 14C', 'e.g., Original 65W Type-C Charger / TWS Earbuds')}" /></div>
-                <div class="form-group"><label>${t('ব্র্যান্ড *', 'Brand *')}</label><input id="slpBrand" required placeholder="Samsung / boAt / Realme" /></div>
-                <div class="form-group"><label>${t('ক্যাটাগরি *', 'Category *')}</label>
-                  <select id="slpCat">
-                    <option value="accessories">${t('অ্যাক্সেসরিজ (চার্জার, কেবল, কভার, গ্লাস)', 'Mobile Accessories')}</option>
-                    <option value="audio">${t('অডিও ও পাওয়ার (ইয়ারবাড, পাওয়ারব্যাংক)', 'Audio & Power')}</option>
-                    <option value="gadgets">${t('স্মার্টওয়াচ ও গ্যাজেট', 'Smartwatches & Gadgets')}</option>
-                    <option value="smartphones">${t('স্মার্টফোন', 'Smartphones')}</option>
+                <div class="form-group full"><label>${t('পণ্যের নাম / মডেল *', 'Product / Model Name *')}</label><input id="slpName" required placeholder="${t('যেমন: Redmi Note 14 5G বা boAt Eardrops / Back Cover', 'e.g., Redmi Note 14 5G / ANC Eardrops / Cover')}" /></div>
+                <div class="form-group"><label>${t('ব্র্যান্ড *', 'Brand *')}</label><input id="slpBrand" required placeholder="Xiaomi / Samsung / boAt" /></div>
+                <div class="form-group"><label>${t('ক্যাটাগরি (ফিচার অনুযায়ী বদলাবে) *', 'Category (Changes Spec Fields) *')}</label>
+                  <select id="slpCat" onchange="handleSellerDraftCatChange(this.value)">
+                    <option value="smartphones" ${sellerDraftCat==='smartphones'?'selected':''}>${t('📱 স্মার্টফোন (৭–৮টি ফটো আবশ্যক)', '📱 Smartphones (7–8 Photos)')}</option>
+                    <option value="audio" ${sellerDraftCat==='audio'?'selected':''}>${t('🎧 ইয়ারড্রপস, হেডফোন ও পাওয়ারব্যাংক', '🎧 Eardrops, Headphones & Power')}</option>
+                    <option value="accessories" ${sellerDraftCat==='accessories'?'selected':''}>${t('🔌 ফোন কভার, চার্জার ও অ্যাক্সেসরিজ', '🔌 Phone Cover, Charger & Accessories')}</option>
+                    <option value="gadgets" ${sellerDraftCat==='gadgets'?'selected':''}>${t('⌚ স্মার্টওয়াচ ও গ্যাজেট', '⌚ Smartwatch & Gadgets')}</option>
                   </select>
                 </div>
-                <div class="form-group"><label>MRP (₹) *</label><input type="number" id="slpMrp" required min="50" placeholder="1499" /></div>
-                <div class="form-group"><label>${t('আপনার দোকানের দাম (₹) *', 'Your Shop Price (₹) *')}</label><input type="number" id="slpPrice" required min="20" placeholder="999" /></div>
-                <div class="form-group"><label>${t('স্টক সংখ্যা *', 'Stock Quantity *')}</label><input type="number" id="slpStock" required min="1" value="10" /></div>
-                <div class="form-group"><label>${t('ওয়ারেন্টি', 'Warranty')}</label><input id="slpWar" value="6 Months" placeholder="6 Months / 1 Year" /></div>
-                <div class="form-group full"><label>${t('মূল ফিচার / বিবরণ *', 'Key Specs / Description *')}</label><input id="slpSpec" required placeholder="${t('যেমন: Fast Charging • Type-C • Original Sealed Box', 'e.g., Fast Charging • Type-C • Original Sealed Box')}" /></div>
+                <div class="form-group"><label>MRP (₹) *</label><input type="number" id="slpMrp" required min="50" placeholder="19999" /></div>
+                <div class="form-group"><label>${t('আপনার দোকানের দাম (₹) *', 'Your Shop Price (₹) *')}</label><input type="number" id="slpPrice" required min="20" placeholder="17499" /></div>
+                <div class="form-group"><label>${t('স্টক সংখ্যা *', 'Stock *')}</label><input type="number" id="slpStock" required min="1" value="8" /></div>
+                <div class="form-group"><label>${t('ওয়ারেন্টি', 'Warranty')}</label><input id="slpWar" value="${sellerDraftCat==='smartphones'?'1 Year Brand Warranty':'6 Months Warranty'}" /></div>
+
+                <div class="form-group full" style="margin:0;">
+                  <div class="spec-section-box">
+                    <div class="spec-section-title">
+                      <span>📋 ${t('ইনবিল্ট ফিচার ঘর (শুধু আপনার পণ্যের মান লিখুন)', 'Built-In Feature Slots (Just Fill Values)')}</span>
+                      <span class="tag tag-petrol">${schema.fields.length} ${t('ফিচার', 'specs')}</span>
+                    </div>
+                    <div class="form-grid" style="margin-bottom:0;">
+                      ${schema.fields.map(f => `
+                        <div class="form-group" style="margin-bottom:6px;">
+                          <label>${t(f.bn, f.en)}</label>
+                          <input id="spec_${f.key}" placeholder="${f.ph}" />
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group full" style="margin:0;">
+                  <div class="spec-section-box">
+                    <div class="spec-section-title">
+                      <span>🖼️ ${t('প্রোডাক্ট ফটো আপলোড ও প্রিভিউ', 'Product Photo Slots & Preview')}</span>
+                      <span class="tag ${uploadedCount >= minReq ? 'tag-sage' : 'tag-amber'}">${uploadedCount}/${minReq} ${t('আবশ্যক আপলোড', 'min required')} (${t(`মোট ${totalSlots} ঘর`, `${totalSlots} slots`)})</span>
+                    </div>
+                    <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:6px;">
+                      ${t(`প্রতিটি ছোট ঘরে ক্লিক করে ছবি আপলোড করুন—আপলোড হলেই ছবির প্রিভিউ এবং ওপরে ✓ টিক চিহ্ন আসবে। কমপক্ষে ${minReq}টি ছবি আপলোড করতে হবে।`, `Tap each small box to upload a photo — preview & ✓ badge appear right on the box. Minimum ${minReq} photos required.`)}
+                    </p>
+                    <input type="file" id="slotFilePicker" accept="image/*" style="display:none;" onchange="handleSlotFilePicked(event)" />
+                    <div class="photo-grid-8">${photoSlotsHtml}</div>
+                  </div>
+                </div>
+
                 <div class="form-group full"><button type="submit" class="btn btn-terra btn-lg" style="width:100%;">🚀 ${t('ওয়েবসাইটে লাইভ পাবলিশ করুন', 'Publish Live on MobiBazar')}</button></div>
               </form>
             </div>
 
-            <!-- Form B: Attach Your Price to an Existing MobiBazar Product -->
             <div class="surface-card" style="margin:0;">
               <h3 style="font-size:16px; font-weight:800; margin-bottom:6px;">🏪 ${t('বিদ্যমান পণ্যে আপনার দোকানের দাম দিন', 'Add Your Shop Price to Existing Model')}</h3>
               <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">${t('MobiBazar-এ আগে থেকেই থাকা জনপ্রিয় ফোনে আপনার দোকানের দাম ও স্টক যোগ করলে ক্রেতারা দাম তুলনায় আপনার দোকান দেখতে পাবেন।', 'Attach your shop price & stock to existing popular models to appear in multi-shop price comparisons.')}</p>
@@ -2850,23 +3093,88 @@
       }
     }
 
+    function handleSellerDraftCatChange(newCat) {
+      sellerDraftCat = newCat;
+      renderSellerDashboard();
+    }
+
+    function triggerSlotUpload(idx) {
+      activePhotoSlotIdx = idx;
+      const inp = document.getElementById('slotFilePicker');
+      if (inp) { inp.value = ''; inp.click(); }
+    }
+
+    function clearSlotPhoto(idx) {
+      sellerDraftPhotos[idx] = null;
+      renderSellerDashboard();
+      showToast(t('ফটো সরানো হয়েছে', 'Photo removed'));
+    }
+
+    function handleSlotFilePicked(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (file.size > 2.5 * 1024 * 1024) {
+        authFail(t('ছবির সাইজ ২.৫ MB-এর কম হতে হবে।', 'Image must be under 2.5 MB.'), 'slpErr');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const schema = LISTING_SCHEMAS[sellerDraftCat] || LISTING_SCHEMAS.smartphones;
+        const labels = state.lang === 'bn' ? schema.slotLabelsBn : schema.slotLabelsEn;
+        sellerDraftPhotos[activePhotoSlotIdx] = {
+          label: labels[activePhotoSlotIdx] || `Photo ${activePhotoSlotIdx + 1}`,
+          dataUrl: ev.target.result
+        };
+        renderSellerDashboard();
+        showToast(t(`✓ ফটো ${activePhotoSlotIdx + 1} আপলোড হয়েছে`, `✓ Photo ${activePhotoSlotIdx + 1} uploaded`));
+      };
+      reader.readAsDataURL(file);
+    }
+
     function sellerPublishNewProduct(e) {
       e.preventDefault();
       const shop = getCurrentShop();
       if (!shop) return;
       const cat = document.getElementById('slpCat').value;
+      const schema = LISTING_SCHEMAS[cat] || LISTING_SCHEMAS.smartphones;
+      const minReq = schema.minPhotos || 7;
+      const totalSlots = schema.maxPhotos || 8;
+      const uploadedPhotos = sellerDraftPhotos.slice(0, totalSlots).filter(Boolean);
+
+      if (uploadedPhotos.length < minReq) {
+        authFail(
+          t(`এই ক্যাটাগরির পণ্যের জন্য কমপক্ষে ${minReq}টি ছবি আপলোড করতে হবে (এখন ${uploadedPhotos.length}টি আপলোড করা আছে)।`, `Minimum ${minReq} photos required (${uploadedPhotos.length} uploaded).`),
+          'slpErr'
+        );
+        return;
+      }
+
+      const specValues = {};
+      schema.fields.forEach(f => {
+        const el = document.getElementById('spec_' + f.key);
+        const val = el ? el.value.trim() : '';
+        if (val) specValues[f.key] = val;
+      });
+
       const iconMap = { smartphones: 'phone', audio: 'earbuds', gadgets: 'watch', accessories: 'charger' };
-      const spec = document.getElementById('slpSpec').value.trim();
+      const dispSummary = cat === 'smartphones'
+        ? [specValues.ram ? `RAM ${specValues.ram}` : '', specValues.storage || '', specValues.display || ''].filter(Boolean).join(' • ') || 'Smartphone'
+        : (specValues.accType || specValues.deviceType || specValues.display || t('ভেরিফায়েড ফিচার', 'Verified Specs'));
+      const camSummary = specValues.camera || specValues.ancMic || specValues.compatibility || specValues.calling || t('লোকাল স্টোর ভেরিফায়েড', 'Local Store Verified');
+      const batSummary = specValues.battery || specValues.outputSpec || specValues.waterRating || shop.name;
+
       const prod = {
         id: 'p' + Date.now(),
         name: document.getElementById('slpName').value.trim(),
         brand: document.getElementById('slpBrand').value.trim(),
         category: cat,
         mrp: Number(document.getElementById('slpMrp').value),
-        rating: 4.6,
-        display: spec,
-        camera: t('লোকাল স্টোর ভেরিফায়েড', 'Local Store Verified'),
-        battery: shop.name,
+        rating: 4.7,
+        display: dispSummary,
+        camera: camSummary,
+        battery: batSummary,
+        specsMap: specValues,
+        photos: uploadedPhotos,
         warranty: document.getElementById('slpWar').value.trim() || '6 Months',
         color: cat === 'accessories' ? '#52605E' : '#184745',
         iconType: iconMap[cat] || 'charger',
@@ -2877,11 +3185,13 @@
           stock: Number(document.getElementById('slpStock').value)
         }]
       };
+
       state.products.unshift(prod);
+      sellerDraftPhotos = [null, null, null, null, null, null, null, null];
       saveState();
       sellerTab = 'listings';
       renderSellerDashboard();
-      showToast(t('🚀 আপনার পণ্য MobiBazar-এ লাইভ পাবলিশ হয়েছে!', '🚀 Product published live on MobiBazar!'));
+      showToast(t('🚀 আপনার পণ্য ও ছবিগুলো MobiBazar-এ লাইভ পাবলিশ হয়েছে!', '🚀 Product & photos published live!'));
     }
 
     function sellerAttachExisting(e) {
