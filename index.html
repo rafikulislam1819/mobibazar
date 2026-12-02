@@ -262,7 +262,7 @@
     }
     .radar-head {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; margin-bottom: 12px;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
     }
     .radar-head h3 { font-size: 14px; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
     .radar-switcher { display: flex; gap: 5px; }
@@ -302,10 +302,15 @@
     .cat-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
     .cat-pill {
       flex: 0 0 auto;
-      padding: 8px 16px; border-radius: var(--r-pill);
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 15px; border-radius: var(--r-pill);
       background: var(--bg-surface); border: 1px solid var(--border);
       color: var(--text-body); font-size: 13px; font-weight: 700;
       cursor: pointer; transition: all var(--ease);
+    }
+    .cat-pill .cat-svg {
+      width: 17px; height: 17px; flex-shrink: 0; display: inline-flex;
+      align-items: center; justify-content: center;
     }
     .cat-pill.active {
       background: var(--petrol-800); color: #FAF8F5; border-color: var(--petrol-800);
@@ -398,20 +403,54 @@
       margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    .p-actions { display: flex; align-items: center; gap: 8px; }
-    .p-main-btn {
-      flex: 1; padding: 9.5px 12px; border-radius: var(--r-pill);
-      background: var(--petrol-800); color: #FAF8F5; border: none;
-      font-size: 13px; font-weight: 700; cursor: pointer;
+    .p-shop-compare-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--sage-100); color: var(--sage-700);
+      border: none; border-radius: var(--r-pill);
+      padding: 4px 10px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; transition: all var(--ease); white-space: nowrap;
     }
-    .p-main-btn:hover { background: var(--petrol-900); }
+    .p-shop-compare-link:hover { filter: brightness(0.95); }
+
+    .p-actions { display: flex; align-items: center; gap: 7px; }
+    .p-order-btn {
+      flex: 1.25; padding: 10px 12px; border-radius: var(--r-pill);
+      background: var(--terra-600); color: #FFFFFF; border: none;
+      font-size: 13px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: all var(--ease); white-space: nowrap;
+    }
+    .p-order-btn:hover { background: var(--terra-700); }
+    .p-order-btn:active { transform: scale(0.97); }
+    .p-cart-btn {
+      flex: 1; padding: 10px 10px; border-radius: var(--r-pill);
+      background: var(--bg-mint); color: var(--petrol-800);
+      border: 1.5px solid var(--petrol-100);
+      font-size: 12.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: all var(--ease); white-space: nowrap;
+    }
+    body.dark-mode .p-cart-btn { color: #A7F3D0; border-color: #2A544F; }
+    .p-cart-btn:hover { background: var(--petrol-800); color: #FAF8F5; border-color: var(--petrol-800); }
+    .p-card-stepper {
+      flex: 1; display: inline-flex; align-items: center; justify-content: space-between;
+      background: var(--petrol-800); color: #FAF8F5; border-radius: var(--r-pill);
+      padding: 4px 7px; height: 40px; font-size: 13px; font-weight: 800;
+    }
+    .p-card-stepper button {
+      width: 26px; height: 26px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.18); color: #FFFFFF;
+      font-size: 15px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
     .p-cmp-btn {
       width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
       background: var(--bg-tinted); border: 1px solid var(--border);
       color: var(--text-body); font-size: 15px; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
+      transition: all var(--ease);
     }
-    .p-cmp-btn.active { background: var(--terra-600); color: #FFFFFF; border-color: var(--terra-600); }
+    .p-cmp-btn.active { background: var(--petrol-800); color: #FAF8F5; border-color: var(--petrol-800); }
 
     /* =====================================================================
        SIDE-BY-SIDE PHONE COMPARE SCREEN (UNIQUE TO MOBIBAZAR)
@@ -652,15 +691,17 @@
     .chart-bar { width: 100%; max-width: 34px; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, var(--petrol-700), var(--petrol-900)); min-height: 8px; }
     .chart-bar:hover { background: var(--terra-600); }
 
-    /* Toast */
+    /* Toast (strictly non-blocking so bottom dock taps are NEVER intercepted) */
     .toast {
-      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%) translateY(80px);
+      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%) translateY(16px);
       z-index: 320; background: var(--petrol-950); color: #FAF8F5;
       padding: 11px 18px; border-radius: var(--r-pill); font-size: 13px; font-weight: 700;
-      box-shadow: var(--shadow-lg); opacity: 0; transition: all 0.25s ease;
+      box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden;
+      pointer-events: none; user-select: none; -webkit-user-select: none;
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
       max-width: 92vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
 
     /* Responsive */
     @media (max-width: 940px) {
@@ -898,7 +939,7 @@
     /* =====================================================================
        MOBIBAZAR SIGNATURE v7 ENGINE
        ===================================================================== */
-    const STORAGE_KEY = 'mobibazar_signature_v7';
+    const STORAGE_KEY = 'mobibazar_signature_v8';
     const AUTH_SALT = 'MobiBazar_UD_2026::';
 
     function sha256(ascii) {
@@ -1218,16 +1259,35 @@
     }
 
     /* ---------- CATEGORY TABS & COMFORTABLE CATALOG ---------- */
+    function getCatSVG(id) {
+      if (id === 'smartphones') {
+        return `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><line x1="10" y1="18" x2="14" y2="18"/><circle cx="12" cy="5.5" r="0.6" fill="currentColor"/></svg>`;
+      }
+      if (id === 'audio') {
+        return `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/><path d="M12.5 11.5L10.5 15h2.5l-1 3.5" stroke-width="1.8"/></svg>`;
+      }
+      if (id === 'gadgets') {
+        return `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6V3.5A1.5 1.5 0 0 1 10.5 2h3A1.5 1.5 0 0 1 15 3.5V6"/><path d="M9 18v2.5A1.5 1.5 0 0 0 10.5 22h3a1.5 1.5 0 0 0 1.5-1.5V18"/><path d="M12 9.5V12l1.8 1.2"/></svg>`;
+      }
+      if (id === 'accessories') {
+        return `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5"/><path d="M7 8h10v4a5 5 0 0 1-10 0V8z"/><path d="M12 17v4"/></svg>`;
+      }
+      return `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>`;
+    }
+
     function renderCatTabs() {
       const cats = [
-        { id: 'all', bn: 'সব পণ্য', en: 'All' },
-        { id: 'smartphones', bn: 'স্মার্টফোন', en: 'Smartphones' },
-        { id: 'audio', bn: 'অডিও ও পাওয়ার', en: 'Audio & Power' },
-        { id: 'gadgets', bn: 'স্মার্টওয়াচ', en: 'Watches' },
-        { id: 'accessories', bn: 'অ্যাক্সেসরিজ', en: 'Accessories' }
+        { id: 'all',         bn: 'সব পণ্য',       en: 'All' },
+        { id: 'smartphones', bn: 'স্মার্টফোন',     en: 'Smartphones' },
+        { id: 'audio',       bn: 'অডিও ও পাওয়ার', en: 'Audio & Power' },
+        { id: 'gadgets',     bn: 'স্মার্টওয়াচ',    en: 'Watches' },
+        { id: 'accessories', bn: 'অ্যাক্সেসরিজ',   en: 'Accessories' }
       ];
       document.getElementById('catTabs').innerHTML = cats.map(c => `
-        <button class="cat-pill ${catFilter === c.id ? 'active' : ''}" onclick="catFilter='${c.id}'; renderCatTabs(); renderCatalog()">${t(c.bn, c.en)}</button>
+        <button class="cat-pill ${catFilter === c.id ? 'active' : ''}" onclick="catFilter='${c.id}'; renderCatTabs(); renderCatalog()">
+          <span class="cat-svg">${getCatSVG(c.id)}</span>
+          <span>${t(c.bn, c.en)}</span>
+        </button>
       `).join('');
     }
 
@@ -1268,8 +1328,12 @@
 
     function renderCalmCard(p) {
       const avail = p.activeOffers.length > 0;
+      const bestOffer = avail ? p.activeOffers[0] : null;
       const wished = (state.wishlist || []).includes(p.id);
       const inCmp = (state.comparePair || []).includes(p.id);
+      const cartIdx = bestOffer ? state.cart.findIndex(c => c.productId === p.id && c.shopId === bestOffer.shopId) : -1;
+      const inCartQty = cartIdx > -1 ? state.cart[cartIdx].qty : 0;
+
       return `
         <article class="p-card" onclick="openProductModal('${p.id}')">
           <div class="p-stage">
@@ -1288,16 +1352,57 @@
                 <span class="p-price">${avail ? fmtINR(p.minPrice) : t('স্টক নেই', 'Out')}</span>
                 ${avail ? `<span class="p-mrp">${fmtINR(p.mrp)}</span>` : ''}
               </div>
-              ${avail ? `<span class="tag tag-sage">${p.activeOffers.length} ${t('দোকান', 'shops')}</span>` : ''}
+              ${avail ? `<button class="p-shop-compare-link" onclick="event.stopPropagation(); openProductModal('${p.id}')">${p.activeOffers.length} ${t('দোকান • তুলনা ›', 'shops • Compare ›')}</button>` : ''}
             </div>
-            <div class="p-shop-note">${avail ? `🏪 ${t('সর্বনিম্ন:', 'Best:')} ${p.bestShop}` : t('শীঘ্রই আসছে', 'Restocking soon')}</div>
+            <div class="p-shop-note">${avail ? `🏪 ${t('সেরা দাম:', 'Best:')} ${p.bestShop}` : t('শীঘ্রই আসছে', 'Restocking soon')}</div>
           </div>
           <div class="p-actions">
-            <button class="p-main-btn" onclick="event.stopPropagation(); openProductModal('${p.id}')">${t('দাম তুলনা করুন', 'Compare Shops')}</button>
-            <button class="p-cmp-btn ${inCmp ? 'active' : ''}" onclick="event.stopPropagation(); addToCompare('${p.id}')" title="${t('পাশাপাশি তুলনা করুন', 'Compare Side-by-Side')}">⚖️</button>
+            ${avail
+              ? `<button class="p-order-btn" onclick="event.stopPropagation(); buyNowDirect('${p.id}','${bestOffer.shopId}')">⚡ ${t('অর্ডার করুন', 'Order Now')}</button>
+                 ${inCartQty > 0
+                    ? `<div class="p-card-stepper" onclick="event.stopPropagation()">
+                         <button onclick="quickStepCard(${cartIdx}, -1)">−</button>
+                         <span>${inCartQty}</span>
+                         <button onclick="quickStepCard(${cartIdx}, 1)">+</button>
+                       </div>`
+                    : `<button class="p-cart-btn" onclick="event.stopPropagation(); quickAddCard('${p.id}','${bestOffer.shopId}')">🛒 ${t('কার্ট', 'Cart')}</button>`}`
+              : `<button class="p-cart-btn" style="flex:1;" disabled>${t('স্টক নেই', 'Out of Stock')}</button>`}
+            <button class="p-cmp-btn ${inCmp ? 'active' : ''}" onclick="event.stopPropagation(); addToCompare('${p.id}')" title="${t('পাশাপাশি মোবাইল তুলনা', 'Compare Two Phones')}">⚖️</button>
           </div>
         </article>
       `;
+    }
+
+    function quickAddCard(pid, sid) {
+      const p = state.products.find(x => x.id === pid), s = state.shops.find(x => x.id === sid);
+      const off = p && p.offers.find(o => o.shopId === sid);
+      if (!p || !s || !off || off.stock <= 0) return;
+      const ex = state.cart.find(c => c.productId === pid && c.shopId === sid);
+      if (ex) {
+        if (ex.qty < off.stock) ex.qty++;
+        else { showToast(t('সর্বোচ্চ স্টক যোগ হয়েছে', 'Max stock reached')); return; }
+      } else {
+        state.cart.push({ productId: pid, productName: p.name, shopId: sid, shopName: s.name, price: off.price, qty: 1, commRate: p.commRate || s.commissionRate });
+      }
+      saveState(); updateCartBadge();
+      if (activeTab === 'home') renderCatalog();
+      else if (activeTab === 'shops') renderShops();
+      showToast(t(`🛒 ${s.name} থেকে কার্টে যুক্ত হয়েছে`, `🛒 Added from ${s.name}`));
+    }
+
+    function quickStepCard(cartIdx, delta) {
+      const item = state.cart[cartIdx];
+      if (!item) return;
+      const p = state.products.find(x => x.id === item.productId);
+      const off = p && p.offers.find(o => o.shopId === item.shopId);
+      if (delta > 0 && off && item.qty >= off.stock) {
+        showToast(t('দোকানে আর স্টক নেই', 'Max shop stock reached')); return;
+      }
+      item.qty += delta;
+      if (item.qty <= 0) state.cart.splice(cartIdx, 1);
+      saveState(); updateCartBadge();
+      if (activeTab === 'home') renderCatalog();
+      else if (activeTab === 'shops') renderShops();
     }
 
     /* ---------- UNIQUE FEATURE 2: SIDE-BY-SIDE COMPARE TAB ---------- */
@@ -1359,9 +1464,19 @@
               <tr><th>${t('ব্যাটারি / চার্জিং', 'Battery / Power')}</th><td>${p1.battery}</td><td>${p2.battery}</td></tr>
               <tr><th>${t('রেটিং ও ওয়ারেন্টি', 'Rating & Warranty')}</th><td>★ ${p1.rating} • ${p1.warranty}</td><td>★ ${p2.rating} • ${p2.warranty}</td></tr>
               <tr>
-                <th>${t('অ্যাকশন', 'Action')}</th>
-                <td><button class="btn btn-primary btn-sm" style="width:100%;" onclick="openProductModal('${p1.id}')">${t('অফার দেখুন', 'View Offers')}</button></td>
-                <td><button class="btn btn-primary btn-sm" style="width:100%;" onclick="openProductModal('${p2.id}')">${t('অফার দেখুন', 'View Offers')}</button></td>
+                <th>${t('অর্ডার ও অফার', 'Order & Offers')}</th>
+                <td>
+                  <div style="display:flex; flex-direction:column; gap:6px;">
+                    ${o1.length ? `<button class="btn btn-terra btn-xs" style="width:100%;" onclick="buyNowDirect('${p1.id}','${o1[0].shopId}')">⚡ ${t('অর্ডার করুন', 'Order Now')}</button>` : ''}
+                    <button class="btn btn-soft btn-xs" style="width:100%;" onclick="openProductModal('${p1.id}')">${t('দোকান তুলনা', 'All Shops')}</button>
+                  </div>
+                </td>
+                <td>
+                  <div style="display:flex; flex-direction:column; gap:6px;">
+                    ${o2.length ? `<button class="btn btn-terra btn-xs" style="width:100%;" onclick="buyNowDirect('${p2.id}','${o2[0].shopId}')">⚡ ${t('অর্ডার করুন', 'Order Now')}</button>` : ''}
+                    <button class="btn btn-soft btn-xs" style="width:100%;" onclick="openProductModal('${p2.id}')">${t('দোকান তুলনা', 'All Shops')}</button>
+                  </div>
+                </td>
               </tr>
             </table>
           </div>
@@ -1700,7 +1815,7 @@
         </div>
 
         ${u ? `<button class="btn btn-danger-soft" style="width:100%;" onclick="logoutCustomer()">🚪 ${t('লগ আউট করুন', 'Sign Out')}</button>` : ''}
-        <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:14px;">MobiBazar Signature v7 • Uttar Dinajpur</div>
+        <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:14px;">MobiBazar Signature v8 • Uttar Dinajpur</div>
       `;
     }
 
