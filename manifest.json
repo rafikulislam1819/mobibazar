@@ -1,0 +1,18 @@
+{
+  "name": "MobiBazar \u2014 Local Mobile Marketplace",
+  "short_name": "MobiBazar",
+  "description": "Uttar Dinajpur's local mobile & accessories marketplace with multi-shop price comparison and fast delivery.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F1F4F9",
+  "theme_color": "#4F46E5",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "logo-assets/mobibazar-logo-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
