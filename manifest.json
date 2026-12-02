@@ -1,11 +1,11 @@
 {
   "name": "MobiBazar \u2014 Local Mobile Marketplace",
   "short_name": "MobiBazar",
-  "description": "Uttar Dinajpur's local mobile & accessories marketplace with multi-shop price comparison and fast delivery.",
+  "description": "Calm, trustworthy local mobile comparison & shopping app for Uttar Dinajpur.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F1F4F9",
-  "theme_color": "#4F46E5",
+  "background_color": "#F7F5F0",
+  "theme_color": "#184745",
   "orientation": "portrait-primary",
   "icons": [
     {
