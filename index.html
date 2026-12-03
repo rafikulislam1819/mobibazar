@@ -1039,6 +1039,334 @@
       .upload-duo-grid { grid-template-columns: 1fr; }
     }
 
+    
+    /* =====================================================================
+       v14 FLAGSHIP SPLIT-SCREEN AUTH STUDIO + OTP SECURITY + STORE ONBOARDING
+       ===================================================================== */
+    .gw-shell {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 18px 18px 20px;
+      position: relative; overflow-x: hidden;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 6% 8%, rgba(24, 71, 69, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 94% 12%, rgba(223, 109, 60, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 50% 96%, rgba(27, 107, 83, 0.12) 0%, transparent 46%),
+        radial-gradient(rgba(24, 71, 69, 0.085) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+    }
+    body.dark-mode .gw-shell {
+      background-image:
+        radial-gradient(circle at 8% 10%, rgba(45, 138, 132, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 92% 85%, rgba(223, 109, 60, 0.15) 0%, transparent 40%),
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    .gw-topbar {
+      width: 100%; max-width: 1080px; margin: 0 auto 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+
+    /* Split-Screen Master Container */
+    .auth-split-shell {
+      width: 100%; max-width: 1080px; margin: auto;
+      display: grid; grid-template-columns: 1.05fr 1fr;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(15, 38, 37, 0.12), 0 4px 16px rgba(15, 38, 37, 0.05);
+      transition: box-shadow 0.3s ease;
+    }
+    .auth-split-shell:hover {
+      box-shadow: 0 28px 72px rgba(15, 38, 37, 0.16), 0 6px 20px rgba(15, 38, 37, 0.06);
+    }
+
+    /* Left Brand Showcase Panel */
+    .auth-showcase {
+      position: relative;
+      background: linear-gradient(155deg, #0D2322 0%, #16403E 52%, #1E5A56 100%);
+      color: #FAF8F5;
+      padding: 36px 34px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden;
+    }
+    .auth-showcase::before {
+      content: ""; position: absolute; top: -80px; right: -70px;
+      width: 260px; height: 260px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(223, 109, 60, 0.34) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .auth-showcase::after {
+      content: ""; position: absolute; bottom: -90px; left: -60px;
+      width: 240px; height: 240px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(110, 231, 183, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .showcase-brand-row {
+      display: flex; align-items: center; gap: 12px; position: relative; z-index: 2;
+    }
+    .showcase-brand-row svg { width: 46px; height: 46px; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25)); }
+    .showcase-brand-name { font-size: 24px; font-weight: 800; letter-spacing: -0.6px; line-height: 1.05; }
+    .showcase-brand-name span { color: #F4A27E; }
+    .showcase-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(250, 248, 245, 0.11);
+      border: 1px solid rgba(250, 248, 245, 0.18);
+      padding: 5px 12px; border-radius: var(--r-pill);
+      font-size: 11.5px; font-weight: 700; color: #D5EFEA;
+      margin: 20px 0 14px; align-self: flex-start;
+    }
+    .showcase-title {
+      font-size: clamp(23px, 2.5vw, 31px); font-weight: 800; line-height: 1.24;
+      letter-spacing: -0.5px; margin-bottom: 10px; position: relative; z-index: 2;
+    }
+    .showcase-title em { font-style: normal; color: #F4A27E; }
+    .showcase-desc {
+      font-size: 13.5px; color: #C7E0DC; line-height: 1.6; margin-bottom: 22px;
+      position: relative; z-index: 2;
+    }
+
+    /* Glassmorphism Interactive Feature Card inside Left Panel */
+    .showcase-glass-card {
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px; padding: 16px 18px;
+      position: relative; z-index: 2;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .showcase-glass-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.13);
+    }
+    .glass-metric-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 12px;
+    }
+    .glass-metric {
+      background: rgba(10, 28, 27, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px; padding: 9px 10px;
+    }
+    .glass-metric strong { display: block; font-size: 15px; color: #F4A27E; }
+    .glass-metric span { font-size: 10.5px; color: #CBE0DD; }
+
+    .showcase-perks {
+      display: flex; flex-direction: column; gap: 9px;
+      margin-top: 18px; position: relative; z-index: 2;
+    }
+    .showcase-perk {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 12.5px; font-weight: 600; color: #E2F2EF;
+    }
+    .perk-ico {
+      width: 26px; height: 26px; border-radius: 8px;
+      background: rgba(244, 162, 126, 0.18); color: #F4A27E;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; flex-shrink: 0;
+    }
+
+    /* Right Auth Form Panel */
+    .auth-form-panel {
+      padding: 30px 30px 26px;
+      display: flex; flex-direction: column; justify-content: center;
+      background: var(--bg-surface);
+    }
+    .auth-panel-head { margin-bottom: 16px; }
+    .auth-panel-head h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; color: var(--text-main); }
+    .auth-panel-head p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Modern Segmented Role Tabs */
+    .auth-tabs-v14 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      background: var(--bg-canvas); border: 1px solid var(--border);
+      padding: 5px; border-radius: 16px; margin-bottom: 18px;
+    }
+    .auth-tab-v14 {
+      padding: 10px 8px; border-radius: 12px; border: 1px solid transparent;
+      background: transparent; font-size: 12.5px; font-weight: 700;
+      color: var(--text-muted); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: all 0.22s ease;
+    }
+    .auth-tab-v14:hover {
+      color: var(--text-main); background: rgba(255,255,255,0.55);
+    }
+    body.dark-mode .auth-tab-v14:hover { background: rgba(255,255,255,0.06); }
+    .auth-tab-v14.active {
+      background: var(--bg-surface); color: var(--petrol-800);
+      border-color: var(--border);
+      box-shadow: 0 4px 12px rgba(20, 54, 52, 0.08);
+    }
+    body.dark-mode .auth-tab-v14.active { color: #99F6E4; }
+
+    /* Icon-Prefixed Modern Inputs */
+    .inp-icon-wrap {
+      position: relative; display: flex; align-items: center;
+    }
+    .inp-lead-ico {
+      position: absolute; left: 13px; font-size: 15px; opacity: 0.72;
+      pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .inp-icon-wrap input, .inp-icon-wrap select {
+      width: 100%; padding: 11px 14px 11px 38px !important;
+      border-radius: 13px !important;
+      border: 1.5px solid var(--border-md) !important;
+      background: var(--bg-canvas) !important;
+      color: var(--text-main) !important;
+      font-size: 14px; font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .inp-icon-wrap.has-eye input { padding-right: 42px !important; }
+    .inp-icon-wrap input:hover {
+      border-color: var(--petrol-700) !important;
+      background: var(--bg-surface) !important;
+    }
+    .inp-icon-wrap input:focus {
+      background: var(--bg-surface) !important;
+      border-color: var(--petrol-800) !important;
+      box-shadow: 0 0 0 4px rgba(24, 71, 69, 0.12) !important;
+    }
+    .inp-icon-wrap:focus-within .inp-lead-ico { opacity: 1; transform: scale(1.06); }
+
+    /* Live Password Strength Bar */
+    .pw-strength-wrap { margin-top: 5px; }
+    .pw-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; height: 4px; }
+    .pw-bar { border-radius: 99px; background: var(--border); transition: background 0.25s ease; }
+    .pw-bar.weak   { background: #DC2626; }
+    .pw-bar.fair   { background: #D97706; }
+    .pw-bar.good   { background: #0D9488; }
+    .pw-bar.strong { background: #15803D; }
+    .pw-strength-txt { font-size: 11px; font-weight: 700; margin-top: 3px; color: var(--text-muted); }
+
+    /* Primary Shimmer CTA Hover */
+    .btn-auth-cta {
+      width: 100%; padding: 13px 20px; border-radius: 14px;
+      font-size: 14.5px; font-weight: 800; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-auth-cta.petrol {
+      background: linear-gradient(135deg, #184745 0%, #0F2F2E 100%);
+      color: #FAF8F5; box-shadow: 0 8px 20px rgba(24, 71, 69, 0.24);
+    }
+    .btn-auth-cta.terra {
+      background: linear-gradient(135deg, #DF6D3C 0%, #BE5021 100%);
+      color: #FFFFFF; box-shadow: 0 8px 20px rgba(223, 109, 60, 0.26);
+    }
+    .btn-auth-cta:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 12px 26px rgba(15, 38, 37, 0.26); }
+    .btn-auth-cta:active { transform: translateY(0) scale(0.985); }
+
+    .auth-divider {
+      display: flex; align-items: center; gap: 10px;
+      margin: 16px 0 14px; font-size: 11.5px; font-weight: 700; color: var(--text-muted);
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: ""; flex: 1; height: 1px; background: var(--border);
+    }
+
+    .partner-mini-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 13px 15px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--bg-mint) 0%, var(--bg-canvas) 100%);
+      border: 1.5px solid var(--petrol-100);
+      cursor: pointer; transition: all 0.22s ease;
+    }
+    body.dark-mode .partner-mini-banner { border-color: #2A4C49; }
+    .partner-mini-banner:hover {
+      transform: translateY(-2px); border-color: var(--petrol-700);
+      box-shadow: var(--shadow-sm);
+    }
+    .partner-mini-banner .pmb-arrow {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--terra-600); color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; flex-shrink: 0; transition: transform 0.2s ease;
+    }
+    .partner-mini-banner:hover .pmb-arrow { transform: translateX(3px); }
+
+    /* OTP Verification Method Cards & 6-Digit Box */
+    .otp-method-card {
+      border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 15px;
+      background: var(--bg-canvas); cursor: pointer; margin-bottom: 10px;
+      transition: all 0.2s ease; display: flex; align-items: flex-start; gap: 12px;
+    }
+    .otp-method-card:hover {
+      border-color: var(--petrol-800); background: var(--bg-mint); transform: translateY(-1px);
+    }
+    .otp-code-input {
+      font-size: 22px !important; font-weight: 800 !important;
+      letter-spacing: 8px; text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+    }
+    .security-notice-box {
+      background: var(--bg-mint); border: 1px solid var(--petrol-100);
+      border-radius: 13px; padding: 11px 13px; font-size: 12.5px;
+      color: var(--petrol-900); margin-bottom: 13px;
+    }
+    body.dark-mode .security-notice-box { color: #CBECE6; border-color: #2A4C49; }
+
+    /* Upgraded Store Registration Split Layout & Live Progress Bar */
+    .reg-page-wrap { max-width: 1060px; margin: 0 auto; padding: 20px 16px 52px; }
+    .reg-split-grid {
+      display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 18px; align-items: start;
+    }
+    .reg-checklist-card {
+      position: sticky; top: 82px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 20px; box-shadow: var(--shadow-sm);
+    }
+    .reg-prog-bar-bg {
+      height: 8px; border-radius: 99px; background: var(--bg-tinted);
+      overflow: hidden; margin: 10px 0 14px;
+    }
+    .reg-prog-bar-fill {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, var(--petrol-700), var(--terra-600));
+      transition: width 0.35s ease;
+    }
+    .reg-check-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 0; border-bottom: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 700; color: var(--text-muted);
+    }
+    .reg-check-item:last-child { border-bottom: none; }
+    .reg-check-item.done { color: var(--sage-700); }
+    .reg-chk-dot {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--bg-tinted); color: var(--text-muted);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; flex-shrink: 0;
+    }
+    .reg-check-item.done .reg-chk-dot { background: var(--sage-700); color: #FFFFFF; }
+
+    .reg-step-heading {
+      display: flex; align-items: center; gap: 9px;
+      font-size: 14px; font-weight: 800; color: var(--petrol-800);
+      margin: 14px 0 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--border);
+    }
+    body.dark-mode .reg-step-heading { color: #7DD3C8; }
+    .reg-step-num {
+      width: 24px; height: 24px; border-radius: 8px;
+      background: var(--petrol-800); color: #FAF8F5;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800;
+    }
+
+    @media (max-width: 880px) {
+      .auth-split-shell { grid-template-columns: 1fr; max-width: 520px; border-radius: 26px; }
+      .auth-showcase { padding: 22px 20px; }
+      .showcase-perks { display: none; }
+      .showcase-glass-card { display: none; }
+      .auth-form-panel { padding: 22px 18px 20px; }
+      .reg-split-grid { grid-template-columns: 1fr; }
+      .reg-checklist-card { position: static; order: -1; }
+    }
+
     /* Toast (strictly non-blocking so bottom dock taps are NEVER intercepted) */
     .toast {
       position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%) translateY(16px);
@@ -1073,6 +1401,7 @@
       #invoicePrintArea { position: fixed; inset: 0; padding: 24px; background: #fff; color: #000; }
     }
   </style>
+  <script src="config.js"></script>
 </head>
 <body>
 
@@ -1093,40 +1422,28 @@
         </div>
       </div>
 
-      <div class="gw-center">
-        <div class="gw-hero-brand">
-          <svg viewBox="0 0 120 120" aria-label="MobiBazar">
-            <rect x="4" y="4" width="112" height="112" rx="30" fill="#184745"/>
-            <path d="M36 36 C36 22,84 22,84 36" fill="none" stroke="#E57A4B" stroke-width="5.5" stroke-linecap="round"/>
-            <rect x="33" y="36" width="54" height="66" rx="14" fill="#FAF8F5"/>
-            <path d="M46 76 V54 L60 67 L74 54 V76" fill="none" stroke="#184745" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="60" cy="91" r="3" fill="#DF6D3C"/>
-            <circle cx="88" cy="36" r="10" fill="#DF6D3C" stroke="#102C2B" stroke-width="3"/>
-          </svg>
-          <h1>Mobi<span>Bazar</span></h1>
-          <p id="gwTagline">উত্তর দিনাজপুরের বিশ্বস্ত লোকাল মোবাইল ও অ্যাক্সেসরিজ মার্কেটপ্লেস</p>
-        </div>
-
-        <!-- Primary Sign In / Sign Up / Client Store Login Card -->
-        <div class="gw-card" id="gwAuthCard"></div>
-
-        <!-- Dedicated Local Store Listing Request CTA -->
-        <div class="gw-store-cta">
-          <div style="flex:1; min-width:190px;">
-            <div style="font-size:14px; font-weight:800; color:var(--text-main);" id="gwStoreCtaTitle">🏪 আপনার লোকাল মোবাইল দোকান আছে?</div>
-            <div style="font-size:12px; color:var(--text-muted);" id="gwStoreCtaSub">স্টোর লিস্টিংয়ের জন্য সাইনআপ করুন — অ্যাডমিন অ্যাপ্রুভ করলেই আপনার ফোন ও অ্যাক্সেসরিজ লিস্ট করতে পারবেন।</div>
+      <!-- Flagship Split-Screen Auth Studio -->
+      <div class="auth-split-shell">
+        <aside class="auth-showcase" id="gwShowcasePanel"></aside>
+        <div class="auth-form-panel">
+          <div id="gwAuthCard"></div>
+          <div class="auth-divider" id="gwDividerLbl">অথবা / পার্টনার স্টোর</div>
+          <div class="partner-mini-banner" onclick="switchView('store_register')">
+            <div style="min-width:0;">
+              <div style="font-size:13.5px; font-weight:800; color:var(--text-main);" id="gwStoreCtaTitle">🏪 আপনার লোকাল মোবাইল দোকান আছে?</div>
+              <div style="font-size:11.5px; color:var(--text-muted);" id="gwStoreCtaSub">দোকানের ছবি, সরকারি ডকুমেন্ট ও GPS দিয়ে ভেরিফায়েড স্টোর রেজিস্ট্রেশন করুন।</div>
+            </div>
+            <div class="pmb-arrow">→</div>
           </div>
-          <button class="btn btn-terra btn-sm" onclick="switchView('store_register')" id="gwStoreCtaBtn">স্টোর রেজিস্ট্রেশন →</button>
-        </div>
-
-        <div class="gw-guest-row">
-          <button class="gw-guest-link" onclick="enterAsGuest()" id="gwGuestBtn">লগইন ছাড়াই আগে স্টোর ঘুরে দেখুন →</button>
+          <div class="gw-guest-row" style="margin-top:14px;">
+            <button class="gw-guest-link" onclick="enterAsGuest()" id="gwGuestBtn">লগইন ছাড়াই আগে স্টোর ঘুরে দেখুন →</button>
+          </div>
         </div>
       </div>
 
       <!-- Small Discreet Admin Section at the Bottom -->
-      <footer class="gw-admin-footer">
-        <span>© 2026 MobiBazar • Uttar Dinajpur</span>
+      <footer class="gw-admin-footer" style="max-width:1080px;">
+        <span>© 2026 MobiBazar • Uttar Dinajpur • OTP & Cloud Protected</span>
         <button class="admin-mini-link" onclick="requestAdminAccess()" id="gwAdminMiniBtn">🔐 Admin Section</button>
       </footer>
     </div>
@@ -1394,10 +1711,30 @@
     /* =====================================================================
        MOBIBAZAR SIGNATURE v7 ENGINE
        ===================================================================== */
-    const STORAGE_KEY = 'mobibazar_live_v12';
-    const CLOUD_CFG_KEY = 'mobibazar_cloud_cfg_v12';
-    // Optional: Paste your Supabase Project URL & Anon Key here for permanent multi-device live sync
-    const HARDCODED_CLOUD = { url: 'https://onehpwetkckccbqoakyy.supabase.co', anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uZWhwd2V0a2NrY2NicW9ha3l5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMTIyMjMsImV4cCI6MjExMTc4ODIyM30.bqIg8RJXwIs9n2rdJ8nLbguoFyJrLLXtkdstMnAtLpk' };
+    // PERMANENT UNVERSIONED KEYS — NEVER CHANGE ON FUTURE UPDATES SO DATA IS NEVER LOST
+    const STORAGE_KEY = 'mobibazar_state_prod';
+    const CLOUD_CFG_KEY = 'mobibazar_cloud_prod';
+    const LEGACY_STATE_KEYS = [
+      'mobibazar_state_prod',
+      'mobibazar_live_v12',
+      'mobibazar_live_v11',
+      'mobibazar_live_v10',
+      'mobibazar_live_v9',
+      'mobibazar_signature_v8',
+      'mobibazar_signature_v7'
+    ];
+    const LEGACY_CLOUD_KEYS = [
+      'mobibazar_cloud_prod',
+      'mobibazar_cloud_cfg_persistent',
+      'mobibazar_cloud_cfg_v12',
+      'mobibazar_cloud_cfg_v11',
+      'mobibazar_cloud_cfg_v10',
+      'mobibazar_cloud_cfg_v9',
+      'mobibazar_cloud_cfg'
+    ];
+    // Fallback only: primary config lives in external config.js (window.MOBIBAZAR_CLOUD)
+    const HARDCODED_CLOUD = { url: 'https://onehpwetkckccbqoakyy.supabase.co', anonKey: '' };
+    let cloudStatus = { state: 'local', code: 0, msg: '' };
     const AUTH_SALT = 'MobiBazar_UD_2026::';
 
     function sha256(ascii) {
@@ -1520,7 +1857,8 @@
       ],
       partnerRequests: [
         { id: 'req-demo-1', shopName: 'Islampur Mobile Plaza', owner: 'রহমান আলি', phone: '9832445511', area: 'Islampur Bus Stand', pincode: '733202', focus: 'Smartphones & Accessories', passwordHash: 'd5d8bb91a62c4e60b820538878ffa9d923d439eb75962f0fe1cf5140488fc6ce', date: '02/12/2026' }
-      ]
+      ],
+      passwordResetRequests: []
     };
 
     let state = loadState();
@@ -1596,63 +1934,185 @@
     let currentAdminTab = 'overview', admOrderSearch = '', admOrderFilter = 'ALL', admInvSearch = '', admCustSearch = '';
     let currentAuthTab = 'signin', returnToCheckout = false;
 
+    function normPhone(val) {
+      let s = String(val || '').replace(/[\s\-()]/g, '');
+      if (s.startsWith('+91') && s.length === 13) s = s.slice(3);
+      else if (s.startsWith('91') && s.length === 12) s = s.slice(2);
+      else if (s.startsWith('0') && s.length === 11) s = s.slice(1);
+      return s;
+    }
+
+    function compressImageFile(file, maxDim = 760, quality = 0.68) {
+      return new Promise((resolve, reject) => {
+        if (!file.type || !file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = (ev) => resolve(ev.target.result);
+          reader.onerror = () => reject(new Error('File read error'));
+          reader.readAsDataURL(file);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Image read error'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => resolve(ev.target.result);
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            try {
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            } catch (err) {
+              resolve(ev.target.result);
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
     function loadState() {
-      const candidateKeys = [
-        STORAGE_KEY,
-        'mobibazar_live_v10',
-        'mobibazar_live_v9',
-        'mobibazar_signature_v8',
-        'mobibazar_signature_v7'
-      ];
-      for (const key of candidateKeys) {
+      // Deep recovery across ALL historical localStorage keys so NO old data is ever lost on version upgrades
+      const foundSnapshots = [];
+      for (const key of LEGACY_STATE_KEYS) {
         try {
           const raw = localStorage.getItem(key);
           if (raw) {
             const p = JSON.parse(raw);
-            if (!p.auth) p.auth = JSON.parse(JSON.stringify(DEFAULT_STATE.auth));
-            if (p.auth.currentShopId === undefined) p.auth.currentShopId = null;
-            if (p.auth.guestMode === undefined) p.auth.guestMode = false;
-            if (!p.users) p.users = JSON.parse(JSON.stringify(DEFAULT_STATE.users));
-            if (!p.comparePair) p.comparePair = ['p1', 'p4'];
-            return p;
+            if (p && typeof p === 'object') foundSnapshots.push(p);
           }
         } catch (e) {}
       }
-      return JSON.parse(JSON.stringify(DEFAULT_STATE));
-    }
-    function getCloudConfig() {
-      if (HARDCODED_CLOUD.url && HARDCODED_CLOUD.anonKey) {
-        return { url: HARDCODED_CLOUD.url.trim(), anonKey: HARDCODED_CLOUD.anonKey.trim() };
+
+      if (!foundSnapshots.length) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
-      const keysToCheck = [
-        CLOUD_CFG_KEY,
-        'mobibazar_cloud_cfg_v10',
-        'mobibazar_cloud_cfg_v9',
-        'mobibazar_cloud_cfg'
-      ];
-      for (const k of keysToCheck) {
+
+      // Base on the newest snapshot found, then merge any missing items from all older snapshots
+      const base = foundSnapshots[0];
+      if (!base.auth) base.auth = JSON.parse(JSON.stringify(DEFAULT_STATE.auth));
+      if (base.auth.currentShopId === undefined) base.auth.currentShopId = null;
+      if (base.auth.guestMode === undefined) base.auth.guestMode = false;
+      if (!base.users) base.users = JSON.parse(JSON.stringify(DEFAULT_STATE.users));
+      if (!base.shops) base.shops = JSON.parse(JSON.stringify(DEFAULT_STATE.shops));
+      if (!base.products) base.products = JSON.parse(JSON.stringify(DEFAULT_STATE.products));
+      if (!base.orders) base.orders = JSON.parse(JSON.stringify(DEFAULT_STATE.orders));
+      if (!base.partnerRequests) base.partnerRequests = [];
+      if (!base.passwordResetRequests) base.passwordResetRequests = [];
+      if (!base.comparePair) base.comparePair = ['p1', 'p4'];
+      if (!base.zones) base.zones = JSON.parse(JSON.stringify(DEFAULT_STATE.zones));
+      if (!base.settings) base.settings = JSON.parse(JSON.stringify(DEFAULT_STATE.settings));
+
+      for (let i = 1; i < foundSnapshots.length; i++) {
+        const old = foundSnapshots[i];
+        if (Array.isArray(old.shops)) {
+          old.shops.forEach(os => {
+            const ph = normPhone(os.phone);
+            if (ph && !base.shops.some(bs => normPhone(bs.phone) === ph || bs.id === os.id)) {
+              base.shops.push(os);
+            }
+          });
+        }
+        if (Array.isArray(old.partnerRequests)) {
+          old.partnerRequests.forEach(orq => {
+            const ph = normPhone(orq.phone);
+            const alreadyShop = base.shops.some(bs => normPhone(bs.phone) === ph);
+            const alreadyReq = base.partnerRequests.some(br => normPhone(br.phone) === ph || br.id === orq.id);
+            if (ph && !alreadyShop && !alreadyReq) {
+              base.partnerRequests.push(orq);
+            }
+          });
+        }
+        if (Array.isArray(old.users)) {
+          old.users.forEach(ou => {
+            const ph = normPhone(ou.phone);
+            if (ph && !base.users.some(bu => normPhone(bu.phone) === ph || bu.id === ou.id)) {
+              base.users.push(ou);
+            }
+          });
+        }
+        if (Array.isArray(old.products)) {
+          old.products.forEach(op => {
+            if (op.id && !base.products.some(bp => bp.id === op.id)) {
+              base.products.push(op);
+            }
+          });
+        }
+        if (Array.isArray(old.orders)) {
+          old.orders.forEach(oo => {
+            if (oo.id && !base.orders.some(bo => bo.id === oo.id)) {
+              base.orders.push(oo);
+            }
+          });
+        }
+      }
+
+      // Persist unified state immediately to the permanent key
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(base)); } catch (e) {}
+      return base;
+    }
+
+    function getCloudConfig() {
+      // Priority 1: External config.js (window.MOBIBAZAR_CLOUD) — survives ALL future index.html updates!
+      if (window.MOBIBAZAR_CLOUD && window.MOBIBAZAR_CLOUD.url && window.MOBIBAZAR_CLOUD.anonKey) {
+        const clean = {
+          url: String(window.MOBIBAZAR_CLOUD.url).trim(),
+          anonKey: String(window.MOBIBAZAR_CLOUD.anonKey).trim(),
+          source: 'config.js'
+        };
+        try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ url: clean.url, anonKey: clean.anonKey })); } catch (e) {}
+        return clean;
+      }
+      // Priority 2: Hardcoded fallback inside index.html
+      if (HARDCODED_CLOUD.url && HARDCODED_CLOUD.anonKey) {
+        return { url: HARDCODED_CLOUD.url.trim(), anonKey: HARDCODED_CLOUD.anonKey.trim(), source: 'index.html' };
+      }
+      // Priority 3: Permanent & legacy localStorage keys
+      for (const k of LEGACY_CLOUD_KEYS) {
         try {
           const raw = localStorage.getItem(k);
           if (raw) {
             const cfg = JSON.parse(raw);
             if (cfg && cfg.url && cfg.anonKey) {
-              const clean = { url: String(cfg.url).trim(), anonKey: String(cfg.anonKey).trim() };
-              localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(clean));
+              const clean = { url: String(cfg.url).trim(), anonKey: String(cfg.anonKey).trim(), source: 'browser' };
+              try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ url: clean.url, anonKey: clean.anonKey })); } catch (e) {}
               return clean;
             }
           }
         } catch (e) {}
       }
-      return { url: '', anonKey: '' };
+      return { url: HARDCODED_CLOUD.url || '', anonKey: '', source: 'none' };
     }
+
     function saveState(skipCloud = false) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (!skipCloud) pushToCloud();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        // If localStorage is full due to many base64 photos, store a lightweight local cache while pushing full data to Supabase
+        try {
+          const lite = JSON.parse(JSON.stringify(state));
+          (lite.products || []).forEach(p => { if (p.photos && p.photos.length > 1) p.photos = [p.photos[0]]; });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(lite));
+        } catch (e2) {}
+      }
+      if (!skipCloud) return pushToCloud();
+      return Promise.resolve(true);
     }
+
     async function pushToCloud() {
       const cfg = getCloudConfig();
-      if (!cfg.url || !cfg.anonKey) return;
-      // Only sync shared marketplace catalog/shops/orders/requests/users (NOT local login session flags)
+      if (!cfg.url || !cfg.anonKey) {
+        cloudStatus = { state: 'local', code: 0, msg: 'No Anon Key' };
+        updateCloudBadges();
+        return false;
+      }
       const sharedPayload = {
         users: state.users,
         settings: state.settings,
@@ -1661,11 +2121,12 @@
         products: state.products,
         orders: state.orders,
         partnerRequests: state.partnerRequests,
+        passwordResetRequests: state.passwordResetRequests || [],
         adminUserId: state.auth.adminUserId,
         adminPasswordHash: state.auth.adminPasswordHash
       };
       try {
-        await fetch(cfg.url.replace(/\/$/, '') + '/rest/v1/mobibazar_state?on_conflict=id', {
+        const res = await fetch(cfg.url.replace(/\/$/, '') + '/rest/v1/mobibazar_state?on_conflict=id', {
           method: 'POST',
           headers: {
             'apikey': cfg.anonKey,
@@ -1675,60 +2136,148 @@
           },
           body: JSON.stringify({ id: 'main', payload: sharedPayload, updated_at: new Date().toISOString() })
         });
-      } catch (e) {}
+        if (!res.ok) {
+          cloudStatus = { state: 'error', code: res.status, msg: `HTTP ${res.status}` };
+          updateCloudBadges();
+          return false;
+        }
+        cloudStatus = { state: 'connected', code: 200, msg: 'Synced' };
+        updateCloudBadges();
+        return true;
+      } catch (e) {
+        cloudStatus = { state: 'error', code: 0, msg: 'Network error' };
+        updateCloudBadges();
+        return false;
+      }
     }
+
     async function pullFromCloud(notify = false) {
       const cfg = getCloudConfig();
-      if (!cfg.url || !cfg.anonKey) return false;
+      if (!cfg.url || !cfg.anonKey) {
+        cloudStatus = { state: 'local', code: 0, msg: 'Set config.js' };
+        updateCloudBadges();
+        return false;
+      }
       try {
         const endpoint = cfg.url.replace(/\/$/, '') + '/rest/v1/mobibazar_state?id=eq.main&select=payload';
         const res = await fetch(endpoint, {
           headers: { 'apikey': cfg.anonKey, 'Authorization': 'Bearer ' + cfg.anonKey }
         });
-        if (!res.ok) return false;
+        if (!res.ok) {
+          cloudStatus = { state: 'error', code: res.status, msg: `HTTP ${res.status}` };
+          updateCloudBadges();
+          if (notify) showToast(`⚠️ Cloud Error (HTTP ${res.status}) — Check Anon Key / SQL`);
+          return false;
+        }
         const rows = await res.json();
+        cloudStatus = { state: 'connected', code: 200, msg: 'Synced' };
+        updateCloudBadges();
+
         if (rows && rows.length && rows[0].payload) {
           const p = rows[0].payload;
-          // Preserve any local shops/requests/products/users created on this device that aren't in cloud yet
-          const localExtraShops = (state.shops || []).filter(ls => !(p.shops || []).some(cs => cs.phone === ls.phone || cs.id === ls.id));
-          const localExtraReqs  = (state.partnerRequests || []).filter(lr => !(p.partnerRequests || []).some(cr => cr.phone === lr.phone || cr.id === lr.id));
-          const localExtraProds = (state.products || []).filter(lp => !(p.products || []).some(cp => cp.id === lp.id));
-          const localExtraUsers = (state.users || []).filter(lu => !(p.users || []).some(cu => cu.phone === lu.phone || cu.id === lu.id));
+          const cloudShops = Array.isArray(p.shops) ? p.shops : [];
+          const cloudReqs  = Array.isArray(p.partnerRequests) ? p.partnerRequests : [];
+          const cloudProds = Array.isArray(p.products) ? p.products : [];
+          const cloudUsers = Array.isArray(p.users) ? p.users : [];
+          const cloudOrders = Array.isArray(p.orders) ? p.orders : [];
 
-          if (p.users) state.users = [...localExtraUsers, ...p.users];
+          // Keep truly new local items that aren't in cloud yet (never resurrect already-approved requests)
+          const localExtraShops = (state.shops || []).filter(ls => {
+            const ph = normPhone(ls.phone);
+            return ph && !cloudShops.some(cs => normPhone(cs.phone) === ph || cs.id === ls.id);
+          });
+          const mergedShops = [...localExtraShops, ...cloudShops];
+
+          const localExtraReqs = (state.partnerRequests || []).filter(lr => {
+            const ph = normPhone(lr.phone);
+            const isApproved = mergedShops.some(ms => normPhone(ms.phone) === ph);
+            const inCloudReq = cloudReqs.some(cr => normPhone(cr.phone) === ph || cr.id === lr.id);
+            return ph && !isApproved && !inCloudReq;
+          });
+          const cleanCloudReqs = cloudReqs.filter(cr => !mergedShops.some(ms => normPhone(ms.phone) === normPhone(cr.phone)));
+
+          const localExtraProds = (state.products || []).filter(lp => lp.id && !cloudProds.some(cp => cp.id === lp.id));
+          const localExtraUsers = (state.users || []).filter(lu => {
+            const ph = normPhone(lu.phone);
+            return ph && !cloudUsers.some(cu => normPhone(cu.phone) === ph || cu.id === lu.id);
+          });
+          const localExtraOrders = (state.orders || []).filter(lo => lo.id && !cloudOrders.some(co => co.id === lo.id));
+
+          state.users = [...localExtraUsers, ...cloudUsers];
           if (p.settings) state.settings = p.settings;
           if (p.zones) state.zones = p.zones;
-          if (p.shops) state.shops = [...localExtraShops, ...p.shops];
-          if (p.products) state.products = [...localExtraProds, ...p.products];
-          if (p.orders) state.orders = p.orders;
-          if (p.partnerRequests) state.partnerRequests = [...localExtraReqs, ...p.partnerRequests];
+          state.shops = mergedShops;
+          state.products = [...localExtraProds, ...cloudProds];
+          state.orders = [...localExtraOrders, ...cloudOrders];
+          state.partnerRequests = [...localExtraReqs, ...cleanCloudReqs];
+          const cloudResets = Array.isArray(p.passwordResetRequests) ? p.passwordResetRequests : [];
+          const localExtraResets = (state.passwordResetRequests || []).filter(lr => lr.id && !cloudResets.some(cr => cr.id === lr.id));
+          state.passwordResetRequests = [...localExtraResets, ...cloudResets].filter(x => !x.used && x.expiresAt > Date.now());
           if (p.adminUserId) state.auth.adminUserId = p.adminUserId;
           if (p.adminPasswordHash) state.auth.adminPasswordHash = p.adminPasswordHash;
 
           saveState(true);
-          if (localExtraShops.length || localExtraReqs.length || localExtraProds.length || localExtraUsers.length) {
-            pushToCloud();
+          if (localExtraShops.length || localExtraReqs.length || localExtraProds.length || localExtraUsers.length || localExtraOrders.length) {
+            await pushToCloud();
           }
           if (notify) { renderCurrentView(); showToast('☁️ Cloud data synced!'); }
           return true;
         } else {
-          // Table is empty on first boot: seed cloud automatically once
           await pushToCloud();
-          if (notify) { renderCurrentView(); showToast('☁️ Initialized cloud database!'); }
+          if (notify) { renderCurrentView(); showToast('☁️ Cloud database initialized!'); }
           return true;
         }
-      } catch (e) {}
+      } catch (e) {
+        cloudStatus = { state: 'error', code: 0, msg: 'Network error' };
+        updateCloudBadges();
+        if (notify) showToast('⚠️ Could not reach Supabase');
+      }
       return false;
     }
+
+    function updateCloudBadges() {
+      const badge = document.getElementById('gwCloudBadge');
+      if (!badge) return;
+      if (cloudStatus.state === 'connected') {
+        badge.className = 'tag tag-sage';
+        badge.innerHTML = `<span class="cloud-dot"></span>${t('লাইভ ক্লাউড সিঙ্ক চালু', 'Live Cloud Connected')}`;
+      } else if (cloudStatus.state === 'error') {
+        badge.className = 'tag tag-rose';
+        badge.innerHTML = `⚠️ ${t('ক্লাউড সিঙ্ক এরর', 'Cloud Error')} (${cloudStatus.msg})`;
+      } else {
+        badge.className = 'tag tag-amber';
+        badge.innerHTML = `<span class="cloud-dot local"></span>${t('লোকাল মোড (config.js দিন)', 'Local Mode (Set config.js)')}`;
+      }
+    }
+
+    function downloadConfigJs() {
+      const cfg = getCloudConfig();
+      const url = (document.getElementById('clUrl') ? document.getElementById('clUrl').value.trim() : cfg.url) || 'https://onehpwetkckccbqoakyy.supabase.co';
+      const key = (document.getElementById('clKey') ? document.getElementById('clKey').value.trim() : cfg.anonKey) || '';
+      if (!url || !key) {
+        showToast(t('আগে Project URL ও Anon Key দিন', 'Enter Project URL and Anon Key first'));
+        return;
+      }
+      const content = `// MobiBazar Permanent Supabase Cloud Config\n// Upload this file ONCE to your GitHub mobibazar repository.\n// Future index.html updates will automatically read this file!\nwindow.MOBIBAZAR_CLOUD = {\n  url: '${url}',\n  anonKey: '${key}'\n};\n`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: 'application/javascript' }));
+      a.download = 'config.js';
+      a.click();
+      showToast(t('✓ config.js ডাউনলোড হয়েছে! এটি GitHub-এ একবার আপলোড করলেই স্থায়ী হবে।', '✓ config.js downloaded! Upload ONCE to GitHub.'));
+    }
+
     async function saveCloudConfig(e) {
       e.preventDefault();
       const url = document.getElementById('clUrl').value.trim();
       const anonKey = document.getElementById('clKey').value.trim();
       localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ url, anonKey }));
       if (url && anonKey) {
-        await pushToCloud();
-        showToast('☁️ Supabase Connected & Synced!');
+        const pulled = await pullFromCloud(false);
+        const pushed = await pushToCloud();
+        if (pulled || pushed) showToast('☁️ Supabase Connected & Synced!');
+        else showToast(`⚠️ Connection Failed (${cloudStatus.msg}) — Check URL & Legacy anon public key`);
       } else {
+        cloudStatus = { state: 'local', code: 0, msg: '' };
         showToast('Switched to Local Mode');
       }
       renderAdmin();
@@ -2492,7 +3041,7 @@
         </div>
 
         ${u ? `<button class="btn btn-danger-soft" style="width:100%;" onclick="logoutCustomer()">🚪 ${t('লগ আউট করুন', 'Sign Out')}</button>` : ''}
-        <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:14px;">MobiBazar Live v12 • Uttar Dinajpur</div>
+        <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:14px;">MobiBazar Live v14 • Uttar Dinajpur</div>
       `;
     }
 
@@ -2622,6 +3171,7 @@
         <form onsubmit="saveProfile(event)" class="form-grid">
           <div class="form-group"><label>${t('নাম','Name')}</label><input id="pfN" required value="${u.name}" /></div>
           <div class="form-group"><label>${t('মোবাইল','Phone')}</label><input id="pfP" required pattern="[0-9]{10}" value="${u.phone}" /></div>
+          <div class="form-group full"><label>${t('ইমেইল (OTP রিকভারির জন্য)','Recovery Email')}</label><input type="email" id="pfE" value="${u.email||''}" placeholder="name@gmail.com" /></div>
           <div class="form-group full"><label>${t('ঠিকানা','Address')}</label><input id="pfA" value="${u.address||''}" /></div>
           <div class="form-group full"><button type="submit" class="btn btn-primary" style="width:100%;">${t('সেভ করুন','Save')}</button></div>
         </form>
@@ -2630,7 +3180,7 @@
     }
     function saveProfile(e) {
       e.preventDefault(); const u = getUser(); if (!u) return;
-      u.name = document.getElementById('pfN').value.trim(); u.phone = document.getElementById('pfP').value.trim(); u.address = document.getElementById('pfA').value.trim();
+      u.name = document.getElementById('pfN').value.trim(); u.phone = normPhone(document.getElementById('pfP').value.trim()); u.email = (document.getElementById('pfE')?.value || '').trim().toLowerCase(); u.address = document.getElementById('pfA').value.trim();
       saveState(); closeModal('editProfileModal'); renderAccount(); showToast(t('প্রোফাইল সেভ হয়েছে','Profile saved'));
     }
 
@@ -2759,7 +3309,7 @@
     function doAdminLogin(e) {
       e.preventDefault();
       if (document.getElementById('adId').value.trim() === state.auth.adminUserId && hashPassword(document.getElementById('adPw').value) === state.auth.adminPasswordHash) {
-        state.auth.adminLoggedIn = true; state.auth.adminLastLogin = new Date().toLocaleString('en-IN'); saveState(); closeModal('authModal'); switchView('admin');
+        state.auth.adminLoggedIn = true; state.auth.adminLastLogin = new Date().toLocaleString('en-IN'); saveState(true); closeModal('authModal'); pullFromCloud(false).then(() => switchView('admin'));
       } else authFail(t('ভুল Admin User ID বা Password।', 'Invalid Admin credentials.'));
     }
 
@@ -2799,28 +3349,137 @@
     }
 
     /* =====================================================================
-       VIEW 0: DIRECT AUTH GATEWAY (NO AUTOFILL, HOVER UI, FORGOT PASSWORD)
+       VIEW 0: FLAGSHIP SPLIT-SCREEN AUTH STUDIO + REAL OTP PASSWORD RECOVERY
        ===================================================================== */
-    let forgotRole = 'customer'; // 'customer' | 'seller'
+    let forgotFlow = {
+      role: 'customer',    // 'customer' | 'seller'
+      step: 'identify',    // 'identify' | 'choose_method' | 'verify_email_otp' | 'verify_admin_otp'
+      phone: '',
+      email: '',
+      maskedEmail: '',
+      accountName: '',
+      requestId: ''
+    };
+
+    function maskEmailAddr(em) {
+      if (!em || !em.includes('@')) return '';
+      const [u, d] = em.split('@');
+      const head = u.slice(0, Math.min(2, u.length));
+      return `${head}${'*'.repeat(Math.max(3, u.length - 2))}@${d}`;
+    }
+
+    function updatePwStrength(inputId, wrapId) {
+      const val = (document.getElementById(inputId)?.value || '');
+      const box = document.getElementById(wrapId);
+      if (!box) return;
+      let score = 0;
+      if (val.length >= 6) score++;
+      if (val.length >= 8 && /[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+      const levels = [
+        { cls: '',       bn: 'পাসওয়ার্ড দিন (কমপক্ষে ৬ অক্ষর)', en: 'Enter at least 6 characters' },
+        { cls: 'weak',   bn: 'দুর্বল পাসওয়ার্ড — সংখ্যা ও বড় হাতের অক্ষর দিন', en: 'Weak — add numbers & uppercase' },
+        { cls: 'fair',   bn: 'মাঝারি পাসওয়ার্ড', en: 'Fair password' },
+        { cls: 'good',   bn: 'ভালো পাসওয়ার্ড', en: 'Good password' },
+        { cls: 'strong', bn: '✓ শক্তিশালী নিরাপদ পাসওয়ার্ড', en: '✓ Strong secure password' }
+      ];
+      const lv = levels[val.length ? Math.max(1, score) : 0];
+      box.innerHTML = `
+        <div class="pw-bars">
+          ${[1,2,3,4].map(n => `<div class="pw-bar ${val.length && n <= Math.max(1, score) ? lv.cls : ''}"></div>`).join('')}
+        </div>
+        <div class="pw-strength-txt">${t(lv.bn, lv.en)}</div>
+      `;
+    }
 
     function renderAuthGateway() {
-      const cfg = getCloudConfig();
-      const badge = document.getElementById('gwCloudBadge');
-      if (badge) badge.innerHTML = `<span class="cloud-dot ${cfg.url ? '' : 'local'}"></span>${cfg.url ? t('লাইভ ক্লাউড সিঙ্ক চালু', 'Live Cloud Sync') : 'MobiBazar Live'}`;
+      updateCloudBadges();
       document.getElementById('gwLangBtn').textContent = state.lang === 'bn' ? 'EN' : 'বাং';
       document.getElementById('gwDarkBtn').textContent = state.darkMode ? '☀️' : '🌙';
-      document.getElementById('gwTagline').textContent = t('উত্তর দিনাজপুরের বিশ্বস্ত লোকাল মোবাইল ও অ্যাক্সেসরিজ মার্কেটপ্লেস', 'Trusted Local Mobile & Accessories Marketplace for Uttar Dinajpur');
+      document.getElementById('gwDividerLbl').textContent = t('লোকাল দোকানদারদের জন্য', 'For Local Shop Partners');
       document.getElementById('gwStoreCtaTitle').textContent = t('🏪 আপনার লোকাল মোবাইল দোকান আছে?', '🏪 Own a Local Mobile / Accessories Shop?');
-      document.getElementById('gwStoreCtaSub').textContent = t('দোকানের ছবি, সরকারি ডকুমেন্ট ও লাইভ লোকেশনসহ রেজিস্ট্রেশন করুন — অ্যাডমিন অ্যাপ্রুভ করলেই আপনার স্টোর লাইভ হবে।', 'Register with shop photo, govt ID & live GPS location — go live once approved by Admin.');
-      document.getElementById('gwStoreCtaBtn').textContent = t('স্টোর রেজিস্ট্রেশন →', 'Register Store →');
-      document.getElementById('gwGuestBtn').textContent = t('লগইন ছাড়াই আগে স্টোর ঘুরে দেখুন →', 'Browse store as guest first →');
+      document.getElementById('gwStoreCtaSub').textContent = t('দোকানের ছবি, সরকারি ডকুমেন্ট ও GPS দিয়ে ভেরিফায়েড স্টোর রেজিস্ট্রেশন করুন।', 'Register with shop photo, govt ID & live GPS location.');
+      document.getElementById('gwGuestBtn').textContent = t('লগইন ছাড়াই আগে স্টোর ঘুরে দেখুন →', 'Browse marketplace as guest →');
       document.getElementById('gwAdminMiniBtn').textContent = state.auth.adminLoggedIn ? t('🔐 Admin ড্যাশবোর্ড', '🔐 Admin Dashboard') : t('🔐 Admin Section', '🔐 Admin Section');
 
+      const activeShopsCount = state.shops.filter(s => s.active).length;
+      const isSellerTab = gwAuthTab === 'seller';
+
+      // Left Brand Showcase Panel (Role-Aware Modern SaaS Style)
+      document.getElementById('gwShowcasePanel').innerHTML = `
+        <div>
+          <div class="showcase-brand-row">
+            <svg viewBox="0 0 120 120" aria-label="MobiBazar">
+              <rect x="4" y="4" width="112" height="112" rx="30" fill="#205C59"/>
+              <path d="M36 36 C36 22,84 22,84 36" fill="none" stroke="#F4A27E" stroke-width="5.5" stroke-linecap="round"/>
+              <rect x="33" y="36" width="54" height="66" rx="14" fill="#FAF8F5"/>
+              <path d="M46 76 V54 L60 67 L74 54 V76" fill="none" stroke="#184745" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="60" cy="91" r="3" fill="#DF6D3C"/>
+              <circle cx="88" cy="36" r="10" fill="#DF6D3C" stroke="#102C2B" stroke-width="3"/>
+            </svg>
+            <div>
+              <div class="showcase-brand-name">Mobi<span>Bazar</span></div>
+              <div style="font-size:11.5px; color:#A8D2CC; font-weight:600;">${t('উত্তর দিনাজপুরের স্মার্ট মোবাইল মার্কেট', 'Uttar Dinajpur Mobile Marketplace')}</div>
+            </div>
+          </div>
+
+          <div class="showcase-eyebrow">
+            <span>🛡️</span>
+            <span>${isSellerTab ? t('ভেরিফায়েড পার্টনার সেলার হাব', 'Verified Partner Seller Hub') : t('ইমেইল OTP ও নিরাপদ অ্যাকাউন্ট সুরক্ষা', 'Email OTP & Verified Account Security')}</span>
+          </div>
+
+          <h1 class="showcase-title">
+            ${isSellerTab
+              ? t('আপনার দোকানের সব ফোন ও অ্যাক্সেসরিজ <em>অনলাইনে বিক্রি করুন</em>', 'Grow Your Local Mobile Shop <em>Online Effortlessly</em>')
+              : t('লোকাল দোকানের আসল দাম দেখে <em>স্মার্টভাবে কিনুন</em>', 'Compare Trusted Local Shops & <em>Save on Every Phone</em>')}
+          </h1>
+          <p class="showcase-desc">
+            ${isSellerTab
+              ? t('নিজস্ব ওয়েবসাইট ছাড়াই ৭–৮টি ছবি ও সম্পূর্ণ ফিচারসহ আপনার দোকানের স্মার্টফোন, ইয়ারবাড ও অ্যাক্সেসরিজ লিস্ট করুন।', 'List smartphones & accessories with 7–8 photos, built-in specs, live stock updates and instant local customer orders.')
+              : t('রায়গঞ্জ, কালিয়াগঞ্জ ও হেমতাবাদের যাচাইকৃত দোকানগুলোর লাইভ দাম তুলনা করুন—আসল GST বিল ও ২৪ ঘণ্টায় ডেলিভারি।', 'Real-time local prices across Raiganj, Kaliyaganj & Hemtabad with genuine GST invoices and 24-hour doorstep delivery.')}
+          </p>
+
+          <div class="showcase-glass-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span style="font-size:12px; font-weight:800; color:#F4A27E;">${isSellerTab ? '📊 LIVE PARTNER NETWORK' : '📡 LIVE MARKET SNAPSHOT'}</span>
+              <span style="font-size:11px; color:#A7F3D0; font-weight:700;">● Verified</span>
+            </div>
+            <div class="glass-metric-grid">
+              <div class="glass-metric"><strong>${activeShopsCount}+</strong><span>${t('যাচাইকৃত দোকান', 'Local Shops')}</span></div>
+              <div class="glass-metric"><strong>${state.products.length}+</strong><span>${t('লাইভ পণ্য', 'Live Items')}</span></div>
+              <div class="glass-metric"><strong>24h</strong><span>${t('লোকাল ডেলিভারি', 'Fast Delivery')}</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-perks">
+          <div class="showcase-perk"><span class="perk-ico">🔐</span><span>${t('OTP / Admin ভেরিফিকেশন ছাড়া কেউ পাসওয়ার্ড বদলাতে পারবে না', 'Strict Email OTP & Admin-verified password recovery')}</span></div>
+          <div class="showcase-perk"><span class="perk-ico">🧾</span><span>${t('১০০% অরিজিনাল সিল-প্যাকড প্রোডাক্ট ও GST ইনভয়েস', '100% genuine sealed-box products with GST bill')}</span></div>
+          <div class="showcase-perk"><span class="perk-ico">📍</span><span>${t('GPS ও সরকারি ডকুমেন্ট যাচাইকৃত বিশ্বস্ত পার্টনার স্টোর', 'GPS & Govt-ID verified trusted local stores')}</span></div>
+        </div>
+      `;
+
+      const headTitle = gwAuthTab === 'signin'
+        ? t('আপনার অ্যাকাউন্টে সাইন ইন করুন', 'Welcome Back')
+        : gwAuthTab === 'signup'
+          ? t('নতুন কাস্টমার অ্যাকাউন্ট খুলুন', 'Create Your Account')
+          : t('পার্টনার স্টোর ড্যাশবোর্ড লগইন', 'Partner Store Login');
+      const headSub = gwAuthTab === 'signin'
+        ? t('মোবাইল বা ইমেইল ও পাসওয়ার্ড দিয়ে নিরাপদে প্রবেশ করুন।', 'Sign in securely with your mobile/email and password.')
+        : gwAuthTab === 'signup'
+          ? t('দ্রুত অর্ডার ও ইমেইল OTP রিকভারির জন্য সঠিক তথ্য দিন।', 'Fill in your details with email for OTP security & order tracking.')
+          : t('Admin অ্যাপ্রুভড দোকানদাররা এখান থেকে পণ্য ও স্টক পরিচালনা করবেন।', 'Approved shop owners can manage products, pricing & orders.');
+
       const tabs = `
-        <div class="auth-tabs">
-          <button type="button" class="auth-tab ${gwAuthTab === 'signin' ? 'active' : ''}" onclick="gwAuthTab='signin'; renderAuthGateway()">${t('সাইন ইন', 'Sign In')}</button>
-          <button type="button" class="auth-tab ${gwAuthTab === 'signup' ? 'active' : ''}" onclick="gwAuthTab='signup'; renderAuthGateway()">${t('সাইন আপ', 'Sign Up')}</button>
-          <button type="button" class="auth-tab ${gwAuthTab === 'seller' ? 'active' : ''}" onclick="gwAuthTab='seller'; renderAuthGateway()">🏪 ${t('স্টোর লগইন', 'Store Login')}</button>
+        <div class="auth-panel-head">
+          <h2>${headTitle}</h2>
+          <p>${headSub}</p>
+        </div>
+        <div class="auth-tabs-v14">
+          <button type="button" class="auth-tab-v14 ${gwAuthTab === 'signin' ? 'active' : ''}" onclick="gwAuthTab='signin'; renderAuthGateway()">👤 ${t('সাইন ইন', 'Sign In')}</button>
+          <button type="button" class="auth-tab-v14 ${gwAuthTab === 'signup' ? 'active' : ''}" onclick="gwAuthTab='signup'; renderAuthGateway()">✨ ${t('সাইন আপ', 'Sign Up')}</button>
+          <button type="button" class="auth-tab-v14 ${gwAuthTab === 'seller' ? 'active' : ''}" onclick="gwAuthTab='seller'; renderAuthGateway()">🏪 ${t('স্টোর লগইন', 'Store')}</button>
         </div>
         <div class="auth-error" id="gwErr"></div>
       `;
@@ -2830,20 +3489,24 @@
         formHtml = `
           <form onsubmit="gwCustomerSignIn(event)" autocomplete="off">
             <div class="form-group">
-              <label>${t('মোবাইল নম্বর বা ইমেইল *', 'Mobile or Email *')}</label>
-              <input id="gwSiId" type="text" required autocomplete="off" />
+              <label>${t('মোবাইল নম্বর বা ইমেইল *', 'Mobile Number or Email *')}</label>
+              <div class="inp-icon-wrap">
+                <span class="inp-lead-ico">📱</span>
+                <input id="gwSiId" type="text" required autocomplete="off" placeholder="${t('১০ ডিজিটের মোবাইল বা ইমেইল', '10-digit mobile or email')}" />
+              </div>
             </div>
             <div class="form-group">
               <label>${t('পাসওয়ার্ড *', 'Password *')}</label>
-              <div class="pw-wrap">
-                <input type="password" id="gwSiPw" required autocomplete="new-password" />
+              <div class="inp-icon-wrap has-eye">
+                <span class="inp-lead-ico">🔒</span>
+                <input type="password" id="gwSiPw" required autocomplete="new-password" placeholder="${t('আপনার পাসওয়ার্ড লিখুন', 'Enter your password')}" />
                 <button type="button" class="pw-eye" onclick="togglePw('gwSiPw')">👁️</button>
               </div>
             </div>
             <div class="forgot-link-row">
-              <button type="button" class="forgot-btn" onclick="openForgotModal('customer')">${t('পাসওয়ার্ড ভুলে গেছেন?', 'Forgot Password?')}</button>
+              <button type="button" class="forgot-btn" onclick="openForgotModal('customer')">🔑 ${t('পাসওয়ার্ড ভুলে গেছেন? (OTP ভেরিফিকেশন)', 'Forgot Password? (OTP Verified)')}</button>
             </div>
-            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">${t('সাইন ইন করে প্রবেশ করুন →', 'Sign In & Continue →')}</button>
+            <button type="submit" class="btn-auth-cta petrol">${t('সাইন ইন করে প্রবেশ করুন', 'Sign In to MobiBazar')} <span>→</span></button>
           </form>
         `;
       } else if (gwAuthTab === 'signup') {
@@ -2851,49 +3514,79 @@
           <form onsubmit="gwCustomerSignUp(event)" autocomplete="off" class="form-grid">
             <div class="form-group full">
               <label>${t('সম্পূর্ণ নাম *', 'Full Name *')}</label>
-              <input id="gwSuN" type="text" required autocomplete="off" />
+              <div class="inp-icon-wrap">
+                <span class="inp-lead-ico">👤</span>
+                <input id="gwSuN" type="text" required autocomplete="off" placeholder="${t('আপনার পুরো নাম', 'Your full name')}" />
+              </div>
             </div>
             <div class="form-group">
-              <label>${t('মোবাইল (১০ ডিজিট) *', 'Mobile *')}</label>
-              <input type="tel" id="gwSuP" required pattern="[0-9]{10}" maxlength="10" autocomplete="off" />
+              <label>${t('মোবাইল (১০ ডিজিট) *', 'Mobile (10 digits) *')}</label>
+              <div class="inp-icon-wrap">
+                <span class="inp-lead-ico">📞</span>
+                <input type="tel" id="gwSuP" required pattern="[0-9]{10}" maxlength="10" autocomplete="off" placeholder="98XXXXXXXX" />
+              </div>
             </div>
             <div class="form-group">
               <label>${t('পিনকোড *', 'Pincode *')}</label>
-              <input type="text" id="gwSuPin" required pattern="[0-9]{6}" maxlength="6" autocomplete="off" />
-            </div>
-            <div class="form-group full">
-              <label>${t('পাসওয়ার্ড (৬+ অক্ষর) *', 'Password (6+ chars) *')}</label>
-              <div class="pw-wrap">
-                <input type="password" id="gwSuPw" required minlength="6" autocomplete="new-password" />
-                <button type="button" class="pw-eye" onclick="togglePw('gwSuPw')">👁️</button>
+              <div class="inp-icon-wrap">
+                <span class="inp-lead-ico">📍</span>
+                <input type="text" id="gwSuPin" required pattern="[0-9]{6}" maxlength="6" autocomplete="off" placeholder="733129" />
               </div>
             </div>
             <div class="form-group full">
-              <button type="submit" class="btn btn-terra btn-lg" style="width:100%; margin-top:4px;">${t('নতুন অ্যাকাউন্ট খুলুন →', 'Create Account →')}</button>
+              <label>${t('ইমেইল অ্যাড্রেস (OTP ও পাসওয়ার্ড রিকভারির জন্য আবশ্যক) *', 'Email Address (Required for OTP Recovery) *')}</label>
+              <div class="inp-icon-wrap">
+                <span class="inp-lead-ico">✉️</span>
+                <input type="email" id="gwSuEmail" required autocomplete="off" placeholder="name@gmail.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>${t('পাসওয়ার্ড (৬+ অক্ষর) *', 'Password *')}</label>
+              <div class="inp-icon-wrap has-eye">
+                <span class="inp-lead-ico">🔒</span>
+                <input type="password" id="gwSuPw" required minlength="6" autocomplete="new-password" oninput="updatePwStrength('gwSuPw','gwSuStrength')" placeholder="••••••••" />
+                <button type="button" class="pw-eye" onclick="togglePw('gwSuPw')">👁️</button>
+              </div>
+              <div class="pw-strength-wrap" id="gwSuStrength"></div>
+            </div>
+            <div class="form-group">
+              <label>${t('পাসওয়ার্ড নিশ্চিত করুন *', 'Confirm Password *')}</label>
+              <div class="inp-icon-wrap has-eye">
+                <span class="inp-lead-ico">🛡️</span>
+                <input type="password" id="gwSuPw2" required minlength="6" autocomplete="new-password" placeholder="••••••••" />
+                <button type="button" class="pw-eye" onclick="togglePw('gwSuPw2')">👁️</button>
+              </div>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn-auth-cta terra" style="margin-top:2px;">✨ ${t('নিরাপদ অ্যাকাউন্ট খুলুন', 'Create Verified Account')} <span>→</span></button>
             </div>
           </form>
         `;
       } else {
         formHtml = `
-          <div style="background:var(--bg-mint); padding:11px 13px; border-radius:14px; font-size:12.5px; color:var(--petrol-900); margin-bottom:14px;">
-            🏪 <strong>${t('ক্লায়েন্ট / লোকাল স্টোর লগইন:', 'Partner Store / Client Login:')}</strong> ${t('অ্যাডমিন অ্যাপ্রুভড লোকাল দোকানদাররা এখানে লগইন করে নিজের ফোন ও অ্যাক্সেসরিজ লিস্ট করতে পারবেন।', 'Approved local shops can sign in here to list smartphones & mobile accessories.')}
+          <div class="security-notice-box">
+            🏪 <strong>${t('ভেরিফায়েড লোকাল স্টোর পোর্টাল:', 'Verified Partner Portal:')}</strong> ${t('শুধুমাত্র Admin অ্যাপ্রুভড দোকানদাররা নিজেদের স্টোর মোবাইল ও পাসওয়ার্ড দিয়ে ড্যাশবোর্ডে ঢুকতে পারবেন।', 'Only Admin-approved local stores can sign in to list products and manage orders.')}
           </div>
           <form onsubmit="gwSellerLogin(event)" autocomplete="off">
             <div class="form-group">
               <label>${t('স্টোর মোবাইল নম্বর (Login ID) *', 'Store Mobile Number *')}</label>
-              <input type="tel" id="gwSlPhone" required pattern="[0-9]{10}" maxlength="10" autocomplete="off" />
+              <div class="inp-icon-wrap">
+                <span class="inp-lead-ico">🏪</span>
+                <input type="tel" id="gwSlPhone" required pattern="[0-9]{10}" maxlength="10" autocomplete="off" placeholder="${t('রেজিস্টার্ড ১০ ডিজিট নম্বর', 'Registered 10-digit store mobile')}" />
+              </div>
             </div>
             <div class="form-group">
               <label>${t('স্টোর পাসওয়ার্ড *', 'Store Password *')}</label>
-              <div class="pw-wrap">
-                <input type="password" id="gwSlPw" required autocomplete="new-password" />
+              <div class="inp-icon-wrap has-eye">
+                <span class="inp-lead-ico">🔐</span>
+                <input type="password" id="gwSlPw" required autocomplete="new-password" placeholder="${t('স্টোরের পাসওয়ার্ড দিন', 'Enter store password')}" />
                 <button type="button" class="pw-eye" onclick="togglePw('gwSlPw')">👁️</button>
               </div>
             </div>
             <div class="forgot-link-row">
-              <button type="button" class="forgot-btn" onclick="openForgotModal('seller')">${t('স্টোর পাসওয়ার্ড ভুলে গেছেন?', 'Forgot Store Password?')}</button>
+              <button type="button" class="forgot-btn" onclick="openForgotModal('seller')">🔑 ${t('স্টোর পাসওয়ার্ড ভুলে গেছেন? (OTP ভেরিফিকেশন)', 'Forgot Store Password? (OTP Verified)')}</button>
             </div>
-            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">🏪 ${t('স্টোর ড্যাশবোর্ডে প্রবেশ করুন →', 'Open Store Dashboard →')}</button>
+            <button type="submit" class="btn-auth-cta petrol">🏪 ${t('স্টোর ড্যাশবোর্ডে প্রবেশ করুন', 'Open Store Dashboard')} <span>→</span></button>
           </form>
         `;
       }
@@ -2901,93 +3594,418 @@
       document.getElementById('gwAuthCard').innerHTML = tabs + formHtml;
     }
 
+    /* =====================================================================
+       SECURE MULTI-STEP OTP / EMAIL-VERIFIED PASSWORD RESET (ZERO UNAUTHORIZED RESET)
+       ===================================================================== */
     function openForgotModal(role = 'customer') {
-      forgotRole = role;
-      document.getElementById('fgHeadTitle').textContent = role === 'seller'
-        ? t('🔑 স্টোর পাসওয়ার্ড রিসেট', '🔑 Reset Store Password')
-        : t('🔑 কাস্টমার পাসওয়ার্ড রিসেট', '🔑 Reset Password');
-      document.getElementById('fgBody').innerHTML = `
-        <div class="auth-error" id="fgErr"></div>
-        <form onsubmit="handleForgotPasswordReset(event)" autocomplete="off">
-          <div class="form-group">
-            <label>${role === 'seller' ? t('রেজিস্টার্ড স্টোর মোবাইল নম্বর *', 'Registered Store Mobile *') : t('রেজিস্টার্ড মোবাইল বা ইমেইল *', 'Registered Mobile or Email *')}</label>
-            <input id="fgId" type="text" required autocomplete="off" />
-          </div>
-          <div class="form-group">
-            <label>${t('নতুন পাসওয়ার্ড (৬+ অক্ষর) *', 'New Password (6+ chars) *')}</label>
-            <div class="pw-wrap">
-              <input type="password" id="fgNewPw" required minlength="6" autocomplete="new-password" />
-              <button type="button" class="pw-eye" onclick="togglePw('fgNewPw')">👁️</button>
-            </div>
-          </div>
-          <div class="form-group">
-            <label>${t('নতুন পাসওয়ার্ড নিশ্চিত করুন *', 'Confirm New Password *')}</label>
-            <div class="pw-wrap">
-              <input type="password" id="fgConfPw" required minlength="6" autocomplete="new-password" />
-              <button type="button" class="pw-eye" onclick="togglePw('fgConfPw')">👁️</button>
-            </div>
-          </div>
-          <button type="submit" class="btn btn-terra btn-lg" style="width:100%; margin-top:4px;">${t('পাসওয়ার্ড আপডেট করুন', 'Set New Password')}</button>
-        </form>
-      `;
+      forgotFlow = {
+        role,
+        step: 'identify',
+        phone: '',
+        email: '',
+        maskedEmail: '',
+        accountName: '',
+        requestId: ''
+      };
+      renderForgotModal();
       openModal('forgotModal');
     }
 
-    function handleForgotPasswordReset(e) {
+    function renderForgotModal() {
+      const isSeller = forgotFlow.role === 'seller';
+      document.getElementById('fgHeadTitle').textContent = isSeller
+        ? t('🔐 ভেরিফায়েড স্টোর পাসওয়ার্ড রিকভারি', '🔐 Verified Store Password Recovery')
+        : t('🔐 ভেরিফায়েড কাস্টমার পাসওয়ার্ড রিকভারি', '🔐 Verified Password Recovery');
+
+      const box = document.getElementById('fgBody');
+
+      if (forgotFlow.step === 'identify') {
+        box.innerHTML = `
+          <div class="security-notice-box">
+            🛡️ <strong>${t('সিকিউরিটি সুরক্ষা:', 'Account Protection:')}</strong> ${t('শুধু মোবাইল নম্বর দিলেই পাসওয়ার্ড বদলানো যাবে না। প্রথমে আপনার অ্যাকাউন্ট যাচাই করে ইমেইল OTP অথবা Admin-ভেরিফায়েড WhatsApp OTP দিয়ে পাসওয়ার্ড রিসেট করতে হবে।', 'Passwords cannot be changed with just a phone number. You must verify via Registered Email OTP or Admin-issued WhatsApp OTP.')}
+          </div>
+          <div class="auth-error" id="fgErr"></div>
+          <form onsubmit="fgStep1Lookup(event)" autocomplete="off">
+            <div class="form-group">
+              <label>${isSeller ? t('রেজিস্টার্ড স্টোর মোবাইল নম্বর *', 'Registered Store Mobile (10 digits) *') : t('রেজিস্টার্ড মোবাইল নম্বর বা ইমেইল *', 'Registered Mobile or Email *')}</label>
+              <div class="inp-icon-wrap">
+                <span class="inp-lead-ico">${isSeller ? '🏪' : '📱'}</span>
+                <input id="fgLookupId" type="text" required autocomplete="off" placeholder="${isSeller ? '10-digit store mobile' : 'Mobile or email'}" />
+              </div>
+            </div>
+            <button type="submit" class="btn-auth-cta petrol">${t('অ্যাকাউন্ট যাচাই করুন', 'Find & Verify Account')} →</button>
+          </form>
+        `;
+      } else if (forgotFlow.step === 'choose_method') {
+        const hasEmail = !!(forgotFlow.email && forgotFlow.email.includes('@'));
+        const hasCloud = !!(getCloudConfig().url && getCloudConfig().anonKey);
+        box.innerHTML = `
+          <div class="security-notice-box">
+            ✓ <strong>${forgotFlow.accountName}</strong> (${forgotFlow.phone}) পাওয়া গেছে। ${t('পাসওয়ার্ড রিসেট করার জন্য একটি ভেরিফিকেশন মাধ্যম বেছে নিন:', 'Choose a secure verification method:')}
+          </div>
+          <div class="auth-error" id="fgErr"></div>
+
+          ${hasEmail && hasCloud ? `
+            <div class="otp-method-card" onclick="fgSendRealEmailOtp()">
+              <div style="font-size:24px;">📧</div>
+              <div style="flex:1;">
+                <div style="font-size:14px; font-weight:800; color:var(--text-main);">${t('রেজিস্টার্ড ইমেইলে ৬ ডিজিটের OTP পাঠান', 'Send 6-Digit OTP to Registered Email')}</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${t('ইমেইল:', 'Email:')} <strong>${forgotFlow.maskedEmail}</strong> — ${t('সরাসরি আপনার ইমেইল ইনবক্সে OTP যাবে।', 'Real OTP sent directly to your registered email via Supabase.')}</div>
+              </div>
+            </div>
+          ` : `
+            <div class="otp-method-card" style="opacity:0.65; cursor:not-allowed;">
+              <div style="font-size:24px;">📧</div>
+              <div style="flex:1;">
+                <div style="font-size:13.5px; font-weight:800;">${t('ইমেইল OTP (পাওয়া যাচ্ছে না)', 'Email OTP (Unavailable)')}</div>
+                <div style="font-size:11.5px; color:var(--text-muted);">${!hasEmail ? t('এই অ্যাকাউন্টে এখনো কোনো ইমেইল যুক্ত নেই। নিচের Admin-Verified WhatsApp OTP ব্যবহার করুন।', 'No registered email on this account. Use Admin-Verified WhatsApp OTP below.') : t('ক্লাউড (config.js) কানেক্ট করা নেই।', 'Cloud sync not configured.')}</div>
+              </div>
+            </div>
+          `}
+
+          <div class="otp-method-card" onclick="fgOpenAdminOtpRequest()">
+            <div style="font-size:24px;">💬</div>
+            <div style="flex:1;">
+              <div style="font-size:14px; font-weight:800; color:var(--text-main);">${t('Admin-ভেরিফায়েড WhatsApp OTP রিকোয়েস্ট', 'Admin-Verified WhatsApp OTP')}</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${t('পরিচয় যাচাই করে রিকোয়েস্ট পাঠান — MobiBazar Admin আপনার রেজিস্টার্ড WhatsApp নম্বরে ৬ ডিজিটের গোপন OTP পাঠিয়ে দেবেন।', 'Verify your identity & receive a one-time 6-digit OTP on your registered WhatsApp from MobiBazar Admin.')}</div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-outline btn-sm" style="width:100%; margin-top:6px;" onclick="forgotFlow.step='identify'; renderForgotModal()">← ${t('ফিরে যান', 'Back')}</button>
+        `;
+      } else if (forgotFlow.step === 'verify_email_otp') {
+        box.innerHTML = `
+          <div class="security-notice-box">
+            📧 <strong>${forgotFlow.maskedEmail}</strong> ইমেইলে একটি ৬ ডিজিটের OTP পাঠানো হয়েছে। ইনবক্স বা Spam ফোল্ডার চেক করে OTP ও নতুন পাসওয়ার্ড দিন।
+          </div>
+          <div class="auth-error" id="fgErr"></div>
+          <form onsubmit="fgVerifyEmailOtpAndReset(event)" autocomplete="off">
+            <div class="form-group">
+              <label>${t('ইমেইলে আসা ৬ ডিজিটের OTP কোড *', '6-Digit Email OTP Code *')}</label>
+              <input id="fgEmailOtp" class="otp-code-input" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code" placeholder="000000" />
+            </div>
+            <div class="form-group">
+              <label>${t('নতুন পাসওয়ার্ড (৬+ অক্ষর) *', 'New Password (6+ chars) *')}</label>
+              <div class="inp-icon-wrap has-eye">
+                <span class="inp-lead-ico">🔒</span>
+                <input type="password" id="fgNewPw" required minlength="6" autocomplete="new-password" oninput="updatePwStrength('fgNewPw','fgPwStr')" />
+                <button type="button" class="pw-eye" onclick="togglePw('fgNewPw')">👁️</button>
+              </div>
+              <div class="pw-strength-wrap" id="fgPwStr"></div>
+            </div>
+            <div class="form-group">
+              <label>${t('নতুন পাসওয়ার্ড নিশ্চিত করুন *', 'Confirm New Password *')}</label>
+              <div class="inp-icon-wrap has-eye">
+                <span class="inp-lead-ico">🛡️</span>
+                <input type="password" id="fgConfPw" required minlength="6" autocomplete="new-password" />
+                <button type="button" class="pw-eye" onclick="togglePw('fgConfPw')">👁️</button>
+              </div>
+            </div>
+            <button type="submit" class="btn-auth-cta terra">✓ ${t('OTP যাচাই ও পাসওয়ার্ড পরিবর্তন করুন', 'Verify OTP & Update Password')}</button>
+          </form>
+          <div style="display:flex; justify-content:space-between; margin-top:10px; gap:8px;">
+            <button type="button" class="btn btn-outline btn-xs" onclick="fgSendRealEmailOtp()">↻ ${t('আবার OTP পাঠান', 'Resend Email OTP')}</button>
+            <button type="button" class="btn btn-soft btn-xs" onclick="forgotFlow.step='choose_method'; renderForgotModal()">💬 ${t('WhatsApp OTP নিন', 'Use WhatsApp OTP')}</button>
+          </div>
+        `;
+      } else if (forgotFlow.step === 'request_admin_otp') {
+        box.innerHTML = `
+          <div class="security-notice-box">
+            🛡️ ${t('আপনিই যে এই অ্যাকাউন্টের আসল মালিক তা নিশ্চিত করতে নিচের নিরাপত্তা তথ্য দিন। রিকোয়েস্ট পাঠালে MobiBazar Admin আপনার রেজিস্টার্ড WhatsApp নম্বরে ৬ ডিজিটের ওয়ান-টাইম OTP পাঠিয়ে দেবেন।', 'Confirm your registered detail below to request a one-time 6-digit OTP on your registered WhatsApp number from Admin.')}
+          </div>
+          <div class="auth-error" id="fgErr"></div>
+          <form onsubmit="fgSubmitAdminOtpRequest(event)" autocomplete="off">
+            <div class="form-group">
+              <label>${isSeller ? t('দোকানের মালিকের নাম অথবা ডকুমেন্ট নম্বর *', 'Registered Owner Name or Govt Doc Number *') : t('রেজিস্টার্ড নাম অথবা ৬ ডিজিটের পিনকোড *', 'Registered Full Name or 6-Digit Pincode *')}</label>
+              <div class="inp-icon-wrap">
+                <span class="inp-lead-ico">🪪</span>
+                <input id="fgSecProof" type="text" required autocomplete="off" />
+              </div>
+            </div>
+            <button type="submit" class="btn-auth-cta petrol">📲 ${t('Admin-এর কাছে WhatsApp OTP রিকোয়েস্ট পাঠান', 'Request WhatsApp OTP from Admin')}</button>
+          </form>
+          <button type="button" class="btn btn-outline btn-xs" style="width:100%; margin-top:10px;" onclick="forgotFlow.step='verify_admin_otp'; renderForgotModal()">${t('আগে থেকেই Admin-এর দেওয়া OTP আছে? এখানে বসান →', 'Already have Admin OTP code? Enter it here →')}</button>
+        `;
+      } else if (forgotFlow.step === 'verify_admin_otp') {
+        box.innerHTML = `
+          <div class="security-notice-box">
+            💬 ${t('আপনার রেজিস্টার্ড WhatsApp নম্বরে Admin-এর পাঠানো ৬ ডিজিটের ওয়ান-টাইম OTP কোডটি নিচে দিন (১৫ মিনিট মেয়াদ, সর্বোচ্চ ৩ বার চেষ্টা)।', 'Enter the 6-digit one-time OTP sent by MobiBazar Admin to your registered WhatsApp (valid 15 mins, max 3 tries).')}
+          </div>
+          <div class="auth-error" id="fgErr"></div>
+          <form onsubmit="fgVerifyAdminOtpAndReset(event)" autocomplete="off">
+            <div class="form-group">
+              <label>${t('Admin প্রদত্ত ৬ ডিজিটের OTP কোড *', '6-Digit Admin OTP Code *')}</label>
+              <input id="fgAdmOtp" class="otp-code-input" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code" placeholder="000000" />
+            </div>
+            <div class="form-group">
+              <label>${t('নতুন পাসওয়ার্ড (৬+ অক্ষর) *', 'New Password (6+ chars) *')}</label>
+              <div class="inp-icon-wrap has-eye">
+                <span class="inp-lead-ico">🔒</span>
+                <input type="password" id="fgNewPw" required minlength="6" autocomplete="new-password" oninput="updatePwStrength('fgNewPw','fgPwStr')" />
+                <button type="button" class="pw-eye" onclick="togglePw('fgNewPw')">👁️</button>
+              </div>
+              <div class="pw-strength-wrap" id="fgPwStr"></div>
+            </div>
+            <div class="form-group">
+              <label>${t('নতুন পাসওয়ার্ড নিশ্চিত করুন *', 'Confirm New Password *')}</label>
+              <div class="inp-icon-wrap has-eye">
+                <span class="inp-lead-ico">🛡️</span>
+                <input type="password" id="fgConfPw" required minlength="6" autocomplete="new-password" />
+                <button type="button" class="pw-eye" onclick="togglePw('fgConfPw')">👁️</button>
+              </div>
+            </div>
+            <button type="submit" class="btn-auth-cta terra">✓ ${t('OTP যাচাই ও পাসওয়ার্ড পরিবর্তন করুন', 'Verify OTP & Update Password')}</button>
+          </form>
+        `;
+      }
+    }
+
+    async function fgStep1Lookup(e) {
       e.preventDefault();
-      const ident = document.getElementById('fgId').value.trim().toLowerCase();
+      await pullFromCloud(false);
+      const raw = document.getElementById('fgLookupId').value.trim().toLowerCase();
+      const ph = normPhone(raw);
+
+      if (forgotFlow.role === 'seller') {
+        const shop = state.shops.find(s => normPhone(s.phone) === ph);
+        const pend = state.partnerRequests.find(r => normPhone(r.phone) === ph);
+        const acc = shop || pend;
+        if (!acc) {
+          authFail(t('এই মোবাইল নম্বরে কোনো স্টোর অ্যাকাউন্ট পাওয়া যায়নি।', 'No store account found with this mobile.'), 'fgErr');
+          return;
+        }
+        forgotFlow.phone = normPhone(acc.phone);
+        forgotFlow.email = (acc.email || '').trim().toLowerCase();
+        forgotFlow.maskedEmail = maskEmailAddr(forgotFlow.email);
+        forgotFlow.accountName = acc.name || acc.shopName;
+      } else {
+        const user = state.users.find(u => normPhone(u.phone) === ph || (u.email && u.email.toLowerCase() === raw));
+        if (!user) {
+          authFail(t('এই মোবাইল বা ইমেইলে কোনো কাস্টমার অ্যাকাউন্ট পাওয়া যায়নি।', 'No customer account found.'), 'fgErr');
+          return;
+        }
+        forgotFlow.phone = normPhone(user.phone);
+        forgotFlow.email = (user.email || '').trim().toLowerCase();
+        forgotFlow.maskedEmail = maskEmailAddr(forgotFlow.email);
+        forgotFlow.accountName = user.name;
+      }
+      forgotFlow.step = 'choose_method';
+      renderForgotModal();
+    }
+
+    async function fgSendRealEmailOtp() {
+      const cfg = getCloudConfig();
+      if (!cfg.url || !cfg.anonKey || !forgotFlow.email) {
+        authFail(t('ইমেইল OTP পাঠানোর জন্য রেজিস্টার্ড ইমেইল ও ক্লাউড সিঙ্ক প্রয়োজন।', 'Registered email & cloud config required for Email OTP.'), 'fgErr');
+        return;
+      }
+      showToast(t('📧 আপনার ইমেইলে OTP পাঠানো হচ্ছে...', '📧 Sending OTP to your email...'));
+      try {
+        const res = await fetch(cfg.url.replace(/\/$/, '') + '/auth/v1/otp', {
+          method: 'POST',
+          headers: {
+            'apikey': cfg.anonKey,
+            'Authorization': 'Bearer ' + cfg.anonKey,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email: forgotFlow.email, create_user: true })
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          const detail = errData.msg || errData.error_description || `HTTP ${res.status}`;
+          authFail(t(`ইমেইল OTP পাঠানো যায়নি (${detail})। অনুগ্রহ করে নিচের Admin-Verified WhatsApp OTP ব্যবহার করুন।`, `Email OTP failed (${detail}). Please use Admin-Verified WhatsApp OTP instead.`), 'fgErr');
+          return;
+        }
+        forgotFlow.step = 'verify_email_otp';
+        renderForgotModal();
+        showToast(t(`✓ ${forgotFlow.maskedEmail}-এ OTP পাঠানো হয়েছে!`, `✓ OTP sent to ${forgotFlow.maskedEmail}!`));
+      } catch (err) {
+        authFail(t('নেটওয়ার্ক ত্রুটির কারণে ইমেইল OTP পাঠানো যায়নি।', 'Network error sending Email OTP.'), 'fgErr');
+      }
+    }
+
+    async function fgVerifyEmailOtpAndReset(e) {
+      e.preventDefault();
+      const otp = document.getElementById('fgEmailOtp').value.trim();
       const npw = document.getElementById('fgNewPw').value;
       if (npw !== document.getElementById('fgConfPw').value) {
         authFail(t('দুটি পাসওয়ার্ড মেলেনি।', 'Passwords do not match.'), 'fgErr');
         return;
       }
-      if (forgotRole === 'seller') {
-        const shop = state.shops.find(s => s.phone === ident);
-        const pend = state.partnerRequests.find(r => r.phone === ident);
-        if (!shop && !pend) {
-          authFail(t('এই মোবাইল নম্বরে কোনো স্টোর অ্যাকাউন্ট পাওয়া যায়নি।', 'No store found with this mobile number.'), 'fgErr');
+      const cfg = getCloudConfig();
+      try {
+        const res = await fetch(cfg.url.replace(/\/$/, '') + '/auth/v1/verify', {
+          method: 'POST',
+          headers: {
+            'apikey': cfg.anonKey,
+            'Authorization': 'Bearer ' + cfg.anonKey,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email: forgotFlow.email, token: otp, type: 'email' })
+        });
+        if (!res.ok) {
+          authFail(t('❌ ভুল বা মেয়াদোত্তীর্ণ ইমেইল OTP কোড! আপনার ইমেইলের আসল ৬ ডিজিটের কোডটি দিন।', '❌ Invalid or expired Email OTP code.'), 'fgErr');
           return;
         }
-        if (shop) shop.passwordHash = hashPassword(npw);
-        if (pend) pend.passwordHash = hashPassword(npw);
-        saveState();
+        await pullFromCloud(false);
+        applyVerifiedPasswordChange(forgotFlow.role, forgotFlow.phone, npw);
+        await saveState();
         closeModal('forgotModal');
-        showToast(t('✓ স্টোর পাসওয়ার্ড রিসেট হয়েছে! এখন লগইন করুন।', '✓ Store password updated!'));
-      } else {
-        const user = state.users.find(u => u.phone === ident || (u.email && u.email.toLowerCase() === ident));
-        if (!user) {
-          authFail(t('এই মোবাইল বা ইমেইলে কোনো কাস্টমার অ্যাকাউন্ট পাওয়া যায়নি।', 'No customer account found.'), 'fgErr');
-          return;
-        }
-        user.passwordHash = hashPassword(npw);
-        saveState();
-        closeModal('forgotModal');
-        showToast(t('✓ পাসওয়ার্ড রিসেট হয়েছে! এখন সাইন ইন করুন।', '✓ Password reset! Sign in now.'));
+        showToast(t('✓ ইমেইল OTP যাচাই সম্পন্ন ও পাসওয়ার্ড আপডেট হয়েছে!', '✓ Email OTP verified & password updated!'));
+      } catch (err) {
+        authFail(t('OTP যাচাই করা যায়নি, আবার চেষ্টা করুন।', 'Could not verify OTP. Try again.'), 'fgErr');
       }
     }
 
-    function gwCustomerSignIn(e) {
+    function fgOpenAdminOtpRequest() {
+      forgotFlow.step = 'request_admin_otp';
+      renderForgotModal();
+    }
+
+    async function fgSubmitAdminOtpRequest(e) {
       e.preventDefault();
-      const id = document.getElementById('gwSiId').value.trim().toLowerCase();
+      await pullFromCloud(false);
+      const proof = document.getElementById('fgSecProof').value.trim().toLowerCase();
+      let matched = false;
+      if (forgotFlow.role === 'seller') {
+        const acc = state.shops.find(s => normPhone(s.phone) === forgotFlow.phone) || state.partnerRequests.find(r => normPhone(r.phone) === forgotFlow.phone);
+        if (acc) {
+          const ownerMatch = acc.owner && acc.owner.trim().toLowerCase() === proof;
+          const docMatch = acc.docNum && acc.docNum.trim().toLowerCase() === proof;
+          const pinMatch = acc.pincode && acc.pincode.trim() === proof;
+          matched = ownerMatch || docMatch || pinMatch;
+        }
+      } else {
+        const u = state.users.find(x => normPhone(x.phone) === forgotFlow.phone);
+        if (u) {
+          const nameMatch = u.name && u.name.trim().toLowerCase() === proof;
+          const pinMatch = u.pincode && u.pincode.trim() === proof;
+          matched = nameMatch || pinMatch;
+        }
+      }
+
+      if (!matched) {
+        authFail(t('❌ পরিচয়ের তথ্য মেলেনি! সঠিক রেজিস্টার্ড নাম / ডকুমেন্ট নম্বর / পিনকোড দিন।', '❌ Security verification failed. Details do not match our records.'), 'fgErr');
+        return;
+      }
+
+      // Generate secure 6-digit OTP (NEVER shown to requester — visible ONLY in Admin Panel to send via WhatsApp!)
+      const arr = new Uint32Array(1);
+      window.crypto.getRandomValues(arr);
+      const otpCode = String(100000 + (arr[0] % 900000));
+
+      state.passwordResetRequests = (state.passwordResetRequests || []).filter(r => !(r.role === forgotFlow.role && normPhone(r.phone) === forgotFlow.phone));
+      const reqObj = {
+        id: 'rst-' + Date.now(),
+        role: forgotFlow.role,
+        phone: forgotFlow.phone,
+        accountName: forgotFlow.accountName,
+        otpCode,
+        otpHash: hashPassword('OTP::' + otpCode),
+        attempts: 0,
+        used: false,
+        createdAt: new Date().toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' }),
+        expiresAt: Date.now() + 15 * 60 * 1000
+      };
+      state.passwordResetRequests.unshift(reqObj);
+      await saveState();
+
+      forgotFlow.requestId = reqObj.id;
+      forgotFlow.step = 'verify_admin_otp';
+      renderForgotModal();
+      showToast(t('✓ Admin-এর কাছে OTP রিকোয়েস্ট পাঠানো হয়েছে! WhatsApp-এ কোড এলে নিচে বসান।', '✓ OTP request sent to Admin! Enter code once received on WhatsApp.'));
+    }
+
+    async function fgVerifyAdminOtpAndReset(e) {
+      e.preventDefault();
+      await pullFromCloud(false);
+      const otpIn = document.getElementById('fgAdmOtp').value.trim();
+      const npw = document.getElementById('fgNewPw').value;
+      if (npw !== document.getElementById('fgConfPw').value) {
+        authFail(t('দুটি পাসওয়ার্ড মেলেনি।', 'Passwords do not match.'), 'fgErr');
+        return;
+      }
+      const req = (state.passwordResetRequests || []).find(r => r.role === forgotFlow.role && normPhone(r.phone) === forgotFlow.phone && !r.used);
+      if (!req) {
+        authFail(t('কোনো সক্রিয় OTP রিকোয়েস্ট পাওয়া যায়নি। আগে OTP রিকোয়েস্ট পাঠান।', 'No active OTP request found. Request a new OTP first.'), 'fgErr');
+        return;
+      }
+      if (Date.now() > req.expiresAt) {
+        req.used = true;
+        await saveState();
+        authFail(t('OTP কোডের মেয়াদ শেষ হয়ে গেছে। নতুন করে রিকোয়েস্ট পাঠান।', 'OTP expired. Please request a new one.'), 'fgErr');
+        return;
+      }
+      if (req.attempts >= 3) {
+        req.used = true;
+        await saveState();
+        authFail(t('৩ বার ভুল OTP দেওয়ায় কোডটি লক হয়ে গেছে। নতুন রিকোয়েস্ট পাঠান।', 'OTP locked after 3 failed tries. Request a new code.'), 'fgErr');
+        return;
+      }
+      if (hashPassword('OTP::' + otpIn) !== req.otpHash) {
+        req.attempts = (req.attempts || 0) + 1;
+        await saveState();
+        authFail(t(`❌ ভুল OTP কোড! (বাকি চেষ্টা: ${Math.max(0, 3 - req.attempts)} বার)`, `❌ Wrong OTP! (${Math.max(0, 3 - req.attempts)} tries left)`), 'fgErr');
+        return;
+      }
+
+      req.used = true;
+      state.passwordResetRequests = state.passwordResetRequests.filter(r => r.id !== req.id);
+      applyVerifiedPasswordChange(forgotFlow.role, forgotFlow.phone, npw);
+      await saveState();
+      closeModal('forgotModal');
+      showToast(t('✓ OTP ভেরিফাই সফল ও নতুন পাসওয়ার্ড সেভ হয়েছে!', '✓ OTP verified & password changed!'));
+    }
+
+    function applyVerifiedPasswordChange(role, phone, newPassword) {
+      const h = hashPassword(newPassword);
+      if (role === 'seller') {
+        const shop = state.shops.find(s => normPhone(s.phone) === phone);
+        const pend = state.partnerRequests.find(r => normPhone(r.phone) === phone);
+        if (shop) shop.passwordHash = h;
+        if (pend) pend.passwordHash = h;
+      } else {
+        const u = state.users.find(x => normPhone(x.phone) === phone);
+        if (u) u.passwordHash = h;
+      }
+    }
+
+    async function gwCustomerSignIn(e) {
+      e.preventDefault();
+      await pullFromCloud(false);
+      const rawId = document.getElementById('gwSiId').value.trim().toLowerCase();
+      const phId = normPhone(rawId);
       const h = hashPassword(document.getElementById('gwSiPw').value);
-      const u = state.users.find(x => (x.phone === id || (x.email && x.email.toLowerCase() === id)) && x.passwordHash === h);
+      const u = state.users.find(x => (normPhone(x.phone) === phId || (x.email && x.email.toLowerCase() === rawId)) && x.passwordHash === h);
       if (!u) { authFail(t('ভুল মোবাইল/ইমেইল বা পাসওয়ার্ড।', 'Invalid mobile/email or password.'), 'gwErr'); return; }
       state.auth.currentUserId = u.id;
       state.auth.guestMode = false;
       if (u.pincode && state.zones[u.pincode]) state.pincode = u.pincode;
-      saveState();
+      await saveState();
       showToast(t(`স্বাগতম, ${u.name}!`, `Welcome back, ${u.name}!`));
       switchView('store');
     }
 
-    function gwCustomerSignUp(e) {
+    async function gwCustomerSignUp(e) {
       e.preventDefault();
+      await pullFromCloud(false);
       const name = document.getElementById('gwSuN').value.trim();
-      const phone = document.getElementById('gwSuP').value.trim();
+      const phone = normPhone(document.getElementById('gwSuP').value.trim());
       const pin = document.getElementById('gwSuPin').value.trim();
+      const email = document.getElementById('gwSuEmail').value.trim().toLowerCase();
+      const pw = document.getElementById('gwSuPw').value;
+      const pw2 = document.getElementById('gwSuPw2').value;
 
-      if (state.users.some(x => x.phone === phone)) {
-        authFail(t('এই মোবাইল নম্বর দিয়ে আগেই কাস্টমার অ্যাকাউন্ট খোলা আছে। অন্য নম্বর বা সাইন ইন ব্যবহার করুন।', 'This mobile number is already registered. Duplicate sign-up blocked.'), 'gwErr');
+      if (pw !== pw2) {
+        authFail(t('দুটি পাসওয়ার্ড মেলেনি।', 'Passwords do not match.'), 'gwErr');
+        return;
+      }
+      if (state.users.some(x => normPhone(x.phone) === phone)) {
+        authFail(t('এই মোবাইল নম্বর দিয়ে আগেই কাস্টমার অ্যাকাউন্ট খোলা আছে। সাইন ইন করুন।', 'This mobile number is already registered. Duplicate sign-up blocked.'), 'gwErr');
+        return;
+      }
+      if (email && state.users.some(x => (x.email || '').toLowerCase() === email)) {
+        authFail(t('এই ইমেইল দিয়ে আগেই একটি অ্যাকাউন্ট খোলা আছে।', 'This email is already registered.'), 'gwErr');
         return;
       }
       if (state.users.some(x => x.name.trim().toLowerCase() === name.toLowerCase() && x.pincode === pin)) {
@@ -2997,31 +4015,32 @@
 
       const u = {
         id: 'u' + Date.now(), name,
-        phone, email: '', address: '', pincode: pin, coins: 50,
-        passwordHash: hashPassword(document.getElementById('gwSuPw').value),
+        phone, email, address: '', pincode: pin, coins: 50,
+        passwordHash: hashPassword(pw),
         createdAt: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
       };
       state.users.unshift(u);
       state.auth.currentUserId = u.id;
       state.auth.guestMode = false;
       if (state.zones[pin]) state.pincode = pin;
-      saveState();
-      showToast(t(`স্বাগতম ${name}! অ্যাকাউন্ট তৈরি হয়েছে।`, `Welcome ${name}! Account created.`));
+      await saveState();
+      showToast(t(`স্বাগতম ${name}! আপনার নিরাপদ অ্যাকাউন্ট তৈরি হয়েছে।`, `Welcome ${name}! Account created.`));
       switchView('store');
     }
 
-    function gwSellerLogin(e) {
+    async function gwSellerLogin(e) {
       e.preventDefault();
-      const phone = document.getElementById('gwSlPhone').value.trim();
+      await pullFromCloud(false);
+      const phone = normPhone(document.getElementById('gwSlPhone').value.trim());
       const h = hashPassword(document.getElementById('gwSlPw').value);
 
-      const pending = state.partnerRequests.find(r => r.phone === phone);
+      const pending = state.partnerRequests.find(r => normPhone(r.phone) === phone);
       if (pending) {
         authFail(t(`⏳ "${pending.shopName}"-এর আবেদন এখনো Admin অ্যাপ্রুভালের অপেক্ষায় আছে। অ্যাপ্রুভ হলেই লগইন করতে পারবেন।`, `⏳ "${pending.shopName}" is awaiting Admin approval.`), 'gwErr');
         return;
       }
 
-      const shop = state.shops.find(s => s.phone === phone && s.passwordHash === h);
+      const shop = state.shops.find(s => normPhone(s.phone) === phone && s.passwordHash === h);
       if (!shop) {
         authFail(t('ভুল স্টোর মোবাইল নম্বর বা পাসওয়ার্ড। আগে স্টোর রেজিস্ট্রেশন ও Admin অ্যাপ্রুভাল সম্পন্ন করুন।', 'Invalid store mobile or password.'), 'gwErr');
         return;
@@ -3032,157 +4051,229 @@
       }
 
       state.auth.currentShopId = shop.id;
-      saveState();
+      await saveState();
       sellerTab = 'overview';
       showToast(t(`🏪 স্বাগতম, ${shop.name}!`, `🏪 Welcome, ${shop.name}!`));
       switchView('seller');
     }
 
     /* =====================================================================
-       VIEW 2: DEDICATED STORE REGISTRATION (STORE PHOTO + GOVT DOC + GPS + ANTI-DUPLICATE)
+       VIEW 2: UPGRADED VERIFIED STORE REGISTRATION STUDIO (PROGRESS TRACKER + EMAIL + DOCS + GPS)
        ===================================================================== */
     let storeRegDraft = {
-      shopPhoto: null,   // { name, dataUrl }
-      govtDoc: null,     // { name, dataUrl }
-      gps: null          // { lat, lng, accuracy, capturedAt }
+      shopPhoto: null,
+      govtDoc: null,
+      gps: null,
+      fields: { shop: '', owner: '', phone: '', email: '', pin: '', area: '', docType: 'Trade License', docNum: '', focus: 'Smartphones & Accessories' }
     };
-    let regUploadTarget = 'shop'; // 'shop' | 'doc'
+    let regUploadTarget = 'shop';
+
+    function syncStoreRegFieldsFromDom() {
+      const f = storeRegDraft.fields;
+      const g = (id) => { const el = document.getElementById(id); return el ? el.value : null; };
+      if (g('srShop') !== null) f.shop = g('srShop');
+      if (g('srOwner') !== null) f.owner = g('srOwner');
+      if (g('srPhone') !== null) f.phone = g('srPhone');
+      if (g('srEmail') !== null) f.email = g('srEmail');
+      if (g('srPin') !== null) f.pin = g('srPin');
+      if (g('srArea') !== null) f.area = g('srArea');
+      if (g('srDocType') !== null) f.docType = g('srDocType');
+      if (g('srDocNum') !== null) f.docNum = g('srDocNum');
+      if (g('srFocus') !== null) f.focus = g('srFocus');
+      updateRegChecklistLive();
+    }
+
+    function updateRegChecklistLive() {
+      const f = storeRegDraft.fields;
+      const c1 = !!(f.shop.trim() && f.owner.trim() && /^\d{10}$/.test(normPhone(f.phone)) && f.email.includes('@') && /^\d{6}$/.test(f.pin.trim()) && f.area.trim());
+      const c2 = !!(f.docNum.trim() && storeRegDraft.govtDoc && storeRegDraft.govtDoc.dataUrl);
+      const c3 = !!(storeRegDraft.shopPhoto && storeRegDraft.shopPhoto.dataUrl);
+      const c4 = !!(storeRegDraft.gps && typeof storeRegDraft.gps.lat === 'number');
+      const pct = [c1, c2, c3, c4].filter(Boolean).length * 25;
+
+      const fill = document.getElementById('regProgFill');
+      const pctLbl = document.getElementById('regProgPct');
+      if (fill) fill.style.width = pct + '%';
+      if (pctLbl) pctLbl.textContent = pct + '%';
+      const setItem = (id, ok) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('done', ok);
+      };
+      setItem('rchk1', c1); setItem('rchk2', c2); setItem('rchk3', c3); setItem('rchk4', c4);
+    }
 
     function renderStoreRegisterPage() {
       document.getElementById('regBackBtn').textContent = t('← সাইন ইন পেজ', '← Back to Sign In');
       document.getElementById('regAlreadyBtn').textContent = t('🏪 স্টোর লগইন', '🏪 Store Login');
       document.getElementById('regLangBtn').textContent = state.lang === 'bn' ? 'EN' : 'বাং';
 
+      const f = storeRegDraft.fields;
       const gpsBoxHtml = storeRegDraft.gps
         ? `<div class="gps-verify-box verified">
              <div>
                <div style="font-size:13.5px; font-weight:800; color:var(--sage-700);">✓ ${t('লাইভ লোকেশন ভেরিফায়েড হয়েছে', 'Live Location Verified')}</div>
                <div style="font-size:11.5px; color:var(--text-body);">Lat: ${storeRegDraft.gps.lat.toFixed(5)}, Lng: ${storeRegDraft.gps.lng.toFixed(5)} (±${Math.round(storeRegDraft.gps.accuracy)}m)</div>
              </div>
-             <button type="button" class="btn btn-outline btn-xs" onclick="requestStoreGPS()">↻ ${t('রিফ্রেশ', 'Refresh')}</button>
+             <button type="button" class="btn btn-outline btn-xs" onclick="syncStoreRegFieldsFromDom(); requestStoreGPS()">↻ ${t('রিফ্রেশ', 'Refresh')}</button>
            </div>`
         : `<div class="gps-verify-box">
              <div>
                <div style="font-size:13.5px; font-weight:800;">📍 ${t('দোকানের লাইভ লোকেশন পারমিশন (আবশ্যক) *', 'Live Store Location Permission (Required) *')}</div>
                <div style="font-size:11.5px; color:var(--text-muted);">${t('ভুয়া বা দূরবর্তী রেজিস্ট্রেশন আটকাতে দোকানে থেকে লোকেশন অনুমতি দিন।', 'Allow browser GPS location at your shop so unverified remote sign-ups are blocked.')}</div>
              </div>
-             <button type="button" class="btn btn-primary btn-sm" onclick="requestStoreGPS()">📍 ${t('লোকেশন অনুমতি দিন', 'Allow Location')}</button>
+             <button type="button" class="btn btn-primary btn-sm" onclick="syncStoreRegFieldsFromDom(); requestStoreGPS()">📍 ${t('লোকেশন অনুমতি দিন', 'Allow Location')}</button>
            </div>`;
 
       document.getElementById('storeRegisterBody').innerHTML = `
         <div class="reg-hero">
-          <span class="tag tag-terra">🏪 MobiBazar Verified Store Onboarding</span>
-          <h1>${t('যাচাইকৃত লোকাল স্টোর রেজিস্ট্রেশন — ছবি, সরকারি ডকুমেন্ট ও লোকেশনসহ', 'Verified Local Store Sign-Up with Shop Photo, Govt ID & GPS')}</h1>
-          <p>${t('প্রতিটি দোকান যাচাইয়ের জন্য দোকানের ছবি, সরকারি ডকুমেন্ট (Trade License / GST / Aadhaar / PAN) এবং লাইভ লোকেশন বাধ্যতামূলক—একই তথ্য দিয়ে একাধিক সাইনআপ সম্ভব নয়।', 'Shop photo, government document & live location are required, and duplicate store/ID sign-ups are strictly prevented.')}</p>
+          <span class="tag tag-terra">🏪 MobiBazar Verified Partner Program</span>
+          <h1>${t('যাচাইকৃত লোকাল স্টোর রেজিস্ট্রেশন স্টুডিও', 'Verified Local Store Onboarding Studio')}</h1>
+          <p>${t('দোকানের ছবি, সরকারি ডকুমেন্ট, ইমেইল OTP সুরক্ষা ও লাইভ GPS লোকেশনসহ রেজিস্ট্রেশন করুন—Admin অ্যাপ্রুভ করলেই আপনার স্টোর লাইভ হবে।', 'Complete your shop profile with photo, govt ID, recovery email & live GPS — go live once verified by Admin.')}</p>
         </div>
 
-        <div class="surface-card">
-          <h3 style="font-size:17px; font-weight:800; margin-bottom:4px;">📝 ${t('লোকাল স্টোর রেজিস্ট্রেশন ফর্ম', 'Local Store Registration Form')}</h3>
-          <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">${t('সব তথ্য নির্ভুলভাবে দিন — Admin অ্যাপ্রুভ করলেই আপনার স্টোর লাইভ হবে।', 'Fill all details carefully — your store goes live once Admin approves.')}</p>
-          <div class="auth-error" id="srErr"></div>
-          <div id="srSuccess"></div>
+        <div class="reg-split-grid">
+          <div class="surface-card" style="padding:22px;">
+            <div class="auth-error" id="srErr"></div>
+            <div id="srSuccess"></div>
 
-          <form onsubmit="submitDedicatedStoreSignUp(event)" autocomplete="off" class="form-grid" id="srForm">
-            <div class="form-group">
-              <label>${t('দোকানের নাম *', 'Shop Name *')}</label>
-              <input id="srShop" type="text" required autocomplete="off" />
-            </div>
-            <div class="form-group">
-              <label>${t('মালিকের নাম *', 'Owner Name *')}</label>
-              <input id="srOwner" type="text" required autocomplete="off" />
-            </div>
-            <div class="form-group">
-              <label>${t('মোবাইল / WhatsApp (লগইন আইডি) *', 'Mobile / WhatsApp (Login ID) *')}</label>
-              <input type="tel" id="srPhone" required pattern="[0-9]{10}" maxlength="10" autocomplete="off" />
-            </div>
-            <div class="form-group">
-              <label>${t('পিনকোড *', 'Pincode *')}</label>
-              <input type="text" id="srPin" required pattern="[0-9]{6}" maxlength="6" autocomplete="off" />
-            </div>
-            <div class="form-group full">
-              <label>${t('দোকানের ঠিকানা / বাজার *', 'Shop Address / Market *')}</label>
-              <input id="srArea" type="text" required autocomplete="off" />
-            </div>
-            <div class="form-group">
-              <label>${t('সরকারি ডকুমেন্টের ধরন *', 'Government Document Type *')}</label>
-              <select id="srDocType">
-                <option value="Trade License">${t('ট্রেড লাইসেন্স (Trade License)', 'Trade License')}</option>
-                <option value="GST Certificate">${t('GST সার্টিফিকেট', 'GST Certificate')}</option>
-                <option value="Aadhaar / Voter ID">${t('আধার / ভোটার কার্ড', 'Aadhaar / Voter ID')}</option>
-                <option value="PAN Card">${t('PAN কার্ড', 'PAN Card')}</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>${t('ডকুমেন্ট নম্বর / লাইসেন্স নম্বর *', 'Document / License Number *')}</label>
-              <input id="srDocNum" type="text" required autocomplete="off" />
-            </div>
-            <div class="form-group">
-              <label>${t('মূল পণ্যের ধরন', 'Store Category')}</label>
-              <select id="srFocus">
-                <option value="Smartphones & Accessories">${t('স্মার্টফোন ও অ্যাক্সেসরিজ', 'Smartphones & Accessories')}</option>
-                <option value="Mobile Accessories Only">${t('শুধুমাত্র মোবাইল অ্যাক্সেসরিজ', 'Mobile Accessories Only')}</option>
-                <option value="Smartphones & Gadgets">${t('স্মার্টফোন ও গ্যাজেট', 'Smartphones & Gadgets')}</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>${t('স্টোর লগইন পাসওয়ার্ড (৬+ অক্ষর) *', 'Create Store Password (6+ chars) *')}</label>
-              <div class="pw-wrap">
-                <input type="password" id="srPw" required minlength="6" autocomplete="new-password" />
-                <button type="button" class="pw-eye" onclick="togglePw('srPw')">👁️</button>
+            <form onsubmit="submitDedicatedStoreSignUp(event)" autocomplete="off" class="form-grid" id="srForm">
+              <div class="form-group full" style="margin:0;">
+                <div class="reg-step-heading" style="margin-top:0;"><span class="reg-step-num">1</span> ${t('দোকান ও মালিকের তথ্য', 'Store & Owner Details')}</div>
               </div>
-            </div>
+              <div class="form-group">
+                <label>${t('দোকানের নাম *', 'Shop Name *')}</label>
+                <div class="inp-icon-wrap"><span class="inp-lead-ico">🏪</span><input id="srShop" type="text" required autocomplete="off" value="${f.shop}" oninput="syncStoreRegFieldsFromDom()" /></div>
+              </div>
+              <div class="form-group">
+                <label>${t('মালিকের নাম *', 'Owner Name *')}</label>
+                <div class="inp-icon-wrap"><span class="inp-lead-ico">👤</span><input id="srOwner" type="text" required autocomplete="off" value="${f.owner}" oninput="syncStoreRegFieldsFromDom()" /></div>
+              </div>
+              <div class="form-group">
+                <label>${t('মোবাইল / WhatsApp (Login ID) *', 'Mobile / WhatsApp (Login ID) *')}</label>
+                <div class="inp-icon-wrap"><span class="inp-lead-ico">📞</span><input type="tel" id="srPhone" required pattern="[0-9]{10}" maxlength="10" autocomplete="off" value="${f.phone}" oninput="syncStoreRegFieldsFromDom()" /></div>
+              </div>
+              <div class="form-group">
+                <label>${t('ইমেইল অ্যাড্রেস (OTP রিকভারি) *', 'Email Address (OTP Recovery) *')}</label>
+                <div class="inp-icon-wrap"><span class="inp-lead-ico">✉️</span><input type="email" id="srEmail" required autocomplete="off" value="${f.email}" oninput="syncStoreRegFieldsFromDom()" placeholder="shop@gmail.com" /></div>
+              </div>
+              <div class="form-group">
+                <label>${t('পিনকোড *', 'Pincode *')}</label>
+                <div class="inp-icon-wrap"><span class="inp-lead-ico">📍</span><input type="text" id="srPin" required pattern="[0-9]{6}" maxlength="6" autocomplete="off" value="${f.pin}" oninput="syncStoreRegFieldsFromDom()" /></div>
+              </div>
+              <div class="form-group">
+                <label>${t('মূল পণ্যের ধরন', 'Store Category')}</label>
+                <select id="srFocus" onchange="syncStoreRegFieldsFromDom()">
+                  <option value="Smartphones & Accessories" ${f.focus==='Smartphones & Accessories'?'selected':''}>${t('স্মার্টফোন ও অ্যাক্সেসরিজ', 'Smartphones & Accessories')}</option>
+                  <option value="Mobile Accessories Only" ${f.focus==='Mobile Accessories Only'?'selected':''}>${t('শুধুমাত্র মোবাইল অ্যাক্সেসরিজ', 'Mobile Accessories Only')}</option>
+                  <option value="Smartphones & Gadgets" ${f.focus==='Smartphones & Gadgets'?'selected':''}>${t('স্মার্টফোন ও গ্যাজেট', 'Smartphones & Gadgets')}</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>${t('দোকানের সম্পূর্ণ ঠিকানা / বাজার *', 'Shop Address / Market *')}</label>
+                <div class="inp-icon-wrap"><span class="inp-lead-ico">🗺️</span><input id="srArea" type="text" required autocomplete="off" value="${f.area}" oninput="syncStoreRegFieldsFromDom()" /></div>
+              </div>
 
-            <!-- Store Photo & Govt Document Upload Slots -->
-            <div class="form-group full" style="margin:0;">
-              <input type="file" id="regFileInput" accept="image/*,.pdf" style="display:none;" onchange="handleRegFileSelected(event)" />
-              <div class="upload-duo-grid">
-                <div class="doc-upload-box ${storeRegDraft.shopPhoto ? 'has-file' : ''}" onclick="pickRegFile('shop')">
-                  ${storeRegDraft.shopPhoto ? `<span class="doc-done-pill">✓ Uploaded</span>` : ''}
-                  ${storeRegDraft.shopPhoto
-                    ? `<img src="${storeRegDraft.shopPhoto.dataUrl}" alt="Shop Photo" />
-                       <div style="font-size:11.5px; font-weight:800;">🏪 ${t('দোকানের ছবি যুক্ত হয়েছে', 'Shop Photo Attached')}</div>
-                       <div style="font-size:10.5px; color:var(--text-muted);">${storeRegDraft.shopPhoto.name}</div>`
-                    : `<div style="font-size:24px; margin-bottom:4px;">🏪</div>
-                       <div style="font-size:13px; font-weight:800;">${t('দোকানের ফটো আপলোড করুন *', 'Upload Store Photo *')}</div>
-                       <div style="font-size:11px; color:var(--text-muted);">${t('দোকানের সামনের স্পষ্ট ছবি (JPG/PNG)', 'Clear front view of shop')}</div>`}
+              <div class="form-group full" style="margin:0;">
+                <div class="reg-step-heading"><span class="reg-step-num">2</span> ${t('নিরাপদ লগইন পাসওয়ার্ড', 'Secure Store Password')}</div>
+              </div>
+              <div class="form-group">
+                <label>${t('স্টোর লগইন পাসওয়ার্ড (৬+ অক্ষর) *', 'Store Password *')}</label>
+                <div class="inp-icon-wrap has-eye">
+                  <span class="inp-lead-ico">🔒</span>
+                  <input type="password" id="srPw" required minlength="6" autocomplete="new-password" oninput="updatePwStrength('srPw','srPwStr')" />
+                  <button type="button" class="pw-eye" onclick="togglePw('srPw')">👁️</button>
                 </div>
-
-                <div class="doc-upload-box ${storeRegDraft.govtDoc ? 'has-file' : ''}" onclick="pickRegFile('doc')">
-                  ${storeRegDraft.govtDoc ? `<span class="doc-done-pill">✓ Uploaded</span>` : ''}
-                  ${storeRegDraft.govtDoc
-                    ? (storeRegDraft.govtDoc.dataUrl.startsWith('data:image')
-                        ? `<img src="${storeRegDraft.govtDoc.dataUrl}" alt="Govt Doc" />`
-                        : `<div style="font-size:26px; margin-bottom:4px;">📄</div>`)
-                      + `<div style="font-size:11.5px; font-weight:800;">🪪 ${t('সরকারি ডকুমেন্ট যুক্ত হয়েছে', 'Govt Document Attached')}</div>
-                         <div style="font-size:10.5px; color:var(--text-muted);">${storeRegDraft.govtDoc.name}</div>`
-                    : `<div style="font-size:24px; margin-bottom:4px;">🪪</div>
-                       <div style="font-size:13px; font-weight:800;">${t('সরকারি ডকুমেন্ট আপলোড করুন *', 'Upload Govt Document *')}</div>
-                       <div style="font-size:11px; color:var(--text-muted);">${t('Trade License / GST / Aadhaar / PAN', 'Shop license or Govt ID proof')}</div>`}
+                <div class="pw-strength-wrap" id="srPwStr"></div>
+              </div>
+              <div class="form-group">
+                <label>${t('পাসওয়ার্ড নিশ্চিত করুন *', 'Confirm Password *')}</label>
+                <div class="inp-icon-wrap has-eye">
+                  <span class="inp-lead-ico">🛡️</span>
+                  <input type="password" id="srPw2" required minlength="6" autocomplete="new-password" />
+                  <button type="button" class="pw-eye" onclick="togglePw('srPw2')">👁️</button>
                 </div>
               </div>
-            </div>
 
-            <!-- Mandatory Live GPS Location Box -->
-            <div class="form-group full" style="margin:0;">
-              ${gpsBoxHtml}
-            </div>
+              <div class="form-group full" style="margin:0;">
+                <div class="reg-step-heading"><span class="reg-step-num">3</span> ${t('সরকারি ডকুমেন্ট, দোকানের ছবি ও লাইভ GPS', 'Govt Document, Store Photo & Live GPS')}</div>
+              </div>
+              <div class="form-group">
+                <label>${t('সরকারি ডকুমেন্টের ধরন *', 'Government Document Type *')}</label>
+                <select id="srDocType" onchange="syncStoreRegFieldsFromDom()">
+                  <option value="Trade License" ${f.docType==='Trade License'?'selected':''}>${t('ট্রেড লাইসেন্স (Trade License)', 'Trade License')}</option>
+                  <option value="GST Certificate" ${f.docType==='GST Certificate'?'selected':''}>${t('GST সার্টিফিকেট', 'GST Certificate')}</option>
+                  <option value="Aadhaar / Voter ID" ${f.docType==='Aadhaar / Voter ID'?'selected':''}>${t('আধার / ভোটার কার্ড', 'Aadhaar / Voter ID')}</option>
+                  <option value="PAN Card" ${f.docType==='PAN Card'?'selected':''}>${t('PAN কার্ড', 'PAN Card')}</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>${t('ডকুমেন্ট / লাইসেন্স নম্বর *', 'Document / License Number *')}</label>
+                <div class="inp-icon-wrap"><span class="inp-lead-ico">🪪</span><input id="srDocNum" type="text" required autocomplete="off" value="${f.docNum}" oninput="syncStoreRegFieldsFromDom()" /></div>
+              </div>
 
-            <div class="form-group full" style="margin-top:4px;">
-              <button type="submit" class="btn btn-terra btn-lg" style="width:100%;">🚀 ${t('ভেরিফায়েড স্টোর রিকোয়েস্ট পাঠান', 'Submit Verified Store Request')}</button>
-            </div>
-          </form>
-        </div>
+              <div class="form-group full" style="margin:0;">
+                <input type="file" id="regFileInput" accept="image/*,.pdf" style="display:none;" onchange="handleRegFileSelected(event)" />
+                <div class="upload-duo-grid">
+                  <div class="doc-upload-box ${storeRegDraft.shopPhoto ? 'has-file' : ''}" onclick="syncStoreRegFieldsFromDom(); pickRegFile('shop')">
+                    ${storeRegDraft.shopPhoto ? `<span class="doc-done-pill">✓ Uploaded</span>` : ''}
+                    ${storeRegDraft.shopPhoto
+                      ? `<img src="${storeRegDraft.shopPhoto.dataUrl}" alt="Shop Photo" />
+                         <div style="font-size:11.5px; font-weight:800;">🏪 ${t('দোকানের ছবি যুক্ত হয়েছে', 'Shop Photo Attached')}</div>
+                         <div style="font-size:10.5px; color:var(--text-muted);">${storeRegDraft.shopPhoto.name}</div>`
+                      : `<div style="font-size:24px; margin-bottom:4px;">🏪</div>
+                         <div style="font-size:13px; font-weight:800;">${t('দোকানের ফটো আপলোড করুন *', 'Upload Store Photo *')}</div>
+                         <div style="font-size:11px; color:var(--text-muted);">${t('দোকানের সামনের স্পষ্ট ছবি (JPG/PNG)', 'Clear front view of shop')}</div>`}
+                  </div>
 
-        <!-- Check Store Approval Status -->
-        <div class="surface-card">
-          <h3 style="font-size:15.5px; font-weight:800; margin-bottom:6px;">🔍 ${t('আগে আবেদন করেছেন? স্ট্যাটাস চেক করুন', 'Already Applied? Check Approval Status')}</h3>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input id="chkShopPhone" type="tel" maxlength="10" autocomplete="off" style="flex:1; min-width:200px; padding:10px 13px; border:1.5px solid var(--border-md); border-radius:12px; background:var(--bg-surface); color:var(--text-main); font-weight:700;" />
-            <button class="btn btn-primary btn-sm" onclick="checkStoreApprovalStatus()">${t('স্ট্যাটাস দেখুন', 'Check Status')}</button>
+                  <div class="doc-upload-box ${storeRegDraft.govtDoc ? 'has-file' : ''}" onclick="syncStoreRegFieldsFromDom(); pickRegFile('doc')">
+                    ${storeRegDraft.govtDoc ? `<span class="doc-done-pill">✓ Uploaded</span>` : ''}
+                    ${storeRegDraft.govtDoc
+                      ? (storeRegDraft.govtDoc.dataUrl.startsWith('data:image')
+                          ? `<img src="${storeRegDraft.govtDoc.dataUrl}" alt="Govt Doc" />`
+                          : `<div style="font-size:26px; margin-bottom:4px;">📄</div>`)
+                        + `<div style="font-size:11.5px; font-weight:800;">🪪 ${t('সরকারি ডকুমেন্ট যুক্ত হয়েছে', 'Govt Document Attached')}</div>
+                           <div style="font-size:10.5px; color:var(--text-muted);">${storeRegDraft.govtDoc.name}</div>`
+                      : `<div style="font-size:24px; margin-bottom:4px;">🪪</div>
+                         <div style="font-size:13px; font-weight:800;">${t('সরকারি ডকুমেন্ট আপলোড করুন *', 'Upload Govt Document *')}</div>
+                         <div style="font-size:11px; color:var(--text-muted);">${t('Trade License / GST / Aadhaar / PAN', 'Shop license or Govt ID proof')}</div>`}
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group full" style="margin:0;">${gpsBoxHtml}</div>
+
+              <div class="form-group full" style="margin-top:4px;">
+                <button type="submit" class="btn-auth-cta terra">🚀 ${t('ভেরিফায়েড স্টোর রিকোয়েস্ট পাঠান', 'Submit Verified Store Request')} →</button>
+              </div>
+            </form>
           </div>
-          <div id="chkShopStatusOut"></div>
+
+          <!-- Sticky Live Verification Checklist + Approval Checker -->
+          <div>
+            <div class="reg-checklist-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:14.5px;">📋 ${t('রেজিস্ট্রেশন চেকলিস্ট', 'Verification Progress')}</strong>
+                <span class="tag tag-petrol" id="regProgPct">0%</span>
+              </div>
+              <div class="reg-prog-bar-bg"><div class="reg-prog-bar-fill" id="regProgFill" style="width:0%;"></div></div>
+              <div class="reg-check-item" id="rchk1"><span class="reg-chk-dot">✓</span><span>${t('দোকানের নাম, মোবাইল ও ইমেইল', 'Shop info, mobile & recovery email')}</span></div>
+              <div class="reg-check-item" id="rchk2"><span class="reg-chk-dot">✓</span><span>${t('সরকারি ডকুমেন্ট ও নম্বর', 'Govt document & license number')}</span></div>
+              <div class="reg-check-item" id="rchk3"><span class="reg-chk-dot">✓</span><span>${t('দোকানের সামনের স্পষ্ট ফটো', 'Clear front shop photograph')}</span></div>
+              <div class="reg-check-item" id="rchk4"><span class="reg-chk-dot">✓</span><span>${t('লাইভ GPS লোকেশন অনুমতি', 'Live GPS location verified')}</span></div>
+            </div>
+
+            <div class="surface-card" style="margin-top:14px;">
+              <h3 style="font-size:14.5px; font-weight:800; margin-bottom:8px;">🔍 ${t('আগে আবেদন করেছেন? স্ট্যাটাস দেখুন', 'Check Approval Status')}</h3>
+              <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                <input id="chkShopPhone" type="tel" maxlength="10" autocomplete="off" placeholder="10-digit mobile" style="flex:1; min-width:140px; padding:10px 12px; border:1.5px solid var(--border-md); border-radius:12px; background:var(--bg-surface); color:var(--text-main); font-weight:700;" />
+                <button class="btn btn-primary btn-sm" onclick="checkStoreApprovalStatus()">${t('চেক করুন', 'Check')}</button>
+              </div>
+              <div id="chkShopStatusOut"></div>
+            </div>
+          </div>
         </div>
       `;
+      updateRegChecklistLive();
     }
 
     function pickRegFile(target) {
@@ -3191,22 +4282,23 @@
       if (inp) { inp.value = ''; inp.click(); }
     }
 
-    function handleRegFileSelected(e) {
+    async function handleRegFileSelected(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      if (file.size > 3 * 1024 * 1024) {
-        authFail(t('ফাইলের সাইজ ৩ MB-এর কম হতে হবে।', 'File size must be under 3 MB.'), 'srErr');
+      if (file.size > 8 * 1024 * 1024) {
+        authFail(t('ফাইলের সাইজ ৮ MB-এর কম হতে হবে।', 'File size must be under 8 MB.'), 'srErr');
         return;
       }
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        const obj = { name: file.name, dataUrl: ev.target.result };
+      try {
+        const compressed = await compressImageFile(file, 760, 0.68);
+        const obj = { name: file.name, dataUrl: compressed };
         if (regUploadTarget === 'shop') storeRegDraft.shopPhoto = obj;
         else storeRegDraft.govtDoc = obj;
         renderStoreRegisterPage();
-        showToast(t('✓ ফাইল যুক্ত হয়েছে', '✓ File attached'));
-      };
-      reader.readAsDataURL(file);
+        showToast(t('✓ ফাইল অপটিমাইজ হয়ে যুক্ত হয়েছে', '✓ File compressed & attached'));
+      } catch (err) {
+        authFail(t('ফাইল পড়া যায়নি, অন্য ছবি দিন।', 'Could not read file.'), 'srErr');
+      }
     }
 
     function requestStoreGPS() {
@@ -3236,19 +4328,25 @@
       );
     }
 
-    function submitDedicatedStoreSignUp(e) {
+    async function submitDedicatedStoreSignUp(e) {
       e.preventDefault();
+      await pullFromCloud(false);
       const shopName = document.getElementById('srShop').value.trim();
       const owner    = document.getElementById('srOwner').value.trim();
-      const phone    = document.getElementById('srPhone').value.trim();
+      const phone    = normPhone(document.getElementById('srPhone').value.trim());
+      const email    = document.getElementById('srEmail').value.trim().toLowerCase();
       const pin      = document.getElementById('srPin').value.trim();
       const area     = document.getElementById('srArea').value.trim();
       const docType  = document.getElementById('srDocType').value;
       const docNum   = document.getElementById('srDocNum').value.trim().toUpperCase();
       const focus    = document.getElementById('srFocus').value;
       const pw       = document.getElementById('srPw').value;
+      const pw2      = document.getElementById('srPw2').value;
 
-      // 1. Check Shop Photo & Govt Document
+      if (pw !== pw2) {
+        authFail(t('দুটি পাসওয়ার্ড মেলেনি।', 'Passwords do not match.'), 'srErr');
+        return;
+      }
       if (!storeRegDraft.shopPhoto || !storeRegDraft.shopPhoto.dataUrl) {
         authFail(t('দোকানের ছবি আপলোড করা বাধ্যতামূলক।', 'Please upload a photo of your shop.'), 'srErr');
         return;
@@ -3257,31 +4355,32 @@
         authFail(t('সরকারি ডকুমেন্ট (Trade License / GST / Aadhaar / PAN) আপলোড করা বাধ্যতামূলক।', 'Please upload a government document.'), 'srErr');
         return;
       }
-
-      // 2. Check Live GPS Location Permission
       if (!storeRegDraft.gps || typeof storeRegDraft.gps.lat !== 'number') {
         authFail(t('আগে "লোকেশন অনুমতি দিন" বাটনে ক্লিক করে আপনার লাইভ লোকেশন ভেরিফাই করুন।', 'Please allow live GPS location permission before submitting.'), 'srErr');
         return;
       }
 
-      // 3. Strict Anti-Duplicate Check across approved shops & pending requests
       const allStores = [...state.shops, ...state.partnerRequests];
-      if (allStores.some(s => s.phone === phone)) {
-        authFail(t('এই মোবাইল নম্বর দিয়ে আগেই একটি স্টোর রেজিস্টার্ড বা পেন্ডিং রয়েছে। একাধিক ব্যবহারকারী একই নম্বর দিয়ে সাইন আপ করতে পারবেন না।', 'Duplicate mobile number blocked: this number is already registered or pending.'), 'srErr');
+      if (allStores.some(s => normPhone(s.phone) === phone)) {
+        authFail(t('এই মোবাইল নম্বর দিয়ে আগেই একটি স্টোর রেজিস্টার্ড বা পেন্ডিং রয়েছে।', 'Duplicate mobile number blocked.'), 'srErr');
+        return;
+      }
+      if (email && allStores.some(s => (s.email || '').toLowerCase() === email)) {
+        authFail(t('এই ইমেইল দিয়ে আগেই একটি স্টোর রেজিস্টার্ড রয়েছে।', 'Duplicate store email blocked.'), 'srErr');
         return;
       }
       if (allStores.some(s => (s.docNum || '').toUpperCase() === docNum)) {
-        authFail(t('এই সরকারি ডকুমেন্ট নম্বর দিয়ে আগেই আবেদন করা হয়েছে। একই ডকুমেন্ট দিয়ে পুনরায় সাইন আপ করা যাবে না।', 'Duplicate government document number blocked.'), 'srErr');
+        authFail(t('এই সরকারি ডকুমেন্ট নম্বর দিয়ে আগেই আবেদন করা হয়েছে।', 'Duplicate government document number blocked.'), 'srErr');
         return;
       }
-      if (allStores.some(s => (s.shopName || '').trim().toLowerCase() === shopName.toLowerCase() && (s.pincode || '') === pin)) {
+      if (allStores.some(s => (s.shopName || s.name || '').trim().toLowerCase() === shopName.toLowerCase() && (s.pincode || '') === pin)) {
         authFail(t('একই নামে ও একই পিনকোডে আগেই একটি স্টোর রয়েছে।', 'Duplicate store name in the same pincode blocked.'), 'srErr');
         return;
       }
 
       const req = {
         id: 'req-' + Date.now(),
-        shopName, owner, phone, pincode: pin, area,
+        shopName, owner, phone, email, pincode: pin, area,
         docType, docNum, focus,
         shopPhoto: storeRegDraft.shopPhoto,
         govtDoc: storeRegDraft.govtDoc,
@@ -3290,8 +4389,11 @@
         date: new Date().toLocaleDateString('en-IN')
       };
       state.partnerRequests.unshift(req);
-      storeRegDraft = { shopPhoto: null, govtDoc: null, gps: null };
-      saveState();
+      storeRegDraft = {
+        shopPhoto: null, govtDoc: null, gps: null,
+        fields: { shop: '', owner: '', phone: '', email: '', pin: '', area: '', docType: 'Trade License', docNum: '', focus: 'Smartphones & Accessories' }
+      };
+      await saveState();
 
       document.getElementById('srErr').classList.remove('show');
       document.getElementById('srForm').style.display = 'none';
@@ -3299,7 +4401,7 @@
         <div class="status-banner approved" style="margin-top:0;">
           <div style="font-size:16px; font-weight:800; margin-bottom:5px;">✓ ${t('ভেরিফায়েড স্টোর আবেদন সফলভাবে জমা হয়েছে!', 'Verified Store Request Submitted!')}</div>
           <p style="font-size:13px; margin-bottom:12px;">
-            <strong>${req.shopName}</strong> (${req.phone}) — দোকানের ছবি, সরকারি ডকুমেন্ট (${req.docType}: ${req.docNum}) ও লাইভ GPS লোকেশনসহ Admin-এর কাছে পাঠানো হয়েছে। Admin অ্যাপ্রুভ করলেই আপনার স্টোর লাইভ হবে।
+            <strong>${req.shopName}</strong> (${req.phone} • ${req.email}) — দোকানের ছবি, সরকারি ডকুমেন্ট (${req.docType}: ${req.docNum}) ও লাইভ GPS লোকেশনসহ Admin-এর কাছে পাঠানো হয়েছে।
           </p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-primary btn-sm" onclick="openStoreLoginDirect()">🏪 ${t('স্টোর লগইনে যান', 'Go to Store Login')}</button>
@@ -3307,14 +4409,15 @@
           </div>
         </div>
       `;
-      showToast(t('✓ ভেরিফায়েড স্টোর আবেদন জমা হয়েছে!', '✓ Verified store request submitted!'));
+      showToast(t('✓ ভেরিফায়েড স্টোর আবেদন ক্লাউডে সেভ হয়েছে!', '✓ Verified store request saved!'));
     }
 
-    function checkStoreApprovalStatus() {
-      const ph = (document.getElementById('chkShopPhone').value || '').trim();
+    async function checkStoreApprovalStatus() {
+      await pullFromCloud(false);
+      const ph = normPhone(document.getElementById('chkShopPhone').value || '');
       const out = document.getElementById('chkShopStatusOut');
-      const liveShop = state.shops.find(s => s.phone === ph);
-      const pend = state.partnerRequests.find(r => r.phone === ph);
+      const liveShop = state.shops.find(s => normPhone(s.phone) === ph);
+      const pend = state.partnerRequests.find(r => normPhone(r.phone) === ph);
       if (liveShop) {
         out.innerHTML = `<div class="status-banner approved">✅ <strong>${liveShop.name}</strong> অ্যাপ্রুভ হয়েছে ও লাইভ আছে! <button class="btn btn-primary btn-xs" style="margin-left:8px;" onclick="openStoreLoginDirect()">এখনই লগইন করুন →</button></div>`;
       } else if (pend) {
@@ -3550,25 +4653,26 @@
       showToast(t('ফটো সরানো হয়েছে', 'Photo removed'));
     }
 
-    function handleSlotFilePicked(e) {
+    async function handleSlotFilePicked(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      if (file.size > 2.5 * 1024 * 1024) {
-        authFail(t('ছবির সাইজ ২.৫ MB-এর কম হতে হবে।', 'Image must be under 2.5 MB.'), 'slpErr');
+      if (file.size > 8 * 1024 * 1024) {
+        authFail(t('ছবির সাইজ ৮ MB-এর কম হতে হবে।', 'Image must be under 8 MB.'), 'slpErr');
         return;
       }
-      const reader = new FileReader();
-      reader.onload = function(ev) {
+      try {
+        const compressed = await compressImageFile(file, 720, 0.65);
         const schema = LISTING_SCHEMAS[sellerDraftCat] || LISTING_SCHEMAS.smartphones;
         const labels = state.lang === 'bn' ? schema.slotLabelsBn : schema.slotLabelsEn;
         sellerDraftPhotos[activePhotoSlotIdx] = {
           label: labels[activePhotoSlotIdx] || `Photo ${activePhotoSlotIdx + 1}`,
-          dataUrl: ev.target.result
+          dataUrl: compressed
         };
         renderSellerDashboard();
         showToast(t(`✓ ফটো ${activePhotoSlotIdx + 1} আপলোড হয়েছে`, `✓ Photo ${activePhotoSlotIdx + 1} uploaded`));
-      };
-      reader.readAsDataURL(file);
+      } catch (err) {
+        authFail(t('ছবি প্রসেস করা যায়নি।', 'Could not process photo.'), 'slpErr');
+      }
     }
 
     function sellerPublishNewProduct(e) {
@@ -3685,7 +4789,7 @@
         { id: 'customers', ico: '👥', bn: 'কাস্টমার', en: 'Customers', c: state.users.length },
         { id: 'settlements', ico: '💰', bn: 'সেটেলমেন্ট', en: 'Payouts' },
         { id: 'zones', ico: '🚚', bn: 'ডেলিভারি জোন', en: 'Zones' },
-        { id: 'settings', ico: '⚙️', bn: 'সেটিংস ও সিকিউরিটি', en: 'Security' }
+        { id: 'settings', ico: '⚙️', bn: 'সেটিংস ও সিকিউরিটি', en: 'Security', c: (state.passwordResetRequests||[]).filter(x=>!x.used && x.expiresAt > Date.now()).length }
       ];
       document.getElementById('adminNavMenu').innerHTML = nav.map(n => `<button class="adm-nav-item ${currentAdminTab===n.id?'active':''}" onclick="setAdminTab('${n.id}')"><span>${n.ico} ${t(n.bn,n.en)}</span>${n.c?`<span class="adm-nav-count">${n.c}</span>`:''}</button>`).join('');
       const act = nav.find(n => n.id === currentAdminTab) || nav[0];
@@ -3739,8 +4843,24 @@
             <thead><tr><th>Shop</th><th>Area</th><th>Status</th><th>Action</th></tr></thead>
             <tbody>${state.shops.map(s=>`<tr><td><strong>${s.name}</strong></td><td>${s.area}</td><td><span class="tag ${s.active?'tag-sage':'tag-rose'}">${s.active?'Active':'Paused'}</span></td><td><button class="btn btn-outline btn-xs" onclick="togShop('${s.id}')">${s.active?'Pause':'Activate'}</button></td></tr>`).join('')}</tbody>
           </table></div></div>
-          <div class="adm-card"><div class="adm-card-head"><h3>Pending Store Listing Requests (${state.partnerRequests.length})</h3></div>
-            ${state.partnerRequests.length ? `<div class="table-wrap"><table><thead><tr><th>Store & Focus</th><th>Owner & Login Phone</th><th>Area & Pin</th><th>Action</th></tr></thead><tbody>${state.partnerRequests.map(r=>`<tr><td><strong>🏪 ${r.shopName}</strong><div style="font-size:11px;color:var(--text-muted);">${r.focus || 'Smartphones & Accessories'} • ${r.date}</div></td><td>${r.owner}<div style="font-size:11.5px;color:var(--sage-700);font-weight:700;">📞 ${r.phone}</div></td><td>${r.area} ${r.pincode ? `(${r.pincode})` : ''}</td><td style="white-space:nowrap;"><button class="btn btn-primary btn-xs" onclick="appReq('${r.id}')">✓ Approve</button> <button class="btn btn-danger-soft btn-xs" onclick="rejReq('${r.id}')">✕</button></td></tr>`).join('')}</tbody></table></div>` : '<p style="font-size:13px;color:var(--text-muted);">No pending store listing requests.</p>'}
+          <div class="adm-card"><div class="adm-card-head"><h3>Pending Store Listing Requests (${state.partnerRequests.length})</h3><button class="btn btn-outline btn-xs" onclick="pullFromCloud(true)">🔄 Refresh Cloud</button></div>
+            ${state.partnerRequests.length ? `<div class="table-wrap"><table><thead><tr><th>Store & Docs</th><th>Owner & Phone</th><th>Area & GPS</th><th>Action</th></tr></thead><tbody>${state.partnerRequests.map(r=>`<tr>
+              <td>
+                <strong>🏪 ${r.shopName}</strong>
+                <div style="font-size:11px;color:var(--text-muted);">${r.focus || 'Smartphones & Accessories'} • ${r.date}</div>
+                ${r.docNum ? `<div style="font-size:11px;color:var(--petrol-800);font-weight:700;">🪪 ${r.docType || 'ID'}: ${r.docNum}</div>` : ''}
+                <div style="display:flex; gap:4px; margin-top:4px; flex-wrap:wrap;">
+                  ${r.shopPhoto && r.shopPhoto.dataUrl ? `<button class="btn btn-outline btn-xs" onclick="viewReqAsset('${r.id}','shop')">🏪 Photo</button>` : ''}
+                  ${r.govtDoc && r.govtDoc.dataUrl ? `<button class="btn btn-outline btn-xs" onclick="viewReqAsset('${r.id}','doc')">🪪 Doc</button>` : ''}
+                </div>
+              </td>
+              <td>${r.owner}<div style="font-size:11.5px;color:var(--sage-700);font-weight:700;">📞 ${r.phone}</div></td>
+              <td>
+                ${r.area} ${r.pincode ? `(${r.pincode})` : ''}
+                ${r.gps && r.gps.lat ? `<div><a href="https://maps.google.com/?q=${r.gps.lat},${r.gps.lng}" target="_blank" rel="noopener" style="font-size:11px; color:var(--terra-700); font-weight:800; text-decoration:underline;">📍 View GPS Pin</a></div>` : ''}
+              </td>
+              <td style="white-space:nowrap;"><button class="btn btn-primary btn-xs" onclick="appReq('${r.id}')">✓ Approve</button> <button class="btn btn-danger-soft btn-xs" onclick="rejReq('${r.id}')">✕</button></td>
+            </tr>`).join('')}</tbody></table></div>` : '<p style="font-size:13px;color:var(--text-muted);">No pending store listing requests.</p>'}
           </div>`;
       } else if (currentAdminTab === 'customers') {
         box.innerHTML = `<div class="adm-card"><div class="table-wrap"><table>
@@ -3779,17 +4899,46 @@
         </div>
         <div class="adm-card" style="margin-top:16px;">
           <div class="adm-card-head">
-            <h3>☁️ Live Multi-Device Cloud Sync (Supabase)</h3>
-            <span class="tag ${getCloudConfig().url ? 'tag-sage' : 'tag-amber'}">${getCloudConfig().url ? '● Cloud Connected' : 'Local Mode'}</span>
+            <h3>🔑 Password Reset OTP Requests (${(state.passwordResetRequests||[]).filter(x=>!x.used && x.expiresAt > Date.now()).length})</h3>
+            <button class="btn btn-outline btn-xs" onclick="pullFromCloud(true)">🔄 Refresh</button>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+            কোনো কাস্টমার বা দোকানদার পাসওয়ার্ড ভুলে গেলে এখান থেকে তাদের রেজিস্টার্ড WhatsApp নম্বরে ৬ ডিজিটের গোপন OTP পাঠিয়ে দিন।
+          </p>
+          ${(state.passwordResetRequests||[]).filter(x=>!x.used && x.expiresAt > Date.now()).length ? `<div class="table-wrap"><table>
+            <thead><tr><th>Account</th><th>Role & Registered Mobile</th><th>6-Digit OTP</th><th>Action</th></tr></thead>
+            <tbody>${(state.passwordResetRequests||[]).filter(x=>!x.used && x.expiresAt > Date.now()).map(req => {
+              const waTxt = encodeURIComponent(`MobiBazar Security OTP: ${req.otpCode}
+Account: ${req.accountName}
+Valid for 15 minutes. Do not share this code with anyone.`);
+              return `<tr>
+                <td><strong>${req.accountName}</strong><div style="font-size:11px; color:var(--text-muted);">${req.createdAt}</div></td>
+                <td><span class="tag ${req.role==='seller'?'tag-terra':'tag-petrol'}">${req.role==='seller'?'Store':'Customer'}</span> <strong>${req.phone}</strong></td>
+                <td><code style="font-size:16px; font-weight:800; letter-spacing:3px; color:var(--petrol-800);">${req.otpCode}</code></td>
+                <td style="white-space:nowrap;">
+                  <a href="https://wa.me/91${normPhone(req.phone)}?text=${waTxt}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-xs">💬 Send OTP</a>
+                  <button class="btn btn-danger-soft btn-xs" onclick="dismissResetReq('${req.id}')">✕</button>
+                </td>
+              </tr>`;
+            }).join('')}</tbody>
+          </table></div>` : '<p style="font-size:12.5px; color:var(--text-muted);">No active password reset OTP requests.</p>'}
+        </div>
+        <div class="adm-card" style="margin-top:16px;">
+          <div class="adm-card-head">
+            <h3>☁️ Live Multi-Device Cloud Sync (Permanent config.js)</h3>
+            <span class="tag ${cloudStatus.state === 'connected' ? 'tag-sage' : cloudStatus.state === 'error' ? 'tag-rose' : 'tag-amber'}">
+              ${cloudStatus.state === 'connected' ? `● Connected (${getCloudConfig().source})` : cloudStatus.state === 'error' ? `⚠️ Error (${cloudStatus.msg})` : 'Local Mode'}
+            </span>
           </div>
           <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
-            ZIP ফাইলের <code>supabase_schema.sql</code> রান করে নিচে Supabase Project URL ও Anon Key বসালেই সব ফোন ও দোকানের ডেটা রিয়েল-টাইম সিঙ্ক হবে।
+            <strong>Permanent Setup:</strong> URL ও Legacy <code>anon public</code> Key দিয়ে <strong>Download config.js</strong> ক্লিক করে GitHub-এ <strong>একবার</strong> <code>config.js</code> আপলোড করে রাখুন। এরপর ভবিষ্যতে যতবার নতুন <code>index.html</code> আপলোড করবেন, আর কখনোই URL বা Anon Key দিতে হবে না!
           </p>
           <form onsubmit="saveCloudConfig(event)" class="form-grid">
-            <div class="form-group"><label>Supabase Project URL</label><input id="clUrl" value="${getCloudConfig().url}" placeholder="https://xxxxx.supabase.co" /></div>
-            <div class="form-group"><label>Supabase Anon Key</label><input id="clKey" value="${getCloudConfig().anonKey}" placeholder="eyJhbGciOi..." /></div>
+            <div class="form-group"><label>Supabase Project URL</label><input id="clUrl" value="${getCloudConfig().url}" placeholder="https://onehpwetkckccbqoakyy.supabase.co" /></div>
+            <div class="form-group"><label>Supabase Legacy Anon Public Key</label><input id="clKey" value="${getCloudConfig().anonKey}" placeholder="eyJhbGciOi..." /></div>
             <div class="form-group full" style="display:flex; gap:8px; flex-direction:row; flex-wrap:wrap;">
               <button type="submit" class="btn btn-primary btn-sm">☁️ Save & Sync Cloud</button>
+              <button type="button" class="btn btn-terra btn-sm" onclick="downloadConfigJs()">📥 Download Permanent config.js</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="pullFromCloud(true)">🔄 Pull Latest Now</button>
             </div>
           </form>
@@ -3806,6 +4955,20 @@
       saveState(); renderAdmin(); showToast('Product published!');
     }
     function togShop(id) { const s = state.shops.find(x=>x.id===id); if (s) { s.active = !s.active; saveState(); renderAdmin(); } }
+    function viewReqAsset(id, kind) {
+      const r = state.partnerRequests.find(x => x.id === id) || state.shops.find(x => x.id === id);
+      if (!r) return;
+      const file = kind === 'shop' ? r.shopPhoto : r.govtDoc;
+      if (!file || !file.dataUrl) { showToast('No file attached'); return; }
+      const title = kind === 'shop' ? `🏪 ${r.shopName || r.name} — Shop Photo` : `🪪 ${r.shopName || r.name} — ${r.docType || 'Govt Doc'} (${r.docNum || ''})`;
+      if (file.dataUrl.startsWith('data:image')) {
+        openImageLightbox(file.dataUrl, title);
+      } else {
+        document.getElementById('infoModTitle').textContent = title;
+        document.getElementById('infoModBody').innerHTML = `<div style="text-align:center;"><a href="${file.dataUrl}" download="${file.name || 'document.pdf'}" class="btn btn-primary">📄 Download ${file.name || 'Document'}</a></div>`;
+        openModal('infoModal');
+      }
+    }
     function appReq(id) {
       const i = state.partnerRequests.findIndex(r => r.id === id);
       if (i === -1) return;
@@ -3823,6 +4986,7 @@
         gps: r.gps || null,
         focus: r.focus || 'Smartphones & Accessories',
         phone: r.phone,
+        email: r.email || '',
         passwordHash: r.passwordHash || hashPassword('shop123'),
         rating: 4.5,
         active: true,
@@ -3849,6 +5013,7 @@
       saveState(); renderAdmin(); showToast('Credentials updated!');
     }
     function saveCfg(e) { e.preventDefault(); state.settings.whatsappPhone = document.getElementById('sWa').value.trim(); saveState(); showToast('Saved!'); }
+    function dismissResetReq(id) { state.passwordResetRequests = (state.passwordResetRequests || []).filter(x => x.id !== id); saveState(); renderAdmin(); showToast('OTP request dismissed'); }
     function openInvoiceModal(id) {
       const o = state.orders.find(x=>x.id===id); if (!o) return;
       document.getElementById('invoiceBody').innerHTML = `<div id="invoicePrintArea" style="border:1px solid var(--border);border-radius:14px;padding:18px;">
