@@ -1367,6 +1367,47 @@
       .reg-checklist-card { position: static; order: -1; }
     }
 
+    
+    /* v15 COMPLETE HYPERLOCAL & E-COMMERCE SUITE STYLES */
+    .quick-action-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:0 0 18px; }
+    .qa-tile { background:var(--bg-surface); border:1px solid var(--border); border-radius:16px; padding:12px 13px; cursor:pointer; display:flex; align-items:center; gap:10px; box-shadow:var(--shadow-xs); transition:all var(--ease); text-align:left; }
+    .qa-tile:hover { transform:translateY(-2px); border-color:var(--petrol-700); background:var(--bg-mint); box-shadow:var(--shadow-sm); }
+    .qa-ico { width:38px; height:38px; border-radius:12px; background:var(--bg-canvas); display:flex; align-items:center; justify-content:center; font-size:19px; flex-shrink:0; }
+    .qa-tile strong { display:block; font-size:13px; color:var(--text-main); line-height:1.25; }
+    .qa-tile span { font-size:11px; color:var(--text-muted); font-weight:600; }
+    .gift-pill { display:inline-flex; align-items:center; gap:4px; background:linear-gradient(135deg,#FEF3C7 0%,#FDE68A 100%); color:#92400E; padding:3px 9px; border-radius:99px; font-size:11px; font-weight:800; margin-top:4px; border:1px solid #FCD34D; }
+    body.dark-mode .gift-pill { background:#3B2E12; color:#FCD34D; border-color:#6B5018; }
+    .shop-status-pill { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:99px; font-size:10.5px; font-weight:800; }
+    .shop-status-pill.open { background:var(--sage-100); color:var(--sage-700); }
+    .shop-status-pill.closed { background:var(--rose-100); color:var(--rose-700); }
+    .variant-strip { display:flex; flex-wrap:wrap; gap:7px; margin:6px 0 12px; }
+    .var-pill { padding:6px 12px; border-radius:11px; border:1.5px solid var(--border-md); background:var(--bg-surface); color:var(--text-main); font-size:12px; font-weight:700; cursor:pointer; transition:all var(--ease); }
+    .var-pill.active { border-color:var(--petrol-800); background:var(--bg-mint); color:var(--petrol-800); box-shadow:0 2px 8px rgba(24,71,69,0.12); }
+    body.dark-mode .var-pill.active { color:#99F6E4; }
+    .color-swatch-pill { display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:99px; border:1.5px solid var(--border-md); background:var(--bg-surface); font-size:12px; font-weight:700; cursor:pointer; }
+    .color-swatch-pill.active { border-color:var(--terra-600); background:var(--bg-terra); color:var(--terra-700); }
+    body.dark-mode .color-swatch-pill.active { color:#FDBA74; }
+    .swatch-dot { width:13px; height:13px; border-radius:50%; border:1px solid rgba(0,0,0,0.2); display:inline-block; }
+    .pmodal-feature-box { background:var(--bg-canvas); border:1px solid var(--border); border-radius:16px; padding:14px; margin-top:14px; }
+    .pmodal-feature-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .pmodal-feature-head h4 { font-size:14px; font-weight:800; color:var(--text-main); }
+    .emi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:8px; }
+    .emi-tile { background:var(--bg-surface); border:1px solid var(--border); border-radius:12px; padding:9px 8px; text-align:center; }
+    .emi-tile strong { display:block; font-size:14px; color:var(--petrol-800); }
+    body.dark-mode .emi-tile strong { color:#7DD3C8; }
+    .emi-tile span { font-size:10.5px; color:var(--text-muted); font-weight:700; }
+    .qa-preset-list { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+    .qa-preset-btn { background:var(--bg-surface); border:1px solid var(--border-md); color:var(--text-body); padding:6px 11px; border-radius:99px; font-size:11.5px; font-weight:700; cursor:pointer; transition:all var(--ease); }
+    .qa-preset-btn:hover { border-color:var(--petrol-800); background:var(--bg-mint); color:var(--petrol-800); }
+    .review-card { background:var(--bg-surface); border:1px solid var(--border); border-radius:13px; padding:11px 13px; margin-bottom:8px; }
+    .imei-proof-box { background:var(--bg-mint); border:1.5px solid var(--sage-700); border-radius:14px; padding:12px 14px; margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .vault-card { background:var(--bg-surface); border:1.5px solid var(--border); border-radius:18px; padding:15px 16px; margin-bottom:12px; box-shadow:var(--shadow-xs); }
+    .exchange-val-banner { background:linear-gradient(135deg,#184745 0%,#102C2B 100%); color:#FAF8F5; border-radius:16px; padding:16px; text-align:center; margin:12px 0; }
+    .exchange-val-banner .ev-amt { font-size:28px; font-weight:800; color:#F4A27E; }
+    .p-share-btn { position:absolute; top:10px; left:10px; width:34px; height:34px; border-radius:50%; background:var(--bg-surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:14px; cursor:pointer; box-shadow:var(--shadow-xs); }
+    .p-share-btn:hover { background:var(--bg-mint); border-color:var(--petrol-800); }
+    @media (max-width:780px) { .quick-action-strip { grid-template-columns:repeat(2,1fr); } .emi-grid { grid-template-columns:repeat(2,1fr); } }
+
     /* Toast (strictly non-blocking so bottom dock taps are NEVER intercepted) */
     .toast {
       position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%) translateY(16px);
@@ -1550,6 +1591,14 @@
           <div class="bento-radar" id="priceRadarCard"></div>
         </section>
 
+        <!-- v15 Hyperlocal Quick Action Strip -->
+        <section class="quick-action-strip" id="homeQuickActions">
+          <button class="qa-tile" onclick="openRepairModal()"><span class="qa-ico">🛠️</span><div><strong id="qaRepT">মোবাইল রিপেয়ার</strong><span id="qaRepS">স্ক্রিন ও ব্যাটারি কোট</span></div></button>
+          <button class="qa-tile" onclick="openExchangeModal()"><span class="qa-ico">🔄</span><div><strong id="qaExcT">পুরনো ফোন এক্সচেঞ্জ</strong><span id="qaExcS">তাৎক্ষণিক দাম জানুন</span></div></button>
+          <button class="qa-tile" onclick="openMyQuotesModal()"><span class="qa-ico">🤝</span><div><strong id="qaQteT">লাইভ দরদাম</strong><span id="qaQteS">দোকান থেকে সেরা অফার</span></div></button>
+          <button class="qa-tile" onclick="openBillVaultModal()"><span class="qa-ico">🗂️</span><div><strong id="qaVltT">ডিজিটাল বিল ভল্ট</strong><span id="qaVltS">GST বিল ও ওয়ারেন্টি</span></div></button>
+        </section>
+
         <!-- Clean Category Tabs + Smart Filter Button -->
         <div class="filter-strip">
           <div class="cat-tabs no-scrollbar" id="catTabs"></div>
@@ -1694,6 +1743,7 @@
   <div class="overlay" id="infoModal" onclick="if(event.target===this) closeModal('infoModal')"><div class="modal" style="max-width:520px;"><div class="modal-head"><h3 id="infoModTitle">ℹ️ সাহায্য ও তথ্য</h3><button class="close-btn" onclick="closeModal('infoModal')">×</button></div><div class="modal-body" id="infoModBody"></div></div></div>
 
   
+  <div class="overlay" id="v15Modal" onclick="if(event.target===this) closeModal('v15Modal')"><div class="modal" style="max-width:640px;"><div class="modal-head"><h3 id="v15ModTitle">MobiBazar</h3><button class="close-btn" onclick="closeModal('v15Modal')">×</button></div><div class="modal-body" id="v15ModBody"></div></div></div>
   <!-- FORGOT PASSWORD MODAL (CUSTOMER & STORE LOGIN) -->
   <div class="overlay" id="forgotModal" onclick="if(event.target===this) closeModal('forgotModal')">
     <div class="modal" style="max-width:450px;">
@@ -1823,20 +1873,20 @@
         '733201': { areaBn: 'ডালখোলা',   areaEn: 'Dalkhola',   fee: 90, etaBn: '২৪–৪৮ ঘণ্টা',      etaEn: '24–48 hrs',          active: true }
       },
       shops: [
-        { id: 's1', name: 'Raiganj Mobile Point', owner: 'সুবীর সাহা', area: 'Mohanbati, Raiganj', pincode: '733134', focus: 'Smartphones & Accessories', rating: 4.8, active: true, commissionRate: 1.5, phone: '9800112233', passwordHash: 'd5d8bb91a62c4e60b820538878ffa9d923d439eb75962f0fe1cf5140488fc6ce', settled: false },
-        { id: 's2', name: 'North Bengal Telecom', owner: 'অরিন্দম রায়', area: 'Station Road, Raiganj', pincode: '733134', focus: 'Smartphones & Accessories', rating: 4.7, active: true, commissionRate: 1.5, phone: '9800445566', passwordHash: 'd5d8bb91a62c4e60b820538878ffa9d923d439eb75962f0fe1cf5140488fc6ce', settled: true },
-        { id: 's3', name: 'Kaliyaganj Digital Hub', owner: 'দীপক বর্মন', area: 'Vivekananda More, Kaliyaganj', pincode: '733129', focus: 'Smartphones & Accessories', rating: 4.6, active: true, commissionRate: 2.0, phone: '9800778899', passwordHash: 'd5d8bb91a62c4e60b820538878ffa9d923d439eb75962f0fe1cf5140488fc6ce', settled: false },
-        { id: 's4', name: 'Hemtabad Smart Zone', owner: 'তাপস মণ্ডল', area: 'Hemtabad Bazar', pincode: '733130', focus: 'Mobile Accessories', rating: 4.5, active: true, commissionRate: 2.0, phone: '9800332211', passwordHash: 'd5d8bb91a62c4e60b820538878ffa9d923d439eb75962f0fe1cf5140488fc6ce', settled: false }
+        { id: 's1', name: 'Raiganj Mobile Point', owner: 'সুবীর সাহা', area: 'Mohanbati, Raiganj', pincode: '733134', focus: 'Smartphones & Accessories', rating: 4.8, active: true, isOpen: true, openHours: '10:00 AM – 9:00 PM', weeklyOff: 'Thursday', emiAvailable: true, commissionRate: 1.5, phone: '9800112233', passwordHash: 'd5d8bb91a62c4e60b820538878ffa9d923d439eb75962f0fe1cf5140488fc6ce', settled: false },
+        { id: 's2', name: 'North Bengal Telecom', owner: 'অরিন্দম রায়', area: 'Station Road, Raiganj', pincode: '733134', focus: 'Smartphones & Accessories', rating: 4.7, active: true, isOpen: true, openHours: '10:30 AM – 9:00 PM', weeklyOff: 'Thursday', emiAvailable: true, commissionRate: 1.5, phone: '9800445566', passwordHash: 'd5d8bb91a62c4e60b820538878ffa9d923d439eb75962f0fe1cf5140488fc6ce', settled: true },
+        { id: 's3', name: 'Kaliyaganj Digital Hub', owner: 'দীপক বর্মন', area: 'Vivekananda More, Kaliyaganj', pincode: '733129', focus: 'Smartphones & Accessories', rating: 4.6, active: true, isOpen: true, openHours: '10:00 AM – 8:30 PM', weeklyOff: 'Wednesday', emiAvailable: true, commissionRate: 2.0, phone: '9800778899', passwordHash: 'd5d8bb91a62c4e60b820538878ffa9d923d439eb75962f0fe1cf5140488fc6ce', settled: false },
+        { id: 's4', name: 'Hemtabad Smart Zone', owner: 'তাপস মণ্ডল', area: 'Hemtabad Bazar', pincode: '733130', focus: 'Mobile Accessories', rating: 4.5, active: true, isOpen: true, openHours: '9:30 AM – 8:30 PM', weeklyOff: 'Sunday', emiAvailable: false, commissionRate: 2.0, phone: '9800332211', passwordHash: 'd5d8bb91a62c4e60b820538878ffa9d923d439eb75962f0fe1cf5140488fc6ce', settled: false }
       ],
       products: [
         { id: 'p1', name: 'Redmi Note 14 5G (8GB/128GB)', brand: 'Xiaomi', category: 'smartphones', mrp: 19999, rating: 4.7, display: '6.67" AMOLED 120Hz', camera: '50MP Sony OIS', battery: '5110mAh • 45W', warranty: '1 Year Brand', color: '#184745', iconType: 'phone', commRate: 1.2,
-          offers: [{ shopId: 's1', price: 17499, stock: 7 }, { shopId: 's2', price: 17650, stock: 4 }, { shopId: 's3', price: 17890, stock: 5 }] },
+          offers: [{ shopId: 's1', price: 17499, stock: 7, freeGift: 'Free 9H Glass + Back Cover' }, { shopId: 's2', price: 17650, stock: 4, freeGift: 'Free Wired Earphone' }, { shopId: 's3', price: 17890, stock: 5, freeGift: 'Free Tempered Glass' }] },
         { id: 'p2', name: 'Samsung Galaxy A35 5G (8GB/128GB)', brand: 'Samsung', category: 'smartphones', mrp: 30999, rating: 4.8, display: '6.6" Super AMOLED 120Hz', camera: '50MP OIS + IP67', battery: '5000mAh • 25W', warranty: '1 Year Brand', color: '#274C77', iconType: 'phone', commRate: 1.0,
-          offers: [{ shopId: 's2', price: 26999, stock: 3 }, { shopId: 's1', price: 27490, stock: 5 }, { shopId: 's4', price: 27750, stock: 2 }] },
+          offers: [{ shopId: 's2', price: 26999, stock: 3, freeGift: 'Free 25W Adapter Discount + Glass' }, { shopId: 's1', price: 27490, stock: 5, freeGift: 'Free 9H Glass + Matte Case' }, { shopId: 's4', price: 27750, stock: 2 }] },
         { id: 'p3', name: 'Realme Narzo 70 Pro 5G (8GB/256GB)', brand: 'Realme', category: 'smartphones', mrp: 24999, rating: 4.6, display: '6.67" AMOLED 120Hz', camera: '50MP IMX890 OIS', battery: '5000mAh • 67W', warranty: '1 Year Brand', color: '#2F6652', iconType: 'phone', commRate: 1.5,
           offers: [{ shopId: 's3', price: 19799, stock: 6 }, { shopId: 's1', price: 19999, stock: 4 }] },
         { id: 'p4', name: 'Vivo T3 5G (8GB/128GB)', brand: 'Vivo', category: 'smartphones', mrp: 22999, rating: 4.7, display: '6.67" AMOLED 120Hz', camera: '50MP IMX882 OIS', battery: '5000mAh • 44W', warranty: '1 Year Brand', color: '#2B5B73', iconType: 'phone', commRate: 1.2,
-          offers: [{ shopId: 's1', price: 18499, stock: 8 }, { shopId: 's4', price: 18799, stock: 3 }, { shopId: 's2', price: 18950, stock: 5 }] },
+          offers: [{ shopId: 's1', price: 18499, stock: 8, freeGift: 'Free Neckband + 9H Glass' }, { shopId: 's4', price: 18799, stock: 3 }, { shopId: 's2', price: 18950, stock: 5, freeGift: 'Free Back Cover' }] },
         { id: 'p5', name: 'OnePlus Nord CE4 Lite 5G (8GB/128GB)', brand: 'OnePlus', category: 'smartphones', mrp: 20999, rating: 4.6, display: '6.67" AMOLED 120Hz', camera: '50MP Sony OIS', battery: '5500mAh • 80W', warranty: '1 Year Brand', color: '#39464E', iconType: 'phone', commRate: 1.2,
           offers: [{ shopId: 's2', price: 17999, stock: 6 }, { shopId: 's1', price: 18150, stock: 4 }] },
         { id: 'p6', name: 'Motorola G85 5G (8GB/128GB)', brand: 'Motorola', category: 'smartphones', mrp: 20999, rating: 4.5, display: '6.67" 3D Curved pOLED', camera: '50MP LYT-600 OIS', battery: '5000mAh • 33W', warranty: '1 Year Brand', color: '#3B5266', iconType: 'phone', commRate: 1.5,
@@ -1858,7 +1908,11 @@
       partnerRequests: [
         { id: 'req-demo-1', shopName: 'Islampur Mobile Plaza', owner: 'রহমান আলি', phone: '9832445511', area: 'Islampur Bus Stand', pincode: '733202', focus: 'Smartphones & Accessories', passwordHash: 'd5d8bb91a62c4e60b820538878ffa9d923d439eb75962f0fe1cf5140488fc6ce', date: '02/12/2026' }
       ],
-      passwordResetRequests: []
+      passwordResetRequests: [],
+      reviews: [{ id: 'rev-1', productId: 'p1', shopId: 's1', userName: 'সৌরভ দত্ত', phone: '9832104567', prodRating: 5, shopRating: 5, comment: 'সিল-প্যাকড বক্স ও আসল GST বিল ৪ ঘণ্টার মধ্যে হাতে পেয়েছি, সাথে ফ্রি গ্লাসও দিয়েছেন!', photo: null, verified: true, date: '01 Dec 2026' }],
+      priceLocks: [], quotes: [],
+      qna: [{ id: 'qa-1', productId: 'p1', shopId: 's1', userName: 'অনন্যা সরকার', question: 'দোকানে Bajaj Finserv / Card EMI হবে?', answer: 'হ্যাঁ, Bajaj Finserv ও সব ব্যাংকের কার্ডে 0% EMI সুবিধা আমাদের দোকানে আছে।', answeredBy: 'Raiganj Mobile Point', date: '01 Dec 2026' }],
+      repairRequests: [], alerts: [], returnRequests: []
     };
 
     let state = loadState();
@@ -2006,6 +2060,14 @@
       if (!base.orders) base.orders = JSON.parse(JSON.stringify(DEFAULT_STATE.orders));
       if (!base.partnerRequests) base.partnerRequests = [];
       if (!base.passwordResetRequests) base.passwordResetRequests = [];
+      if (!Array.isArray(base.reviews)) base.reviews = JSON.parse(JSON.stringify(DEFAULT_STATE.reviews));
+      if (!Array.isArray(base.priceLocks)) base.priceLocks = [];
+      if (!Array.isArray(base.quotes)) base.quotes = [];
+      if (!Array.isArray(base.qna)) base.qna = JSON.parse(JSON.stringify(DEFAULT_STATE.qna));
+      if (!Array.isArray(base.repairRequests)) base.repairRequests = [];
+      if (!Array.isArray(base.alerts)) base.alerts = [];
+      if (!Array.isArray(base.returnRequests)) base.returnRequests = [];
+      (base.shops || []).forEach(s => { if (s.isOpen === undefined) s.isOpen = true; if (!s.openHours) s.openHours = '10:00 AM – 9:00 PM'; if (!s.weeklyOff) s.weeklyOff = 'None'; });
       if (!base.comparePair) base.comparePair = ['p1', 'p4'];
       if (!base.zones) base.zones = JSON.parse(JSON.stringify(DEFAULT_STATE.zones));
       if (!base.settings) base.settings = JSON.parse(JSON.stringify(DEFAULT_STATE.settings));
@@ -2122,6 +2184,8 @@
         orders: state.orders,
         partnerRequests: state.partnerRequests,
         passwordResetRequests: state.passwordResetRequests || [],
+        reviews: state.reviews || [], priceLocks: state.priceLocks || [], quotes: state.quotes || [],
+        qna: state.qna || [], repairRequests: state.repairRequests || [], alerts: state.alerts || [], returnRequests: state.returnRequests || [],
         adminUserId: state.auth.adminUserId,
         adminPasswordHash: state.auth.adminPasswordHash
       };
@@ -2213,6 +2277,14 @@
           const cloudResets = Array.isArray(p.passwordResetRequests) ? p.passwordResetRequests : [];
           const localExtraResets = (state.passwordResetRequests || []).filter(lr => lr.id && !cloudResets.some(cr => cr.id === lr.id));
           state.passwordResetRequests = [...localExtraResets, ...cloudResets].filter(x => !x.used && x.expiresAt > Date.now());
+          const mergeById = (la, ca) => { const c = Array.isArray(ca) ? ca : []; return [...(la||[]).filter(li => li && li.id && !c.some(ci => ci.id === li.id)), ...c]; };
+          state.reviews = mergeById(state.reviews, p.reviews);
+          state.priceLocks = mergeById(state.priceLocks, p.priceLocks);
+          state.quotes = mergeById(state.quotes, p.quotes);
+          state.qna = mergeById(state.qna, p.qna);
+          state.repairRequests = mergeById(state.repairRequests, p.repairRequests);
+          state.alerts = mergeById(state.alerts, p.alerts);
+          state.returnRequests = mergeById(state.returnRequests, p.returnRequests);
           if (p.adminUserId) state.auth.adminUserId = p.adminUserId;
           if (p.adminPasswordHash) state.auth.adminPasswordHash = p.adminPasswordHash;
 
@@ -2413,6 +2485,15 @@
       document.getElementById('cmpTitle').textContent = t('⚖️ পাশাপাশি ফোন তুলনা', '⚖️ Side-by-Side Comparison');
       document.getElementById('cmpSub').textContent = t('যেকোনো দুটি ফোনের স্পেসিফিকেশন ও লোকাল দোকানের দাম পাশাপাশি দেখুন', 'Compare specs, warranty & lowest local shop prices side by side');
       document.getElementById('cartTitle').textContent = t('🛒 আপনার কার্ট', '🛒 Your Cart');
+      const setTxt = (id, bn, en) => { const e = document.getElementById(id); if (e) e.textContent = t(bn, en); };
+      setTxt('qaRepT', 'মোবাইল রিপেয়ার', 'Mobile Repair');
+      setTxt('qaRepS', 'স্ক্রিন ও ব্যাটারি কোট', 'Screen & Battery Quote');
+      setTxt('qaExcT', 'পুরনো ফোন এক্সচেঞ্জ', 'Phone Exchange');
+      setTxt('qaExcS', 'তাৎক্ষণিক দাম জানুন', 'Instant Exchange Value');
+      setTxt('qaQteT', 'লাইভ দরদাম', 'Live Dor-Dam');
+      setTxt('qaQteS', 'দোকান থেকে সেরা অফার', 'Best Shop Quotes');
+      setTxt('qaVltT', 'ডিজিটাল বিল ভল্ট', 'Bill & Warranty Vault');
+      setTxt('qaVltS', 'GST বিল ও ওয়ারেন্টি', 'IMEI & GST Bills');
 
       updateCartBadge();
       if (currentView === 'admin') renderAdmin();
@@ -2531,6 +2612,16 @@
       grid.innerHTML = list.map(p => renderCalmCard(p)).join('');
     }
 
+    function getProductRatingInfo(p) {
+      const revs = (state.reviews || []).filter(r => r.productId === p.id);
+      if (!revs.length) return { avg: p.rating || 4.6, count: 0 };
+      return { avg: (revs.reduce((s, r) => s + Number(r.prodRating || 5), 0) / revs.length).toFixed(1), count: revs.length };
+    }
+    function getShopRatingInfo(s) {
+      const revs = (state.reviews || []).filter(r => r.shopId === s.id);
+      if (!revs.length) return { avg: s.rating || 4.6, count: 0 };
+      return { avg: (revs.reduce((s, r) => s + Number(r.shopRating || 5), 0) / revs.length).toFixed(1), count: revs.length };
+    }
     function renderCalmCard(p) {
       const avail = p.activeOffers.length > 0;
       const bestOffer = avail ? p.activeOffers[0] : null;
@@ -2538,46 +2629,37 @@
       const inCmp = (state.comparePair || []).includes(p.id);
       const cartIdx = bestOffer ? state.cart.findIndex(c => c.productId === p.id && c.shopId === bestOffer.shopId) : -1;
       const inCartQty = cartIdx > -1 ? state.cart[cartIdx].qty : 0;
-
+      const rInfo = getProductRatingInfo(p);
+      const bestGift = bestOffer && bestOffer.freeGift ? bestOffer.freeGift : '';
       return `
         <article class="p-card" onclick="openProductModal('${p.id}')">
           <div class="p-stage">
+            <button class="p-share-btn" onclick="event.stopPropagation(); shareProductWhatsApp('${p.id}')" title="${t('WhatsApp-এ শেয়ার', 'Share on WhatsApp')}">📤</button>
             <button class="p-wish-btn ${wished ? 'active' : ''}" onclick="event.stopPropagation(); toggleWishlist('${p.id}')" title="Save">${wished ? '❤️' : '🤍'}</button>
-            ${renderArt(p.iconType, p.color, 1)}
+            ${(p.photos && p.photos.length) ? `<img src="${p.photos[0].dataUrl}" alt="${p.name}" style="width:128px;height:146px;object-fit:cover;border-radius:12px;" />` : renderArt(p.iconType, p.color, 1)}
           </div>
-          <div class="p-meta-line">
-            <span class="p-brand">${p.brand}</span>
-            <span class="p-rating">★ ${p.rating}</span>
-          </div>
+          <div class="p-meta-line"><span class="p-brand">${p.brand}</span><span class="p-rating">★ ${rInfo.avg}${rInfo.count ? ` (${rInfo.count})` : ''}</span></div>
           <div class="p-title">${p.name}</div>
           <div class="p-specs">${p.display} • ${p.battery}</div>
           <div class="p-price-panel">
             <div class="p-price-top">
-              <div>
-                <span class="p-price">${avail ? fmtINR(p.minPrice) : t('স্টক নেই', 'Out')}</span>
-                ${avail ? `<span class="p-mrp">${fmtINR(p.mrp)}</span>` : ''}
-              </div>
+              <div><span class="p-price">${avail ? fmtINR(p.minPrice) : t('স্টক নেই', 'Out')}</span>${avail ? `<span class="p-mrp">${fmtINR(p.mrp)}</span>` : ''}</div>
               ${avail ? `<button class="p-shop-compare-link" onclick="event.stopPropagation(); openProductModal('${p.id}')">${p.activeOffers.length} ${t('দোকান • তুলনা ›', 'shops • Compare ›')}</button>` : ''}
             </div>
-            <div class="p-shop-note">${avail ? `🏪 ${t('সেরা দাম:', 'Best:')} ${p.bestShop}` : t('শীঘ্রই আসছে', 'Restocking soon')}</div>
+            <div class="p-shop-note">${avail ? `🏪 ${t('সেরা দাম:', 'Best:')} ${p.bestShop}` : t('স্টক নেই — অ্যালার্ট দিন', 'Out of stock')}</div>
+            ${bestGift ? `<div class="gift-pill">🎁 ${bestGift}</div>` : ''}
           </div>
           <div class="p-actions">
             ${avail
               ? `<button class="p-order-btn" onclick="event.stopPropagation(); buyNowDirect('${p.id}','${bestOffer.shopId}')">⚡ ${t('অর্ডার করুন', 'Order Now')}</button>
                  ${inCartQty > 0
-                    ? `<div class="p-card-stepper" onclick="event.stopPropagation()">
-                         <button onclick="quickStepCard(${cartIdx}, -1)">−</button>
-                         <span>${inCartQty}</span>
-                         <button onclick="quickStepCard(${cartIdx}, 1)">+</button>
-                       </div>`
+                    ? `<div class="p-card-stepper" onclick="event.stopPropagation()"><button onclick="quickStepCard(${cartIdx}, -1)">−</button><span>${inCartQty}</span><button onclick="quickStepCard(${cartIdx}, 1)">+</button></div>`
                     : `<button class="p-cart-btn" onclick="event.stopPropagation(); quickAddCard('${p.id}','${bestOffer.shopId}')">🛒 ${t('কার্ট', 'Cart')}</button>`}`
-              : `<button class="p-cart-btn" style="flex:1;" disabled>${t('স্টক নেই', 'Out of Stock')}</button>`}
-            <button class="p-cmp-btn ${inCmp ? 'active' : ''}" onclick="event.stopPropagation(); addToCompare('${p.id}')" title="${t('পাশাপাশি মোবাইল তুলনা', 'Compare Two Phones')}">⚖️</button>
+              : `<button class="p-cart-btn" style="flex:1;" onclick="event.stopPropagation(); openPriceAlertModal('${p.id}')">🔔 ${t('স্টক অ্যালার্ট', 'Notify Me')}</button>`}
+            <button class="p-cmp-btn ${inCmp ? 'active' : ''}" onclick="event.stopPropagation(); addToCompare('${p.id}')" title="${t('তুলনা', 'Compare')}">⚖️</button>
           </div>
-        </article>
-      `;
+        </article>`;
     }
-
     function quickAddCard(pid, sid) {
       const p = state.products.find(x => x.id === pid), s = state.shops.find(x => x.id === sid);
       const off = p && p.offers.find(o => o.shopId === sid);
@@ -2689,129 +2771,198 @@
       `;
     }
 
-    /* ---------- SHOPS TAB ---------- */
+    /* ---------- SHOPS TAB (OPEN/CLOSED, WEEKLY OFF, SHOP REVIEWS & MAPS) ---------- */
+    function getShopMapLink(s) {
+      if (s && s.gps && s.gps.lat && s.gps.lng) return `https://maps.google.com/?q=${s.gps.lat},${s.gps.lng}`;
+      return `https://maps.google.com/?q=${encodeURIComponent((s.name || '') + ' ' + (s.area || '') + ' Uttar Dinajpur')}`;
+    }
     function renderShops() {
       const box = document.getElementById('shopsBody');
       if (selectedShopId) {
         const s = state.shops.find(x => x.id === selectedShopId);
         const prods = state.products.filter(p => p.offers.some(o => o.shopId === selectedShopId && o.stock > 0));
+        const sr = getShopRatingInfo(s);
+        const shopRevs = (state.reviews || []).filter(r => r.shopId === s.id);
         box.innerHTML = `
           <div class="surface-card">
-            <button class="btn btn-soft btn-xs" style="margin-bottom:10px;" onclick="selectedShopId=null; renderShops()">← ${t('সব দোকান', 'All Shops')}</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+              <button class="btn btn-soft btn-xs" onclick="selectedShopId=null; renderShops()">← ${t('সব দোকান', 'All Shops')}</button>
+              <span class="shop-status-pill ${s.isOpen !== false ? 'open' : 'closed'}">${s.isOpen !== false ? '🟢 ' + t('এখন খোলা আছে', 'Open Now') : '🔴 ' + t('সাময়িক বন্ধ', 'Closed Now')}</span>
+            </div>
             <h3 style="font-size:18px; font-weight:800;">🏪 ${s.name}</h3>
-            <p style="font-size:13px; color:var(--text-muted);">📍 ${s.area} • ★ ${s.rating} • ${prods.length} ${t('টি পণ্য উপলভ্য', 'items available')}</p>
+            <p style="font-size:13px; color:var(--text-muted); margin:4px 0 8px;">📍 ${s.area} • ★ ${sr.avg} (${sr.count || 1}+ ${t('রিভিউ', 'reviews')}) • 🕒 ${s.openHours || '10 AM – 9 PM'} ${s.weeklyOff && s.weeklyOff !== 'None' ? `• ${t('বন্ধ:', 'Off:')} ${s.weeklyOff}` : ''}</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="${getShopMapLink(s)}" target="_blank" rel="noopener" class="btn btn-outline btn-xs">🗺️ ${t('Google Maps লোকেশন', 'Directions')}</a>
+              <button class="btn btn-soft btn-xs" onclick="openRepairModal('${s.id}')">🛠️ ${t('এই দোকানে রিপেয়ার কোট', 'Ask Repair Quote')}</button>
+            </div>
           </div>
-          <div class="product-grid">
-            ${prods.map(p => {
-              const off = p.offers.find(o => o.shopId === selectedShopId);
-              return renderCalmCard({ ...p, activeOffers: getActiveOffers(p), minPrice: off.price, bestShop: s.name });
-            }).join('')}
-          </div>
-        `;
+          <div class="product-grid">${prods.map(p => { const off = p.offers.find(o => o.shopId === selectedShopId); return renderCalmCard({ ...p, activeOffers: getActiveOffers(p), minPrice: off.price, bestShop: s.name }); }).join('')}</div>
+          ${shopRevs.length ? `<div class="surface-card" style="margin-top:16px;"><h4 style="font-size:15px; font-weight:800; margin-bottom:10px;">⭐ ${t('ভেরিফায়েড দোকান রিভিউ', 'Verified Shop Reviews')} (${shopRevs.length})</h4>${shopRevs.map(r => `<div class="review-card"><div style="display:flex; justify-content:space-between; font-size:12.5px;"><strong>${r.userName} <span class="tag tag-sage" style="font-size:10px;">✓ Verified</span></strong><span style="color:var(--amber-700); font-weight:800;">★ ${r.shopRating}/5</span></div><p style="font-size:13px; margin-top:4px;">${r.comment}</p></div>`).join('')}</div>` : ''}`;
         return;
       }
       box.innerHTML = `<div class="shop-grid">${state.shops.filter(s => s.active).map(s => {
         const cnt = state.products.filter(p => p.offers.some(o => o.shopId === s.id && o.stock > 0)).length;
-        return `
-          <div class="shop-card">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div>
-                <h3 style="font-size:16px; font-weight:800;">🏪 ${s.name}</h3>
-                <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">📍 ${s.area}</div>
-              </div>
-              <span class="tag tag-amber">★ ${s.rating}</span>
-            </div>
-            <div style="display:flex; gap:7px; flex-wrap:wrap;">
-              <span class="tag tag-sage">✓ GST Invoice</span>
-              <span class="tag tag-petrol">${cnt} ${t('টি পণ্য', 'Items')}</span>
-            </div>
-            <button class="btn btn-soft btn-sm" style="width:100%;" onclick="selectedShopId='${s.id}'; renderShops()">${t('দোকানের স্টক দেখুন →', 'Browse Shop →')}</button>
+        const sr = getShopRatingInfo(s);
+        return `<div class="shop-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+            <div><h3 style="font-size:16px; font-weight:800;">🏪 ${s.name}</h3><div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">📍 ${s.area}</div><div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">🕒 ${s.openHours || '10 AM – 9 PM'} ${s.weeklyOff && s.weeklyOff !== 'None' ? `• Off: ${s.weeklyOff}` : ''}</div></div>
+            <span class="tag tag-amber">★ ${sr.avg}</span>
           </div>
-        `;
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="shop-status-pill ${s.isOpen !== false ? 'open' : 'closed'}">${s.isOpen !== false ? '🟢 Open' : '🔴 Closed'}</span>
+            <span class="tag tag-sage">✓ GST Bill</span>
+            <span class="tag tag-petrol">${cnt} ${t('টি পণ্য', 'Items')}</span>
+            ${s.emiAvailable !== false ? `<span class="tag tag-terra">💳 Shop EMI</span>` : ''}
+          </div>
+          <div style="display:flex; gap:7px;"><button class="btn btn-soft btn-sm" style="flex:1;" onclick="selectedShopId='${s.id}'; renderShops()">${t('স্টক দেখুন →', 'Browse →')}</button><a href="${getShopMapLink(s)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" title="Directions">🗺️</a></div>
+        </div>`;
       }).join('')}</div>`;
     }
-
     /* ---------- PRODUCT COMPARE SHEET ---------- */
-    function openProductModal(pid) {
-      const p = state.products.find(x => x.id === pid);
-      if (!p) return;
+    let pmSelectedVarIdx = 0, pmSelectedColorIdx = 0, pmActivePid = null, activeExchangeOffer = null;
+    function getProductVariants(p) {
+      if (Array.isArray(p.variants) && p.variants.length) return p.variants;
+      if (p.category === 'smartphones') return [{ label: '6GB / 128GB', delta: -1200 }, { label: '8GB / 128GB', delta: 0 }, { label: '8GB / 256GB', delta: 2000 }];
+      return [];
+    }
+    function getProductColors(p) {
+      if (Array.isArray(p.colors) && p.colors.length) return p.colors;
+      if (p.category === 'smartphones') return [{ name: 'Midnight Teal', hex: p.color || '#184745' }, { name: 'Titanium Grey', hex: '#5A656B' }, { name: 'Warm Sand', hex: '#D4A373' }];
+      return [{ name: 'Classic Black', hex: '#1F2937' }, { name: 'Pearl White', hex: '#E5E7EB' }];
+    }
+    function selectPmVariant(pid, idx) { pmSelectedVarIdx = idx; openProductModal(pid, true); }
+    function selectPmColor(pid, idx) { pmSelectedColorIdx = idx; openProductModal(pid, true); }
+    function shareProductWhatsApp(pid) {
+      const p = state.products.find(x => x.id === pid); if (!p) return;
       const offers = getActiveOffers(p);
-      const z = state.zones[state.pincode];
+      const minPr = offers.length ? offers[0].price : p.mrp;
+      const shopN = offers.length ? offers[0].shop.name : 'MobiBazar';
+      const deepLink = `${window.location.href.split('#')[0]}#product=${p.id}`;
+      const txt = `📱 ${p.name}\n💰 ${t('লোকাল সেরা দাম:', 'Lowest Local Price:')} ${fmtINR(minPr)} (${shopN})\n✓ ${t('আসল GST বিল ও সিল-প্যাকড IMEI যাচাই', 'Genuine GST Bill & Verified Shop')}\n🔗 ${deepLink}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+    }
+    function copyProductLink(pid) {
+      const link = `${window.location.href.split('#')[0]}#product=${pid}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(() => showToast(t('🔗 পণ্যের লিংক কপি হয়েছে!', '🔗 Link copied!')));
+      else showToast(link);
+    }
+    function openProductModal(pid, keepSelection = false) {
+      const p = state.products.find(x => x.id === pid); if (!p) return;
+      if (!keepSelection || pmActivePid !== pid) {
+        pmActivePid = pid;
+        const vTmp = getProductVariants(p);
+        pmSelectedVarIdx = vTmp.length > 1 ? 1 : 0;
+        pmSelectedColorIdx = 0;
+      }
+      const vars = getProductVariants(p), colors = getProductColors(p);
+      const selVar = vars[pmSelectedVarIdx] || null, selColor = colors[pmSelectedColorIdx] || null;
+      const delta = selVar ? Number(selVar.delta || 0) : 0;
+      const offers = getActiveOffers(p), z = state.zones[state.pincode], rInfo = getProductRatingInfo(p);
+      const lowestPrice = offers.length ? Math.max(99, offers[0].price + delta) : Math.max(99, p.mrp + delta);
+      const revs = (state.reviews || []).filter(r => r.productId === p.id);
+      const qnas = (state.qna || []).filter(q => q.productId === p.id);
+      const variantTag = [selVar ? selVar.label : '', selColor ? selColor.name : ''].filter(Boolean).join(' • ');
+
       document.getElementById('pmTitle').textContent = p.name;
       document.getElementById('pmBody').innerHTML = `
-        ${(p.photos && p.photos.length) ? `
-          <div class="pmodal-gallery-strip no-scrollbar">
-            ${p.photos.map((ph, idx) => `
-              <div class="pmodal-photo-thumb" onclick="openImageLightbox('${ph.dataUrl}','${p.name} — ${ph.label || ''}')">
-                <img src="${ph.dataUrl}" alt="${ph.label || p.name}" title="${ph.label || ''}" />
-              </div>
-            `).join('')}
-          </div>
-        ` : ''}
-        <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--bg-canvas); padding:16px; border-radius:16px; margin-bottom:16px;">
-          <div style="flex-shrink:0;">${(p.photos && p.photos.length) ? `<img src="${p.photos[0].dataUrl}" style="width:88px;height:106px;object-fit:cover;border-radius:12px;" />` : renderArt(p.iconType, p.color, 0.92)}</div>
+        ${(p.photos && p.photos.length) ? `<div class="pmodal-gallery-strip no-scrollbar">${p.photos.map(ph => `<div class="pmodal-photo-thumb" onclick="openImageLightbox('${ph.dataUrl}','${p.name} — ${ph.label || ''}')"><img src="${ph.dataUrl}" alt="${ph.label || p.name}" /></div>`).join('')}</div>` : ''}
+        <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--bg-canvas); padding:16px; border-radius:16px; margin-bottom:14px;">
+          <div style="flex-shrink:0;">${(p.photos && p.photos.length) ? `<img src="${p.photos[0].dataUrl}" style="width:88px;height:106px;object-fit:cover;border-radius:12px;" />` : renderArt(p.iconType, selColor ? selColor.hex : p.color, 0.92)}</div>
           <div style="flex:1; min-width:200px;">
-            <span class="tag tag-petrol">${p.brand} • ★ ${p.rating}</span>
-            <h4 style="font-size:17.5px; font-weight:800; margin:6px 0 4px;">${p.name}</h4>
-            <div style="font-size:13px; color:var(--text-body); margin-bottom:8px;">${p.display} • ${p.camera} • ${p.battery}</div>
-            <div style="font-size:12px; color:var(--sage-700); font-weight:700;">
-              ✓ ${t('আসল GST বিল ও', 'GST Bill &')} ${p.warranty} ${z && z.active ? `• 🚚 ${fmtINR(z.fee)} (${t(z.etaBn, z.etaEn)})` : ''}
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <span class="tag tag-petrol">${p.brand} • ★ ${rInfo.avg} (${rInfo.count || 1})</span>
+              <button class="btn btn-whatsapp btn-xs" onclick="shareProductWhatsApp('${p.id}')">📤 WhatsApp</button>
+              <button class="btn btn-outline btn-xs" onclick="copyProductLink('${p.id}')">🔗</button>
             </div>
+            <h4 style="font-size:17.5px; font-weight:800; margin:6px 0 4px;">${p.name}</h4>
+            <div style="font-size:13px; color:var(--text-body); margin-bottom:6px;">${p.display} • ${p.camera} • ${p.battery}</div>
+            <div style="font-size:12px; color:var(--sage-700); font-weight:700;">✓ ${t('আসল GST বিল, সিল-প্যাকড IMEI প্রুফ ও', 'GST Bill, IMEI Proof &')} ${p.warranty} ${z && z.active ? `• 🚚 ${fmtINR(z.fee)}` : ''}</div>
           </div>
         </div>
-        ${(p.specsMap && Object.keys(p.specsMap).length) ? `
-          <div style="background:var(--bg-canvas); border:1px solid var(--border); border-radius:14px; padding:12px 14px; margin-bottom:14px;">
-            <div style="font-size:13px; font-weight:800; margin-bottom:8px;">📋 ${t('বিস্তারিত ফিচার', 'Specifications')}</div>
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; font-size:12.5px;">
-              ${Object.entries(p.specsMap).map(([k, v]) => `<div><span style="color:var(--text-muted); text-transform:uppercase; font-size:10.5px; font-weight:700;">${k}:</span><br/><strong>${v}</strong></div>`).join('')}
-            </div>
-          </div>
-        ` : ''}
+        ${(vars.length || colors.length) ? `<div style="margin-bottom:12px;">
+          ${vars.length ? `<div style="font-size:12px; font-weight:800; color:var(--text-muted);">${t('ভ্যারিয়েন্ট (RAM / Storage):', 'Variant (RAM / Storage):')}</div><div class="variant-strip">${vars.map((v, idx) => `<button type="button" class="var-pill ${idx===pmSelectedVarIdx?'active':''}" onclick="selectPmVariant('${p.id}', ${idx})">${v.label} ${v.delta>0?`(+${fmtINR(v.delta)})`:v.delta<0?`(${fmtINR(v.delta)})`:''}</button>`).join('')}</div>` : ''}
+          ${colors.length ? `<div style="font-size:12px; font-weight:800; color:var(--text-muted);">${t('কালার:', 'Color:')}</div><div class="variant-strip">${colors.map((c, idx) => `<button type="button" class="color-swatch-pill ${idx===pmSelectedColorIdx?'active':''}" onclick="selectPmColor('${p.id}', ${idx})"><span class="swatch-dot" style="background:${c.hex};"></span>${c.name}</button>`).join('')}</div>` : ''}
+        </div>` : ''}
+        ${(p.specsMap && Object.keys(p.specsMap).length) ? `<div style="background:var(--bg-canvas); border:1px solid var(--border); border-radius:14px; padding:12px 14px; margin-bottom:14px;"><div style="font-size:13px; font-weight:800; margin-bottom:8px;">📋 ${t('বিস্তারিত ফিচার', 'Specifications')}</div><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; font-size:12.5px;">${Object.entries(p.specsMap).map(([k, v]) => `<div><span style="color:var(--text-muted); text-transform:uppercase; font-size:10.5px; font-weight:700;">${k}:</span><br/><strong>${v}</strong></div>`).join('')}</div></div>` : ''}
 
-        <h4 style="font-size:14.5px; font-weight:800; margin-bottom:10px;">${t('দোকান অনুযায়ী আসল দাম:', 'Verified Local Shop Offers:')}</h4>
-        ${offers.length ? offers.map((o, i) => `
-          <div class="offer-card ${i === 0 ? 'best' : ''}">
-            <div>
-              <div style="font-weight:800; font-size:14.5px;">🏪 ${o.shop.name} ${i === 0 ? `<span class="tag tag-terra">${t('সেরা দাম', 'Best Price')}</span>` : ''}</div>
-              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">📍 ${o.shop.area} • ${t(`স্টক: ${o.stock}টি`, `Stock: ${o.stock}`)}</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <h4 style="font-size:14.5px; font-weight:800;">🏪 ${t('লোকাল দোকানগুলোর লাইভ অফার:', 'Verified Local Shop Offers:')}</h4>
+          <button class="btn btn-soft btn-xs" onclick="openDorDamModal('${p.id}', ${lowestPrice}, '${variantTag.replace(/'/g,"")}')">🤝 ${t('সব দোকানে দরদাম করুন', 'Ask Best Quote')}</button>
+        </div>
+        ${offers.length ? offers.map((o, i) => {
+          const finalP = Math.max(99, o.price + delta), isOpen = o.shop.isOpen !== false;
+          return `<div class="offer-card ${i === 0 ? 'best' : ''}">
+            <div style="flex:1; min-width:190px;">
+              <div style="font-weight:800; font-size:14px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><span>🏪 ${o.shop.name}</span>${i === 0 ? `<span class="tag tag-terra" style="font-size:10px;">${t('সেরা দাম', 'Best')}</span>` : ''}<span class="shop-status-pill ${isOpen ? 'open' : 'closed'}">${isOpen ? '🟢 Open' : '🔴 Closed'}</span></div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">📍 ${o.shop.area} • ${t(`স্টক: ${o.stock}টি`, `Stock: ${o.stock}`)} ${o.shop.emiAvailable !== false ? '• 💳 Shop EMI' : ''}</div>
+              ${o.freeGift ? `<div class="gift-pill">🎁 ${o.freeGift}</div>` : ''}
             </div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <div style="text-align:right; margin-right:4px;">
-                <div style="font-size:18px; font-weight:800;">${fmtINR(o.price)}</div>
-                <div style="font-size:11px; color:var(--sage-700); font-weight:700;">${t('সাশ্রয়', 'Save')} ${fmtINR(p.mrp - o.price)}</div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+              <div style="text-align:right;"><div style="font-size:18px; font-weight:800;">${fmtINR(finalP)}</div><div style="font-size:11px; color:var(--sage-700); font-weight:700;">${t('সাশ্রয়', 'Save')} ${fmtINR(Math.max(0, (p.mrp + delta) - finalP))}</div></div>
+              <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
+                <button class="btn btn-outline btn-xs" onclick="lockPriceAndVisit('${p.id}','${o.shopId}',${finalP},'${variantTag.replace(/'/g,"")}','${(o.freeGift||'').replace(/'/g,"")}')">🔒 ${t('দাম লক', 'Lock 4h')}</button>
+                <button class="btn btn-soft btn-xs" onclick="addToCart('${p.id}','${o.shopId}',${finalP},'${variantTag.replace(/'/g,"")}')">+ ${t('কার্ট', 'Cart')}</button>
+                <button class="btn btn-terra btn-xs" onclick="buyNowDirect('${p.id}','${o.shopId}',${finalP},'${variantTag.replace(/'/g,"")}')">${t('কিনুন', 'Buy')}</button>
               </div>
-              <button class="btn btn-outline btn-xs" onclick="addToCart('${p.id}','${o.shopId}')">+ ${t('কার্ট', 'Cart')}</button>
-              <button class="btn btn-terra btn-xs" onclick="buyNowDirect('${p.id}','${o.shopId}')">${t('এখনই কিনুন', 'Buy Now')}</button>
             </div>
-          </div>
-        `).join('') : `<div class="auth-error show">${t('কোনো সক্রিয় দোকানে স্টক নেই।', 'Currently out of stock.')}</div>`}
+          </div>`;
+        }).join('') : `<div class="auth-error show">${t('স্টক নেই — নিচে অ্যালার্ট সেট করুন।', 'Out of stock — set an alert below.')}</div>`}
 
-        <div style="display:flex; justify-content:space-between; gap:10px; margin-top:14px; flex-wrap:wrap;">
-          <button class="btn btn-soft btn-sm" onclick="closeModal('productModal'); addToCompare('${p.id}'); switchTab('compare')">⚖️ ${t('অন্য ফোনের সাথে তুলনা', 'Compare Side-by-Side')}</button>
-          <button class="btn btn-outline btn-sm" onclick="toggleWishlist('${p.id}'); openProductModal('${p.id}')">${(state.wishlist||[]).includes(p.id) ? '❤️ Saved' : '🤍 Save'}</button>
+        <div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:12px;">
+          <button class="btn btn-primary btn-xs" onclick="openExchangeModal('${p.id}', ${lowestPrice})">🔄 ${t('পুরনো ফোন এক্সচেঞ্জ', 'Exchange Phone')}</button>
+          <button class="btn btn-outline btn-xs" onclick="openPriceAlertModal('${p.id}', ${lowestPrice})">🔔 ${t('দাম/স্টক অ্যালার্ট', 'Price/Stock Alert')}</button>
+          <button class="btn btn-soft btn-xs" onclick="closeModal('productModal'); addToCompare('${p.id}'); switchTab('compare')">⚖️ ${t('তুলনা', 'Compare')}</button>
+          <button class="btn btn-outline btn-xs" onclick="toggleWishlist('${p.id}'); openProductModal('${p.id}', true)">${(state.wishlist||[]).includes(p.id) ? '❤️ Saved' : '🤍 Save'}</button>
+        </div>
+
+        ${lowestPrice >= 3000 ? `<div class="pmodal-feature-box">
+          <div class="pmodal-feature-head"><h4>💳 ${t('সহজ EMI ক্যালকুলেটর', 'Local EMI Calculator')}</h4><span class="tag tag-sage">✓ Bajaj Finserv / Card EMI</span></div>
+          <div class="emi-grid">${[3,6,9,12].map(m => `<div class="emi-tile"><span>${m} ${t('মাস','Mo')}</span><strong>${fmtINR(Math.ceil(lowestPrice/m))}/m</strong><span style="font-size:9.5px;">0% No-Cost<br/>Std: ${fmtINR(Math.ceil((lowestPrice*(1+(0.14*m/12)))/m))}</span></div>`).join('')}</div>
+        </div>` : ''}
+
+        <div class="pmodal-feature-box">
+          <div class="pmodal-feature-head"><h4>💬 ${t('দোকানদারকে ১-ক্লিকে প্রশ্ন করুন', 'Quick Preset Q&A')}</h4><span class="tag tag-petrol">${qnas.length} Q&A</span></div>
+          <div class="qa-preset-list">
+            ${[
+              t('এই কালার/ভ্যারিয়েন্ট কি রেডি স্টকে আছে?', 'Is this color/variant in ready stock?'),
+              t('দোকানে Bajaj Finserv / Card EMI হবে?', 'Is Bajaj Finserv / Card EMI available?'),
+              t('সাথে ফ্রি গ্লাস ও ব্যাক কভার পাওয়া যাবে?', 'Free tempered glass & back cover included?'),
+              t('আজই ডেলিভারি বা দোকান থেকে নেওয়া যাবে?', 'Same-day pickup or delivery available?')
+            ].map(qTxt => `<button type="button" class="qa-preset-btn" onclick="askPresetQuestion('${p.id}','${offers[0]?offers[0].shopId:'s1'}','${qTxt.replace(/'/g,"")}')">❓ ${qTxt}</button>`).join('')}
+          </div>
+          ${qnas.length ? qnas.slice(0,4).map(q => `<div class="review-card" style="font-size:12.5px;"><div><strong>Q:</strong> ${q.question} <span style="color:var(--text-muted); font-size:11px;">— ${q.userName}</span></div>${q.answer ? `<div style="margin-top:4px; color:var(--sage-700);"><strong>A (${q.answeredBy}):</strong> ${q.answer}</div>` : `<div style="margin-top:4px; color:var(--amber-700); font-size:11.5px;">⏳ ${t('দোকানদারের উত্তরের অপেক্ষায়...', 'Awaiting reply...')}</div>`}</div>`).join('') : ''}
+        </div>
+
+        <div class="pmodal-feature-box">
+          <div class="pmodal-feature-head"><h4>⭐ ${t('ভেরিফায়েড ক্রেতাদের রিভিউ', 'Verified Buyer Reviews')} (${revs.length})</h4><button class="btn btn-outline btn-xs" onclick="openReviewModal('${p.id}','${offers[0]?offers[0].shopId:'s1'}')">✍️ ${t('রিভিউ লিখুন', 'Write Review')}</button></div>
+          ${revs.length ? revs.map(r => `<div class="review-card"><div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; font-size:12.5px;"><div><strong>${r.userName}</strong> ${r.verified ? `<span class="tag tag-sage" style="font-size:10px;">✓ Verified</span>` : ''}</div><div style="font-weight:800; color:var(--amber-700);">📱 ★${r.prodRating} • 🏪 ★${r.shopRating}</div></div><p style="font-size:12.5px; margin-top:4px; color:var(--text-body);">${r.comment}</p>${r.photo ? `<img src="${r.photo}" onclick="openImageLightbox('${r.photo}','Review by ${r.userName}')" style="width:66px;height:66px;object-fit:cover;border-radius:10px;margin-top:6px;cursor:pointer;border:1px solid var(--border);" />` : ''}<div style="font-size:10.5px; color:var(--text-muted); margin-top:3px;">${r.date}</div></div>`).join('') : `<div style="font-size:12px; color:var(--text-muted);">${t('প্রথম রিভিউ দিন!', 'Be the first to review!')}</div>`}
         </div>
       `;
       openModal('productModal');
     }
 
-    function addToCart(pid, sid) {
+    function addToCart(pid, sid, customPrice = null, variantLabel = '') {
       const p = state.products.find(x => x.id === pid), s = state.shops.find(x => x.id === sid);
       const off = p && p.offers.find(o => o.shopId === sid);
       if (!p || !s || !off || off.stock <= 0) return;
-      const ex = state.cart.find(c => c.productId === pid && c.shopId === sid);
+      const finalPrice = customPrice !== null ? Number(customPrice) : off.price;
+      const itemLabel = variantLabel ? `${p.name} [${variantLabel}]` : p.name;
+      const ex = state.cart.find(c => c.productId === pid && c.shopId === sid && c.productName === itemLabel);
       if (ex) { if (ex.qty < off.stock) ex.qty++; else { showToast(t('সর্বোচ্চ স্টক যোগ হয়েছে', 'Max stock reached')); return; } }
-      else state.cart.push({ productId: pid, productName: p.name, shopId: sid, shopName: s.name, price: off.price, qty: 1, commRate: p.commRate || s.commissionRate });
+      else state.cart.push({ productId: pid, productName: itemLabel, shopId: sid, shopName: s.name, price: finalPrice, freeGift: off.freeGift || '', qty: 1, commRate: p.commRate || s.commissionRate });
       saveState(); updateCartBadge(); closeModal('productModal');
       showToast(t('🛒 কার্টে যুক্ত হয়েছে', '🛒 Added to cart'));
       switchTab('cart');
     }
 
-    function buyNowDirect(pid, sid) {
+    function buyNowDirect(pid, sid, customPrice = null, variantLabel = '') {
       const p = state.products.find(x => x.id === pid), s = state.shops.find(x => x.id === sid);
       const off = p && p.offers.find(o => o.shopId === sid);
       if (!p || !s || !off || off.stock <= 0) return;
-      if (!state.cart.find(c => c.productId === pid && c.shopId === sid)) {
-        state.cart.push({ productId: pid, productName: p.name, shopId: sid, shopName: s.name, price: off.price, qty: 1, commRate: p.commRate || s.commissionRate });
+      const finalPrice = customPrice !== null ? Number(customPrice) : off.price;
+      const itemLabel = variantLabel ? `${p.name} [${variantLabel}]` : p.name;
+      if (!state.cart.find(c => c.productId === pid && c.shopId === sid && c.productName === itemLabel)) {
+        state.cart.push({ productId: pid, productName: itemLabel, shopId: sid, shopName: s.name, price: finalPrice, freeGift: off.freeGift || '', qty: 1, commRate: p.commRate || s.commissionRate });
       }
       saveState(); updateCartBadge(); closeModal('productModal');
       openCheckoutModal();
@@ -2851,7 +3002,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
               <div>
                 <div style="font-weight:700; font-size:14.5px;">${c.productName}</div>
-                <div style="font-size:12.5px; color:var(--sage-700); font-weight:600;">🏪 ${c.shopName}</div>
+                <div style="font-size:12.5px; color:var(--sage-700); font-weight:600;">🏪 ${c.shopName}</div>${c.freeGift ? `<div class="gift-pill">🎁 ${c.freeGift}</div>` : ''}
               </div>
               <div style="display:flex; align-items:center; gap:12px;">
                 <div class="qty-stepper">
@@ -2926,8 +3077,9 @@
               <button type="button" class="slot-btn ${deliverySlot === 'tmrw_eve' ? 'active' : ''}" onclick="deliverySlot='tmrw_eve'; openCheckoutModal()">${t('কাল বিকাল ৪–৭টা', 'Tomorrow 4–7')}</button>
             </div>
           </div>
+          ${activeExchangeOffer ? `<div style="display:flex; justify-content:space-between; align-items:center; padding:10px 13px; border-radius:12px; background:var(--bg-terra); font-size:12.5px; font-weight:700; margin-bottom:10px;"><span>🔄 ${t('পুরনো ফোন এক্সচেঞ্জ:', 'Exchange:')} ${activeExchangeOffer.brand} ${activeExchangeOffer.model} (−${fmtINR(activeExchangeOffer.value)})</span><button type="button" class="btn btn-outline btn-xs" onclick="activeExchangeOffer=null; openCheckoutModal()">✕</button></div>` : ''}
           <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:800; padding:12px 14px; background:var(--bg-canvas); border-radius:12px; margin-bottom:14px;">
-            <span>${t('মোট প্রদেয়:', 'Total:')}</span><span>${fmtINR(calc.total)}</span>
+            <span>${t('মোট প্রদেয়:', 'Total Payable:')}</span><span>${fmtINR(Math.max(0, calc.total - (activeExchangeOffer ? activeExchangeOffer.value : 0)))}</span>
           </div>
           <button type="submit" class="btn btn-terra btn-lg" style="width:100%;">${t('অর্ডার প্লেস করুন', 'Place Order')}</button>
         </form>
@@ -2957,10 +3109,10 @@
         createdAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
         customer: { name: document.getElementById('coName').value.trim(), phone: document.getElementById('coPhone').value.trim(), address: document.getElementById('coAddress').value.trim(), pincode: pin },
         payment: document.getElementById('coPay').value, status: 'Order Received',
-        deliveryFee: calc.fee, subtotal: sub, total: calc.total, commission: comm, deliverySlot,
+        deliveryFee: calc.fee, subtotal: sub, exchange: activeExchangeOffer ? JSON.parse(JSON.stringify(activeExchangeOffer)) : null, total: Math.max(0, calc.total - (activeExchangeOffer ? activeExchangeOffer.value : 0)), commission: comm, deliverySlot, imeiNumber: '', imeiPhoto: null, gstBillPhoto: null, warrantyMonths: 12,
         items: JSON.parse(JSON.stringify(state.cart))
       };
-      state.orders.unshift(order); state.cart = []; appliedCoupon = null;
+      state.orders.unshift(order); state.cart = []; appliedCoupon = null; activeExchangeOffer = null;
       saveState(); updateCartBadge();
 
       const wa = (state.settings.whatsappPhone || '919800000000').replace(/\D/g, '');
@@ -3003,6 +3155,12 @@
             <div class="list-row-left"><div class="list-ico">📦</div><div><strong>${t('আমার অর্ডারসমূহ', 'My Orders')}</strong><div style="font-size:12px; color:var(--text-muted);">${myOrders.length} ${t('টি অর্ডার', 'orders')}</div></div></div>
             <span>›</span>
           </button>
+          <button class="list-row" onclick="openBillVaultModal()"><div class="list-row-left"><div class="list-ico">🗂️</div><div><strong>${t('ডিজিটাল GST বিল ও ওয়ারেন্টি ভল্ট', 'Digital GST Bill & Warranty Vault')}</strong><div style="font-size:12px; color:var(--text-muted);">${t('IMEI, GST বিল ও ওয়ারেন্টি কাউন্টডাউন', 'IMEI, GST bills & warranty countdown')}</div></div></div><span>›</span></button>
+          <button class="list-row" onclick="openMyLocksModal()"><div class="list-row-left"><div class="list-ico">🔒</div><div><strong>${t('লক করা দাম ও দোকান ভিজিট (০% চার্জ)', 'Price Locks & Shop Visits')}</strong><div style="font-size:12px; color:var(--text-muted);">${(state.priceLocks||[]).filter(l=>l.expiresAt > Date.now()).length} ${t('টি সক্রিয় লক', 'active locks')}</div></div></div><span>›</span></button>
+          <button class="list-row" onclick="openMyQuotesModal()"><div class="list-row-left"><div class="list-ico">🤝</div><div><strong>${t('আমার লাইভ দরদাম (Best Quotes)', 'My Live Dor-Dam Quotes')}</strong><div style="font-size:12px; color:var(--text-muted);">${(state.quotes||[]).length} ${t('টি রিকোয়েস্ট', 'requests')}</div></div></div><span>›</span></button>
+          <button class="list-row" onclick="openRepairModal()"><div class="list-row-left"><div class="list-ico">🛠️</div><div><strong>${t('লোকাল মোবাইল রিপেয়ার কোট', 'Local Mobile Repair Quotes')}</strong><div style="font-size:12px; color:var(--text-muted);">${(state.repairRequests||[]).length} ${t('টি রিকোয়েস্ট', 'requests')}</div></div></div><span>›</span></button>
+          <button class="list-row" onclick="openExchangeModal()"><div class="list-row-left"><div class="list-ico">🔄</div><div><strong>${t('পুরনো ফোন এক্সচেঞ্জ ক্যালকুলেটর', 'Old Phone Exchange Estimator')}</strong><div style="font-size:12px; color:var(--text-muted);">${t('তাৎক্ষণিক এক্সচেঞ্জ দাম জানুন', 'Instant exchange value')}</div></div></div><span>›</span></button>
+          <button class="list-row" onclick="openMyAlertsModal()"><div class="list-row-left"><div class="list-ico">🔔</div><div><strong>${t('দাম কমা ও স্টক অ্যালার্ট', 'Price Drop & Stock Alerts')}</strong><div style="font-size:12px; color:var(--text-muted);">${(state.alerts||[]).filter(a=>a.triggered).length} ${t('টি নতুন অ্যালার্ট', 'triggered')}</div></div></div><span>›</span></button>
           <button class="list-row" onclick="openWishlistModal()">
             <div class="list-row-left"><div class="list-ico">❤️</div><div><strong>${t('সেভ করা পণ্য (উইশলিস্ট)', 'Saved Wishlist')}</strong><div style="font-size:12px; color:var(--text-muted);">${(state.wishlist||[]).length} ${t('টি পণ্য', 'items')}</div></div></div>
             <span>›</span>
@@ -3041,7 +3199,7 @@
         </div>
 
         ${u ? `<button class="btn btn-danger-soft" style="width:100%;" onclick="logoutCustomer()">🚪 ${t('লগ আউট করুন', 'Sign Out')}</button>` : ''}
-        <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:14px;">MobiBazar Live v14 • Uttar Dinajpur</div>
+        <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:14px;">MobiBazar Live v15 • Uttar Dinajpur</div>
       `;
     }
 
@@ -3142,26 +3300,36 @@
       const box = document.getElementById('trRes');
       if (!o) { box.innerHTML = `<div class="auth-error show">${t('অর্ডার পাওয়া যায়নি।', 'Order not found.')}</div>`; return; }
       const steps = ORDER_STATUSES.filter(s => s.key !== 'Cancelled'), ci = steps.findIndex(s => s.key === o.status);
+      const canCancel = ['Order Received', 'Stock Verified', 'Seller Confirmed'].includes(o.status);
+      const retReq = (state.returnRequests || []).find(r => r.orderId === o.id);
       box.innerHTML = `
         <div style="background:var(--bg-canvas); padding:14px; border-radius:14px; margin-bottom:12px;">
-          <div style="display:flex; justify-content:space-between;"><strong>${o.id}</strong><span class="tag ${statusMeta(o.status).cls}">${t(statusMeta(o.status).bn, statusMeta(o.status).en)}</span></div>
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;"><strong>${o.id}</strong><span class="tag ${statusMeta(o.status).cls}">${t(statusMeta(o.status).bn, statusMeta(o.status).en)}</span></div>
           <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">${o.customer.name} • ${o.customer.address}</div>
-          <div style="font-size:13.5px; font-weight:800; margin-top:6px;">${fmtINR(o.total)} (${o.payment})</div>
+          <div style="font-size:13.5px; font-weight:800; margin-top:6px;">${fmtINR(o.total)} (${o.payment}) ${o.exchange ? `<span class="tag tag-terra">🔄 Exchange: −${fmtINR(o.exchange.value)}</span>` : ''}</div>
+          ${o.cancelReason ? `<div style="font-size:12px; color:var(--rose-700); margin-top:4px;">❌ ${t('বাতিলের কারণ:', 'Cancelled:')} ${o.cancelReason}</div>` : ''}
         </div>
+        ${(o.imeiNumber || o.imeiPhoto) ? `<div class="imei-proof-box"><div><div style="font-size:13px; font-weight:800; color:var(--sage-700);">🛡️ ${t('ডিসপ্যাচ-পূর্ব সিল-প্যাকড ও IMEI প্রুফ', 'Pre-Dispatch Sealed Box & IMEI Proof')}</div>${o.imeiNumber ? `<div style="font-size:12.5px; font-weight:800; margin-top:2px;">IMEI: <code>${o.imeiNumber}</code></div>` : ''}<div style="font-size:11px; color:var(--text-muted);">${t('টাকা দেওয়ার আগে বক্সের IMEI মিলিয়ে নিন।', 'Match IMEI on sealed box before paying.')}</div></div>${o.imeiPhoto ? `<img src="${o.imeiPhoto}" onclick="openImageLightbox('${o.imeiPhoto}','Sealed Box IMEI — ${o.id}')" style="width:66px;height:66px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid var(--sage-700);" />` : ''}</div>` : ''}
+        ${retReq ? `<div class="status-banner ${retReq.status==='Resolved'?'approved':'pending'}" style="margin-bottom:10px;">🔄 ${t('রিটার্ন স্ট্যাটাস:', 'Return Status:')} <strong>${retReq.status}</strong> — ${retReq.reason}</div>` : ''}
         <div class="timeline">${steps.map((s, idx)=>`<div class="tl-step ${idx<ci?'done':idx===ci?'done current':''}"><span style="font-size:13px; font-weight:${idx<=ci?'700':'500'};">${t(s.bn,s.en)}</span></div>`).join('')}</div>
-      `;
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+          ${canCancel ? `<button class="btn btn-danger-soft btn-xs" onclick="openCancelOrderModal('${o.id}')">❌ ${t('অর্ডার বাতিল', 'Cancel')}</button>` : ''}
+          ${o.status === 'Delivered' && !retReq ? `<button class="btn btn-outline btn-xs" onclick="openReturnIssueModal('${o.id}')">🔄 ${t('রিটার্ন / সমস্যা', 'Return / Issue')}</button>` : ''}
+          ${o.status === 'Delivered' ? `<button class="btn btn-soft btn-xs" onclick="openReviewModal('${o.items[0].productId}','${o.items[0].shopId}', true)">⭐ ${t('রিভিউ দিন', 'Review')}</button>` : ''}
+          <button class="btn btn-outline btn-xs" onclick="openInvoiceModal('${o.id}')">🧾 ${t('স্লিপ / বিল', 'Slip / Bill')}</button>
+        </div>`;
     }
-
     function openMyOrdersModal() {
       const u = getUser(); if (!u) { openAuthModal('signin'); return; }
-      const list = state.orders.filter(o => o.userId === u.id || o.customer.phone === u.phone);
+      const list = state.orders.filter(o => o.userId === u.id || normPhone(o.customer.phone) === normPhone(u.phone));
       document.getElementById('ordModTitle').textContent = t(`📦 আমার অর্ডার (${list.length})`, `📦 My Orders (${list.length})`);
-      document.getElementById('ordModBody').innerHTML = list.length ? list.map(o => `
-        <div class="offer-card">
-          <div><strong>${o.id}</strong> <span class="tag ${statusMeta(o.status).cls}">${t(statusMeta(o.status).bn, statusMeta(o.status).en)}</span><div style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">${o.items.map(i=>i.productName).join(', ')}</div></div>
-          <div style="display:flex; gap:7px; align-items:center;"><strong>${fmtINR(o.total)}</strong><button class="btn btn-soft btn-xs" onclick="closeModal('ordersModal'); openTrackModal('${o.id}')">${t('ট্র্যাক','Track')}</button><button class="btn btn-outline btn-xs" onclick="openInvoiceModal('${o.id}')">🧾</button></div>
-        </div>
-      `).join('') : `<div style="text-align:center; padding:32px; color:var(--text-muted);">${t('কোনো অর্ডার নেই।', 'No orders yet.')}</div>`;
+      document.getElementById('ordModBody').innerHTML = list.length ? list.map(o => {
+        const canCancel = ['Order Received', 'Stock Verified', 'Seller Confirmed'].includes(o.status);
+        return `<div class="offer-card">
+          <div style="flex:1; min-width:190px;"><strong>${o.id}</strong> <span class="tag ${statusMeta(o.status).cls}">${t(statusMeta(o.status).bn, statusMeta(o.status).en)}</span>${o.imeiNumber ? `<span class="tag tag-sage" style="font-size:10px;">🛡️ IMEI</span>` : ''}<div style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">${o.items.map(i=>i.productName).join(', ')}</div></div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><strong>${fmtINR(o.total)}</strong><button class="btn btn-soft btn-xs" onclick="closeModal('ordersModal'); openTrackModal('${o.id}')">${t('ট্র্যাক','Track')}</button>${canCancel ? `<button class="btn btn-danger-soft btn-xs" onclick="closeModal('ordersModal'); openCancelOrderModal('${o.id}')">❌</button>` : ''}${o.status === 'Delivered' ? `<button class="btn btn-outline btn-xs" onclick="closeModal('ordersModal'); openReturnIssueModal('${o.id}')">🔄</button>` : ''}<button class="btn btn-outline btn-xs" onclick="openInvoiceModal('${o.id}')">🧾</button></div>
+        </div>`;
+      }).join('') : `<div style="text-align:center; padding:32px; color:var(--text-muted);">${t('কোনো অর্ডার নেই।', 'No orders yet.')}</div>`;
       openModal('ordersModal');
     }
 
@@ -4433,346 +4601,248 @@
     function renderSellerDashboard() {
       const shop = getCurrentShop();
       if (!shop) { switchView('gateway'); return; }
-
+      const isOpen = shop.isOpen !== false;
       document.getElementById('sellerShopTitle').textContent = shop.name;
-      document.getElementById('sellerShopMeta').textContent = `✓ Verified • 📍 ${shop.area} • Comm: ${shop.commissionRate}%`;
+      document.getElementById('sellerShopMeta').textContent = `${isOpen ? '🟢 Open' : '🔴 Closed'} • 📍 ${shop.area} • Comm: ${shop.commissionRate}%`;
       document.getElementById('slViewAppLbl').textContent = t('অ্যাপ দেখুন', 'View App');
 
-      // Compute shop-specific products & orders
       const myListings = [];
-      state.products.forEach(p => {
-        p.offers.forEach((o, oi) => {
-          if (o.shopId === shop.id) myListings.push({ prod: p, offer: o, offerIdx: oi });
-        });
-      });
-
+      state.products.forEach(p => { p.offers.forEach((o, oi) => { if (o.shopId === shop.id) myListings.push({ prod: p, offer: o, offerIdx: oi }); }); });
       const myOrders = state.orders.filter(o => o.items.some(i => i.shopId === shop.id));
+      const myLocks = (state.priceLocks || []).filter(l => l.shopId === shop.id);
+      const openQuotes = (state.quotes || []).filter(q => q.status === 'Open');
+      const myQnas = (state.qna || []).filter(q => q.shopId === shop.id || !q.shopId);
+      const openRepairs = (state.repairRequests || []).filter(r => r.status === 'Open' || r.bookedShopId === shop.id);
+      const myReturns = (state.returnRequests || []).filter(r => r.shopId === shop.id);
+
       let grossSales = 0, commDeducted = 0;
       myOrders.filter(o => o.status !== 'Cancelled').forEach(o => {
-        o.items.forEach(i => {
-          if (i.shopId === shop.id) {
-            const v = i.price * i.qty;
-            grossSales += v;
-            commDeducted += Math.round(v * ((i.commRate || shop.commissionRate) / 100));
-          }
-        });
+        o.items.forEach(i => { if (i.shopId === shop.id) { const v = i.price * i.qty; grossSales += v; commDeducted += Math.round(v * ((i.commRate || shop.commissionRate) / 100)); } });
       });
 
       const tabs = [
         { id: 'overview', bn: '📊 আমার স্টোর', en: '📊 Overview' },
-        { id: 'add',      bn: '➕ প্রোডাক্ট / অ্যাক্সেসরিজ লিস্ট', en: '➕ Add Product / Accessory' },
-        { id: 'listings', bn: `📱 আমার পণ্য (${myListings.length})`, en: `📱 My Listings (${myListings.length})` },
-        { id: 'orders',   bn: `📦 স্টোরের অর্ডার (${myOrders.length})`, en: `📦 Store Orders (${myOrders.length})` }
+        { id: 'add',      bn: '➕ পণ্য লিস্ট', en: '➕ Add Product' },
+        { id: 'listings', bn: `📱 আমার পণ্য (${myListings.length})`, en: `📱 Listings (${myListings.length})` },
+        { id: 'orders',   bn: `📦 অর্ডার ও IMEI (${myOrders.length})`, en: `📦 Orders (${myOrders.length})` },
+        { id: 'quotes',   bn: `🤝 দরদাম ও লক (${openQuotes.length + myLocks.length})`, en: `🤝 Quotes (${openQuotes.length + myLocks.length})` },
+        { id: 'qna',      bn: `💬 প্রশ্নোত্তর (${myQnas.filter(x=>!x.answer).length})`, en: `💬 Q&A (${myQnas.filter(x=>!x.answer).length})` },
+        { id: 'repairs',  bn: `🛠️ রিপেয়ার ও রিটার্ন (${openRepairs.length + myReturns.length})`, en: `🛠️ Repairs (${openRepairs.length + myReturns.length})` }
       ];
-      document.getElementById('sellerTabs').innerHTML = tabs.map(tb => `
-        <button class="seller-tab ${sellerTab === tb.id ? 'active' : ''}" onclick="sellerTab='${tb.id}'; renderSellerDashboard()">${t(tb.bn, tb.en)}</button>
-      `).join('');
-
+      document.getElementById('sellerTabs').innerHTML = tabs.map(tb => `<button class="seller-tab ${sellerTab === tb.id ? 'active' : ''}" onclick="sellerTab='${tb.id}'; renderSellerDashboard()">${t(tb.bn, tb.en)}</button>`).join('');
       const box = document.getElementById('sellerContent');
 
       if (sellerTab === 'overview') {
         box.innerHTML = `
           <div class="kpi-grid">
-            <div class="kpi-card"><div class="kpi-label">${t('লিস্টেড পণ্য ও অ্যাক্সেসরিজ', 'Listed Items')}</div><div class="kpi-val">${myListings.length}</div></div>
-            <div class="kpi-card"><div class="kpi-label">${t('স্টোরের মোট অর্ডার', 'Store Orders')}</div><div class="kpi-val">${myOrders.length}</div></div>
+            <div class="kpi-card"><div class="kpi-label">${t('লিস্টেড পণ্য', 'Listed Items')}</div><div class="kpi-val">${myListings.length}</div></div>
+            <div class="kpi-card"><div class="kpi-label">${t('স্টোর অর্ডার', 'Orders')}</div><div class="kpi-val">${myOrders.length}</div></div>
             <div class="kpi-card"><div class="kpi-label">${t('মোট বিক্রি', 'Gross Sales')}</div><div class="kpi-val">${fmtINR(grossSales)}</div></div>
-            <div class="kpi-card"><div class="kpi-label">${t('আপনার নিট পাওনা', 'Your Net Payout')}</div><div class="kpi-val" style="color:var(--sage-700);">${fmtINR(grossSales - commDeducted)}</div></div>
+            <div class="kpi-card"><div class="kpi-label">${t('নিট পাওনা', 'Net Payout')}</div><div class="kpi-val" style="color:var(--sage-700);">${fmtINR(grossSales - commDeducted)}</div></div>
+          </div>
+          <div class="surface-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+              <div><h3 style="font-size:15.5px; font-weight:800;">🕒 ${t('দোকান খোলা / বন্ধ ও সময়সূচি', 'Shop Open / Closed Status & Hours')}</h3><p style="font-size:12px; color:var(--text-muted);">${t('ক্রেতারা অর্ডারের আগেই দোকানের লাইভ স্ট্যাটাস দেখতে পাবেন।', 'Buyers see live Open/Closed status before ordering.')}</p></div>
+              <button class="btn ${isOpen ? 'btn-primary' : 'btn-danger-soft'} btn-sm" onclick="sellerToggleShopOpen()">${isOpen ? '🟢 ' + t('খোলা আছে (বন্ধ করতে ক্লিক)', 'Open (Tap to Close)') : '🔴 ' + t('বন্ধ আছে (খুলতে ক্লিক)', 'Closed (Tap to Open)')}</button>
+            </div>
+            <form onsubmit="sellerSaveShopHours(event)" class="form-grid" style="grid-template-columns:1.2fr 1fr auto; align-items:end;">
+              <div class="form-group" style="margin:0;"><label>${t('খোলার সময়', 'Shop Hours')}</label><input id="shHours" value="${shop.openHours || '10:00 AM – 9:00 PM'}" /></div>
+              <div class="form-group" style="margin:0;"><label>${t('সাপ্তাহিক বন্ধ', 'Weekly Off')}</label><select id="shWeeklyOff">${['None','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].map(d => `<option value="${d}" ${(shop.weeklyOff||'None')===d?'selected':''}>${d}</option>`).join('')}</select></div>
+              <button type="submit" class="btn btn-soft btn-sm">💾 ${t('সেভ', 'Save')}</button>
+            </form>
           </div>
           <div class="surface-card" style="display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; background:var(--bg-mint);">
-            <div>
-              <h3 style="font-size:16.5px; font-weight:800;">✨ ${t('আপনার দোকানের নতুন ফোন বা অ্যাক্সেসরিজ লিস্ট করুন', 'Publish New Mobiles or Accessories Live')}</h3>
-              <p style="font-size:13px; color:var(--text-body);">${t('চার্জার, ইয়ারবাড, ব্যাক কভার, টেম্পার্ড গ্লাস, পাওয়ারব্যাংক বা স্মার্টফোন—যেকোনো পণ্য সাথে সাথে MobiBazar ওয়েবসাইটে লাইভ হবে।', 'Chargers, earbuds, covers, tempered glass, powerbanks or smartphones — go live on MobiBazar immediately.')}</p>
-            </div>
+            <div><h3 style="font-size:16px; font-weight:800;">✨ ${t('ফ্রি গিফট ও ভ্যারিয়েন্টসহ নতুন পণ্য লিস্ট করুন', 'Publish New Mobiles or Accessories')}</h3><p style="font-size:13px; color:var(--text-body);">${t('৭–৮টি ছবি, ইনবিল্ট ফিচার ও ফ্রি গিফট ব্যাজ দিয়ে সাথে সাথে লাইভ করুন।', 'Add 7–8 photos, built-in specs & Free Gift badge.')}</p></div>
             <button class="btn btn-terra" onclick="sellerTab='add'; renderSellerDashboard()">+ ${t('নতুন পণ্য লিস্ট করুন', 'Add Product Now')}</button>
-          </div>
-        `;
+          </div>`;
       } else if (sellerTab === 'add') {
         const schema = LISTING_SCHEMAS[sellerDraftCat] || LISTING_SCHEMAS.smartphones;
-        const totalSlots = schema.maxPhotos || 8;
-        const minReq = schema.minPhotos || 7;
+        const totalSlots = schema.maxPhotos || 8, minReq = schema.minPhotos || 7;
         const uploadedCount = sellerDraftPhotos.slice(0, totalSlots).filter(Boolean).length;
         const labels = state.lang === 'bn' ? schema.slotLabelsBn : schema.slotLabelsEn;
-
         const photoSlotsHtml = Array.from({ length: totalSlots }, (_, idx) => {
-          const item = sellerDraftPhotos[idx];
-          const lbl = labels[idx] || `${t('ফটো', 'Photo')} ${idx + 1}`;
+          const item = sellerDraftPhotos[idx], lbl = labels[idx] || `${t('ফটো', 'Photo')} ${idx + 1}`;
           if (item && item.dataUrl) {
-            return `
-              <div class="photo-slot-card uploaded" onclick="triggerSlotUpload(${idx})">
-                <span class="slot-check-badge" title="Uploaded">✓</span>
-                <button type="button" class="slot-remove-btn" onclick="event.stopPropagation(); clearSlotPhoto(${idx})" title="Remove">×</button>
-                <img src="${item.dataUrl}" alt="${lbl}" />
-                <div class="slot-caption-bar">${idx + 1}. ${lbl}</div>
-              </div>
-            `;
+            return `<div class="photo-slot-card uploaded" onclick="triggerSlotUpload(${idx})"><span class="slot-check-badge">✓</span><button type="button" class="slot-remove-btn" onclick="event.stopPropagation(); clearSlotPhoto(${idx})">×</button><img src="${item.dataUrl}" alt="${lbl}" /><div class="slot-caption-bar">${idx + 1}. ${lbl}</div></div>`;
           }
-          return `
-            <div class="photo-slot-card" onclick="triggerSlotUpload(${idx})">
-              <span class="slot-plus-ico">+</span>
-              <span class="slot-lbl-txt">${idx + 1}. ${lbl}</span>
-              <span class="slot-req-tag">${idx < minReq ? t('আবশ্যক', 'Required') : t('ঐচ্ছিক', 'Optional')}</span>
-            </div>
-          `;
+          return `<div class="photo-slot-card" onclick="triggerSlotUpload(${idx})"><span class="slot-plus-ico">+</span><span class="slot-lbl-txt">${idx + 1}. ${lbl}</span><span class="slot-req-tag">${idx < minReq ? t('আবশ্যক', 'Required') : t('ঐচ্ছিক', 'Optional')}</span></div>`;
         }).join('');
-
         box.innerHTML = `
           <div class="adm-grid-2">
             <div class="surface-card" style="margin:0;">
               <h3 style="font-size:16px; font-weight:800; margin-bottom:10px;">➕ ${t('নতুন প্রোডাক্ট বা অ্যাক্সেসরিজ লিস্ট করুন', 'List Product or Accessory')}</h3>
               <div class="auth-error" id="slpErr"></div>
               <form onsubmit="sellerPublishNewProduct(event)" class="form-grid">
-                <div class="form-group full"><label>${t('পণ্যের নাম / মডেল *', 'Product / Model Name *')}</label><input id="slpName" required placeholder="${t('যেমন: Redmi Note 14 5G বা boAt Eardrops / Back Cover', 'e.g., Redmi Note 14 5G / ANC Eardrops / Cover')}" /></div>
+                <div class="form-group full"><label>${t('পণ্যের নাম / মডেল *', 'Product / Model Name *')}</label><input id="slpName" required placeholder="Redmi Note 14 5G / boAt Eardrops / Back Cover" /></div>
                 <div class="form-group"><label>${t('ব্র্যান্ড *', 'Brand *')}</label><input id="slpBrand" required placeholder="Xiaomi / Samsung / boAt" /></div>
-                <div class="form-group"><label>${t('ক্যাটাগরি (ফিচার অনুযায়ী বদলাবে) *', 'Category (Changes Spec Fields) *')}</label>
+                <div class="form-group"><label>${t('ক্যাটাগরি *', 'Category *')}</label>
                   <select id="slpCat" onchange="handleSellerDraftCatChange(this.value)">
-                    <option value="smartphones" ${sellerDraftCat==='smartphones'?'selected':''}>${t('📱 স্মার্টফোন (৭–৮টি ফটো আবশ্যক)', '📱 Smartphones (7–8 Photos)')}</option>
+                    <option value="smartphones" ${sellerDraftCat==='smartphones'?'selected':''}>${t('📱 স্মার্টফোন (৭–৮টি ফটো)', '📱 Smartphones (7–8 Photos)')}</option>
                     <option value="audio" ${sellerDraftCat==='audio'?'selected':''}>${t('🎧 ইয়ারড্রপস, হেডফোন ও পাওয়ারব্যাংক', '🎧 Eardrops, Headphones & Power')}</option>
-                    <option value="accessories" ${sellerDraftCat==='accessories'?'selected':''}>${t('🔌 ফোন কভার, চার্জার ও অ্যাক্সেসরিজ', '🔌 Phone Cover, Charger & Accessories')}</option>
+                    <option value="accessories" ${sellerDraftCat==='accessories'?'selected':''}>${t('🔌 ফোন কভার, চার্জার ও অ্যাক্সেসরিজ', '🔌 Cover, Charger & Accessories')}</option>
                     <option value="gadgets" ${sellerDraftCat==='gadgets'?'selected':''}>${t('⌚ স্মার্টওয়াচ ও গ্যাজেট', '⌚ Smartwatch & Gadgets')}</option>
                   </select>
                 </div>
                 <div class="form-group"><label>MRP (₹) *</label><input type="number" id="slpMrp" required min="50" placeholder="19999" /></div>
-                <div class="form-group"><label>${t('আপনার দোকানের দাম (₹) *', 'Your Shop Price (₹) *')}</label><input type="number" id="slpPrice" required min="20" placeholder="17499" /></div>
-                <div class="form-group"><label>${t('স্টক সংখ্যা *', 'Stock *')}</label><input type="number" id="slpStock" required min="1" value="8" /></div>
+                <div class="form-group"><label>${t('দোকানের দাম (₹) *', 'Shop Price (₹) *')}</label><input type="number" id="slpPrice" required min="20" placeholder="17499" /></div>
+                <div class="form-group"><label>${t('স্টক *', 'Stock *')}</label><input type="number" id="slpStock" required min="1" value="8" /></div>
                 <div class="form-group"><label>${t('ওয়ারেন্টি', 'Warranty')}</label><input id="slpWar" value="${sellerDraftCat==='smartphones'?'1 Year Brand Warranty':'6 Months Warranty'}" /></div>
-
-                <div class="form-group full" style="margin:0;">
-                  <div class="spec-section-box">
-                    <div class="spec-section-title">
-                      <span>📋 ${t('ইনবিল্ট ফিচার ঘর (শুধু আপনার পণ্যের মান লিখুন)', 'Built-In Feature Slots (Just Fill Values)')}</span>
-                      <span class="tag tag-petrol">${schema.fields.length} ${t('ফিচার', 'specs')}</span>
-                    </div>
-                    <div class="form-grid" style="margin-bottom:0;">
-                      ${schema.fields.map(f => `
-                        <div class="form-group" style="margin-bottom:6px;">
-                          <label>${t(f.bn, f.en)}</label>
-                          <input id="spec_${f.key}" placeholder="${f.ph}" />
-                        </div>
-                      `).join('')}
-                    </div>
-                  </div>
-                </div>
-
-                <div class="form-group full" style="margin:0;">
-                  <div class="spec-section-box">
-                    <div class="spec-section-title">
-                      <span>🖼️ ${t('প্রোডাক্ট ফটো আপলোড ও প্রিভিউ', 'Product Photo Slots & Preview')}</span>
-                      <span class="tag ${uploadedCount >= minReq ? 'tag-sage' : 'tag-amber'}">${uploadedCount}/${minReq} ${t('আবশ্যক আপলোড', 'min required')} (${t(`মোট ${totalSlots} ঘর`, `${totalSlots} slots`)})</span>
-                    </div>
-                    <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:6px;">
-                      ${t(`প্রতিটি ছোট ঘরে ক্লিক করে ছবি আপলোড করুন—আপলোড হলেই ছবির প্রিভিউ এবং ওপরে ✓ টিক চিহ্ন আসবে। কমপক্ষে ${minReq}টি ছবি আপলোড করতে হবে।`, `Tap each small box to upload a photo — preview & ✓ badge appear right on the box. Minimum ${minReq} photos required.`)}
-                    </p>
-                    <input type="file" id="slotFilePicker" accept="image/*" style="display:none;" onchange="handleSlotFilePicked(event)" />
-                    <div class="photo-grid-8">${photoSlotsHtml}</div>
-                  </div>
-                </div>
-
-                <div class="form-group full"><button type="submit" class="btn btn-terra btn-lg" style="width:100%;">🚀 ${t('ওয়েবসাইটে লাইভ পাবলিশ করুন', 'Publish Live on MobiBazar')}</button></div>
+                <div class="form-group full"><label>🎁 ${t('ফ্রি লোকাল গিফট (ঐচ্ছিক)', 'Free Local Gift Badge (Optional)')}</label><input id="slpGift" placeholder="Free 9H Tempered Glass + Back Cover" /></div>
+                <div class="form-group"><label>${t('ভ্যারিয়েন্ট (কমা দিয়ে)', 'Variants (comma-separated)')}</label><input id="slpVars" placeholder="6GB/128GB, 8GB/128GB, 8GB/256GB" /></div>
+                <div class="form-group"><label>${t('কালার (কমা দিয়ে)', 'Colors (comma-separated)')}</label><input id="slpColors" placeholder="Black, Teal, Gold" /></div>
+                <div class="form-group full" style="margin:0;"><div class="spec-section-box"><div class="spec-section-title"><span>📋 ${t('ইনবিল্ট ফিচার ঘর', 'Built-In Specs')}</span><span class="tag tag-petrol">${schema.fields.length} ${t('ফিচার', 'specs')}</span></div><div class="form-grid" style="margin-bottom:0;">${schema.fields.map(f => `<div class="form-group" style="margin-bottom:6px;"><label>${t(f.bn, f.en)}</label><input id="spec_${f.key}" placeholder="${f.ph}" /></div>`).join('')}</div></div></div>
+                <div class="form-group full" style="margin:0;"><div class="spec-section-box"><div class="spec-section-title"><span>🖼️ ${t('প্রোডাক্ট ফটো আপলোড', 'Product Photos')}</span><span class="tag ${uploadedCount >= minReq ? 'tag-sage' : 'tag-amber'}">${uploadedCount}/${minReq} ${t('আবশ্যক', 'min')}</span></div><input type="file" id="slotFilePicker" accept="image/*" style="display:none;" onchange="handleSlotFilePicked(event)" /><div class="photo-grid-8">${photoSlotsHtml}</div></div></div>
+                <div class="form-group full"><button type="submit" class="btn btn-terra btn-lg" style="width:100%;">🚀 ${t('ওয়েবসাইটে লাইভ পাবলিশ করুন', 'Publish Live')}</button></div>
               </form>
             </div>
-
             <div class="surface-card" style="margin:0;">
-              <h3 style="font-size:16px; font-weight:800; margin-bottom:6px;">🏪 ${t('বিদ্যমান পণ্যে আপনার দোকানের দাম দিন', 'Add Your Shop Price to Existing Model')}</h3>
-              <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">${t('MobiBazar-এ আগে থেকেই থাকা জনপ্রিয় ফোনে আপনার দোকানের দাম ও স্টক যোগ করলে ক্রেতারা দাম তুলনায় আপনার দোকান দেখতে পাবেন।', 'Attach your shop price & stock to existing popular models to appear in multi-shop price comparisons.')}</p>
+              <h3 style="font-size:16px; font-weight:800; margin-bottom:6px;">🏪 ${t('বিদ্যমান পণ্যে আপনার দাম ও ফ্রি গিফট দিন', 'Attach Price & Free Gift')}</h3>
               <form onsubmit="sellerAttachExisting(event)" class="form-grid">
-                <div class="form-group full"><label>${t('পণ্য বাছাই করুন', 'Select Existing Product')}</label>
-                  <select id="sleProd">${state.products.map(p => `<option value="${p.id}">${p.name} (MRP ${fmtINR(p.mrp)})</option>`).join('')}</select>
-                </div>
-                <div class="form-group"><label>${t('আপনার দাম (₹) *', 'Your Price (₹) *')}</label><input type="number" id="slePrice" required min="20" value="17399" /></div>
+                <div class="form-group full"><label>${t('পণ্য বাছাই করুন', 'Select Product')}</label><select id="sleProd">${state.products.map(p => `<option value="${p.id}">${p.name} (MRP ${fmtINR(p.mrp)})</option>`).join('')}</select></div>
+                <div class="form-group"><label>${t('আপনার দাম (₹) *', 'Price (₹) *')}</label><input type="number" id="slePrice" required min="20" value="17399" /></div>
                 <div class="form-group"><label>${t('স্টক *', 'Stock *')}</label><input type="number" id="sleStock" required min="1" value="5" /></div>
-                <div class="form-group full"><button type="submit" class="btn btn-primary btn-lg" style="width:100%;">+ ${t('আমার দোকানের অফার যুক্ত করুন', 'Save My Shop Offer')}</button></div>
+                <div class="form-group full"><label>🎁 ${t('ফ্রি গিফট (ঐচ্ছিক)', 'Free Gift Badge')}</label><input id="sleGift" placeholder="Free 9H Glass + Back Cover" /></div>
+                <div class="form-group full"><button type="submit" class="btn btn-primary btn-lg" style="width:100%;">+ ${t('অফার সেভ করুন', 'Save Shop Offer')}</button></div>
               </form>
             </div>
-          </div>
-        `;
+          </div>`;
       } else if (sellerTab === 'listings') {
-        box.innerHTML = `
-          <div class="surface-card">
-            <div class="adm-card-head">
-              <h3>📱 ${t('আপনার দোকানের লিস্টেড পণ্য ও অ্যাক্সেসরিজ', 'Your Live Store Listings')}</h3>
-              <button class="btn btn-terra btn-xs" onclick="sellerTab='add'; renderSellerDashboard()">+ ${t('নতুন যোগ করুন', 'Add New')}</button>
-            </div>
-            ${myListings.length ? `<div class="table-wrap"><table>
-              <thead><tr><th>${t('পণ্য', 'Product')}</th><th>${t('ক্যাটাগরি', 'Category')}</th><th>${t('আপনার দাম (₹)', 'Your Price')}</th><th>${t('স্টক', 'Stock')}</th><th>${t('অ্যাকশন', 'Action')}</th></tr></thead>
-              <tbody>${myListings.map(x => `
-                <tr>
-                  <td><strong>${x.prod.name}</strong><div style="font-size:11.5px; color:var(--text-muted);">${x.prod.brand} • MRP ${fmtINR(x.prod.mrp)}</div></td>
-                  <td><span class="tag tag-petrol">${x.prod.category}</span></td>
-                  <td><input type="number" class="inline-input" id="slpr_${x.prod.id}_${x.offerIdx}" value="${x.offer.price}" /></td>
-                  <td><input type="number" class="inline-input" style="width:66px;" id="slst_${x.prod.id}_${x.offerIdx}" value="${x.offer.stock}" /></td>
-                  <td style="white-space:nowrap;">
-                    <button class="btn btn-soft btn-xs" onclick="sellerSaveListing('${x.prod.id}', ${x.offerIdx})">💾 ${t('সেভ', 'Save')}</button>
-                    <button class="btn btn-danger-soft btn-xs" onclick="sellerRemoveListing('${x.prod.id}', ${x.offerIdx})">🗑️</button>
-                  </td>
-                </tr>
-              `).join('')}</tbody>
-            </table></div>` : `<div style="text-align:center; padding:34px; color:var(--text-muted);">${t('আপনি এখনো কোনো পণ্য লিস্ট করেননি। "প্রোডাক্ট লিস্ট" ট্যাবে গিয়ে এখনই যোগ করুন!', 'No products listed yet. Go to Add Product to publish!')}</div>`}
-          </div>
-        `;
+        box.innerHTML = `<div class="surface-card">
+          <div class="adm-card-head"><h3>📱 ${t('লিস্টেড পণ্য ও ফ্রি গিফট', 'Live Store Listings')}</h3><button class="btn btn-terra btn-xs" onclick="sellerTab='add'; renderSellerDashboard()">+ ${t('নতুন যোগ', 'Add New')}</button></div>
+          ${myListings.length ? `<div class="table-wrap"><table><thead><tr><th>${t('পণ্য', 'Product')}</th><th>${t('দাম (₹)', 'Price')}</th><th>${t('স্টক', 'Stock')}</th><th>🎁 ${t('ফ্রি গিফট', 'Free Gift')}</th><th>${t('অ্যাকশন', 'Action')}</th></tr></thead><tbody>${myListings.map(x => `<tr><td><strong>${x.prod.name}</strong><div style="font-size:11.5px; color:var(--text-muted);">${x.prod.brand} • MRP ${fmtINR(x.prod.mrp)}</div></td><td><input type="number" class="inline-input" id="slpr_${x.prod.id}_${x.offerIdx}" value="${x.offer.price}" /></td><td><input type="number" class="inline-input" style="width:62px;" id="slst_${x.prod.id}_${x.offerIdx}" value="${x.offer.stock}" /></td><td><input type="text" class="inline-input" style="width:155px; font-weight:600;" id="slgf_${x.prod.id}_${x.offerIdx}" value="${x.offer.freeGift || ''}" placeholder="Free Glass + Cover" /></td><td style="white-space:nowrap;"><button class="btn btn-soft btn-xs" onclick="sellerSaveListing('${x.prod.id}', ${x.offerIdx})">💾</button> <button class="btn btn-danger-soft btn-xs" onclick="sellerRemoveListing('${x.prod.id}', ${x.offerIdx})">🗑️</button></td></tr>`).join('')}</tbody></table></div>` : `<div style="text-align:center; padding:34px; color:var(--text-muted);">${t('কোনো পণ্য নেই।', 'No listings yet.')}</div>`}
+        </div>`;
       } else if (sellerTab === 'orders') {
-        box.innerHTML = `
-          <div class="surface-card">
-            <div class="adm-card-head"><h3>📦 ${t('আপনার দোকানের কাস্টমার অর্ডার', 'Incoming Customer Orders')}</h3></div>
-            ${myOrders.length ? `<div class="table-wrap"><table>
-              <thead><tr><th>ID</th><th>${t('কাস্টমার ও ঠিকানা', 'Customer')}</th><th>${t('পণ্য', 'Items')}</th><th>${t('মূল্য', 'Amount')}</th><th>${t('স্ট্যাটাস আপডেট', 'Update Status')}</th></tr></thead>
-              <tbody>${myOrders.map(o => {
-                const shopItems = o.items.filter(i => i.shopId === shop.id);
-                const subVal = shopItems.reduce((s, i) => s + i.price * i.qty, 0);
-                return `<tr>
-                  <td><strong>${o.id}</strong><div style="font-size:11px; color:var(--text-muted);">${o.createdAt}</div></td>
-                  <td><strong>${o.customer.name}</strong><div style="font-size:11.5px; color:var(--text-muted);">${o.customer.address} (${o.customer.pincode})</div></td>
-                  <td style="font-size:12.5px;">${shopItems.map(i => `${i.productName} ×${i.qty}`).join('<br/>')}</td>
-                  <td><strong>${fmtINR(subVal)}</strong><div style="font-size:11px; color:var(--text-muted);">${o.payment}</div></td>
-                  <td>
-                    <select class="inline-input" style="width:auto;" onchange="updOrd('${o.id}', this.value); renderSellerDashboard()">
-                      ${ORDER_STATUSES.slice(0, 5).map(st => `<option value="${st.key}" ${o.status === st.key ? 'selected' : ''}>${t(st.bn, st.en)}</option>`).join('')}
-                    </select>
-                  </td>
-                </tr>`;
-              }).join('')}</tbody>
-            </table></div>` : `<div style="text-align:center; padding:34px; color:var(--text-muted);">${t('এখনো আপনার দোকানের জন্য কোনো অর্ডার আসেনি।', 'No orders for your shop yet.')}</div>`}
+        box.innerHTML = `<div class="surface-card">
+          <div class="adm-card-head"><h3>📦 ${t('অর্ডার, সিল-প্যাকড IMEI প্রুফ ও GST বিল', 'Orders, Pre-Dispatch IMEI & GST Bill')}</h3></div>
+          ${myOrders.length ? `<div class="table-wrap"><table><thead><tr><th>ID</th><th>${t('কাস্টমার ও পণ্য', 'Customer & Items')}</th><th>${t('মূল্য', 'Amount')}</th><th>🛡️ IMEI / Bill</th><th>${t('স্ট্যাটাস', 'Status')}</th></tr></thead><tbody>${myOrders.map(o => {
+            const shopItems = o.items.filter(i => i.shopId === shop.id);
+            const subVal = shopItems.reduce((s, i) => s + i.price * i.qty, 0);
+            return `<tr><td><strong>${o.id}</strong><div style="font-size:11px; color:var(--text-muted);">${o.createdAt}</div></td><td style="font-size:12.5px;"><strong>${o.customer.name}</strong> (${o.customer.phone})<div style="font-size:11px; color:var(--text-muted);">${shopItems.map(i => `${i.productName} ×${i.qty}`).join(', ')}</div></td><td><strong>${fmtINR(subVal)}</strong><div style="font-size:11px; color:var(--text-muted);">${o.payment}</div></td><td style="white-space:nowrap;">${o.imeiNumber ? `<span class="tag tag-sage" style="font-size:10px;">✓ IMEI</span> ` : ''}${o.gstBillPhoto ? `<span class="tag tag-petrol" style="font-size:10px;">✓ Bill</span>` : ''}<div style="margin-top:4px;"><button class="btn btn-outline btn-xs" onclick="openSellerProofModal('${o.id}')">📸 ${t('IMEI/বিল', 'Upload')}</button></div></td><td><select class="inline-input" style="width:auto;" onchange="updOrd('${o.id}', this.value); renderSellerDashboard()">${ORDER_STATUSES.slice(0, 6).map(st => `<option value="${st.key}" ${o.status === st.key ? 'selected' : ''}>${t(st.bn, st.en)}</option>`).join('')}</select></td></tr>`;
+          }).join('')}</tbody></table></div>` : `<div style="text-align:center; padding:34px; color:var(--text-muted);">${t('কোনো অর্ডার নেই।', 'No orders yet.')}</div>`}
+        </div>`;
+      } else if (sellerTab === 'quotes') {
+        box.innerHTML = `<div class="adm-grid-2">
+          <div class="surface-card" style="margin:0;"><h3 style="font-size:15.5px; font-weight:800; margin-bottom:10px;">🤝 ${t('লাইভ দরদাম রিকোয়েস্ট', 'Live Dor-Dam Quotes')} (${openQuotes.length})</h3>
+            ${openQuotes.length ? openQuotes.map(q => {
+              const myOffer = (q.offers || []).find(o => o.shopId === shop.id);
+              return `<div class="review-card"><div style="display:flex; justify-content:space-between; gap:6px;"><strong>${q.productName}</strong><span class="tag tag-amber">${t('বাজেট:', 'Target:')} ${fmtINR(q.targetPrice)}</span></div><div style="font-size:11.5px; color:var(--text-muted); margin:3px 0 8px;">👤 ${q.userName} • 📍 ${q.pincode} ${q.note ? `• ${q.note}` : ''}</div>${myOffer ? `<div class="tag tag-sage">✓ ${t('পাঠানো অফার:', 'Sent:')} ${fmtINR(myOffer.price)} ${myOffer.gift ? `+ 🎁 ${myOffer.gift}` : ''}</div>` : `<form onsubmit="sellerReplyQuote(event,'${q.id}')" style="display:flex; gap:6px; flex-wrap:wrap;"><input type="number" id="sqp_${q.id}" required placeholder="Best ₹" style="width:105px; padding:6px 8px; border-radius:9px; border:1.5px solid var(--border-md);" /><input type="text" id="sqg_${q.id}" placeholder="Free gift" style="flex:1; min-width:110px; padding:6px 8px; border-radius:9px; border:1.5px solid var(--border-md);" /><button type="submit" class="btn btn-terra btn-xs">🚀 ${t('পাঠান', 'Send')}</button></form>`}</div>`;
+            }).join('') : `<p style="font-size:12.5px; color:var(--text-muted);">${t('কোনো দরদাম রিকোয়েস্ট নেই।', 'No open requests.')}</p>`}
           </div>
-        `;
+          <div class="surface-card" style="margin:0;"><h3 style="font-size:15.5px; font-weight:800; margin-bottom:10px;">🔒 ${t('প্রাইস লক দোকান ভিজিট', 'Price Lock Visits')} (${myLocks.length})</h3>
+            ${myLocks.length ? myLocks.map(l => {
+              const active = l.expiresAt > Date.now() && l.status === 'Active';
+              return `<div class="review-card"><div style="display:flex; justify-content:space-between;"><strong>${l.code}</strong><span class="tag ${active?'tag-sage':'tag-amber'}">${active ? 'Active' : l.status}</span></div><div style="font-size:12.5px; font-weight:700; margin-top:2px;">${l.productName} — ${fmtINR(l.lockedPrice)}</div><div style="font-size:11.5px; color:var(--text-muted);">👤 ${l.userName} (${l.phone}) ${l.freeGift ? `• 🎁 ${l.freeGift}` : ''}</div>${active ? `<button class="btn btn-primary btn-xs" style="margin-top:6px;" onclick="markLockCompleted('${l.id}')">✓ ${t('দোকানে বিক্রি সম্পন্ন', 'Mark Sold')}</button>` : ''}</div>`;
+            }).join('') : `<p style="font-size:12.5px; color:var(--text-muted);">${t('কোনো লক ভিজিট নেই।', 'No price locks yet.')}</p>`}
+          </div>
+        </div>`;
+      } else if (sellerTab === 'qna') {
+        box.innerHTML = `<div class="surface-card"><h3 style="font-size:15.5px; font-weight:800; margin-bottom:10px;">💬 ${t('ক্রেতাদের দ্রুত প্রশ্নোত্তর (Quick Q&A)', 'Customer Quick Q&A')}</h3>
+          ${myQnas.length ? myQnas.map(q => {
+            const prod = state.products.find(p => p.id === q.productId);
+            return `<div class="review-card"><div style="font-size:12px; color:var(--petrol-800); font-weight:800;">📱 ${prod ? prod.name : q.productId}</div><div style="font-size:13px; margin:3px 0;"><strong>Q (${q.userName}):</strong> ${q.question}</div>${q.answer ? `<div style="font-size:12.5px; color:var(--sage-700);"><strong>✓ ${t('উত্তর:', 'Replied:')}</strong> ${q.answer}</div>` : `<form onsubmit="sellerReplyQna(event,'${q.id}')" style="display:flex; gap:6px; margin-top:6px;"><input id="qnaRep_${q.id}" required placeholder="${t('উত্তর লিখুন...', 'Type reply...')}" style="flex:1; padding:7px 10px; border-radius:10px; border:1.5px solid var(--border-md);" /><button type="submit" class="btn btn-primary btn-xs">${t('উত্তর দিন', 'Reply')}</button></form>`}</div>`;
+          }).join('') : `<p style="font-size:12.5px; color:var(--text-muted);">${t('কোনো প্রশ্ন নেই।', 'No questions yet.')}</p>`}
+        </div>`;
+      } else if (sellerTab === 'repairs') {
+        box.innerHTML = `<div class="adm-grid-2">
+          <div class="surface-card" style="margin:0;"><h3 style="font-size:15.5px; font-weight:800; margin-bottom:10px;">🛠️ ${t('মোবাইল রিপেয়ার কোট', 'Repair Quote Requests')} (${openRepairs.length})</h3>
+            ${openRepairs.length ? openRepairs.map(r => {
+              const myQ = (r.quotes || []).find(q => q.shopId === shop.id);
+              return `<div class="review-card"><div style="display:flex; justify-content:space-between;"><strong>${r.brand} ${r.model}</strong><span class="tag tag-terra">${r.issue}</span></div><div style="font-size:11.5px; color:var(--text-muted); margin:3px 0 6px;">👤 ${r.userName} (${r.phone}) • 📍 ${r.pincode}</div>${r.photo ? `<img src="${r.photo}" onclick="openImageLightbox('${r.photo}','Damage Photo')" style="width:58px;height:58px;object-fit:cover;border-radius:8px;cursor:pointer;margin-bottom:6px;" />` : ''}${myQ ? `<div class="tag tag-sage">✓ ${t('আপনার কোট:', 'Quote:')} ${fmtINR(myQ.cost)} (${myQ.partType} • ${myQ.eta})</div>` : `<form onsubmit="sellerReplyRepair(event,'${r.id}')" style="display:flex; gap:6px; flex-wrap:wrap;"><input type="number" id="rpc_${r.id}" required placeholder="₹ Cost" style="width:84px; padding:6px 8px; border-radius:9px; border:1.5px solid var(--border-md);" /><select id="rpp_${r.id}" style="padding:6px 8px; border-radius:9px; border:1.5px solid var(--border-md);"><option value="Original">Original</option><option value="OG Display">OG Display</option><option value="Compatible">Compatible</option></select><input id="rpe_${r.id}" value="1 Hour" style="width:82px; padding:6px 8px; border-radius:9px; border:1.5px solid var(--border-md);" /><button type="submit" class="btn btn-terra btn-xs">${t('কোট দিন', 'Send')}</button></form>`}</div>`;
+            }).join('') : `<p style="font-size:12.5px; color:var(--text-muted);">${t('কোনো রিপেয়ার রিকোয়েস্ট নেই।', 'No repair requests.')}</p>`}
+          </div>
+          <div class="surface-card" style="margin:0;"><h3 style="font-size:15.5px; font-weight:800; margin-bottom:10px;">🔄 ${t('রিটার্ন / রিপ্লেসমেন্ট', 'Return / Replacement')} (${myReturns.length})</h3>
+            ${myReturns.length ? myReturns.map(rt => `<div class="review-card"><div style="display:flex; justify-content:space-between;"><strong>${rt.orderId}</strong><span class="tag ${rt.status==='Resolved'?'tag-sage':'tag-amber'}">${rt.status}</span></div><div style="font-size:12.5px; margin:4px 0;">${rt.reason} — ${rt.userName}</div>${rt.photo ? `<img src="${rt.photo}" onclick="openImageLightbox('${rt.photo}','Return — ${rt.orderId}')" style="width:60px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;margin-bottom:6px;" />` : ''}${rt.status !== 'Resolved' ? `<div><button class="btn btn-primary btn-xs" onclick="resolveReturnReq('${rt.id}')">✓ ${t('সমাধান সম্পন্ন', 'Mark Resolved')}</button></div>` : ''}</div>`).join('') : `<p style="font-size:12.5px; color:var(--text-muted);">${t('কোনো রিটার্ন ইস্যু নেই।', 'No return issues.')}</p>`}
+          </div>
+        </div>`;
       }
     }
 
-    function handleSellerDraftCatChange(newCat) {
-      sellerDraftCat = newCat;
-      renderSellerDashboard();
+    function sellerToggleShopOpen() {
+      const shop = getCurrentShop(); if (!shop) return;
+      shop.isOpen = (shop.isOpen === false);
+      saveState(); renderSellerDashboard();
+      showToast(shop.isOpen ? t('🟢 দোকান Open করা হয়েছে', '🟢 Shop OPEN') : t('🔴 দোকান Closed করা হয়েছে', '🔴 Shop CLOSED'));
     }
-
-    function triggerSlotUpload(idx) {
-      activePhotoSlotIdx = idx;
-      const inp = document.getElementById('slotFilePicker');
-      if (inp) { inp.value = ''; inp.click(); }
+    function sellerSaveShopHours(e) {
+      e.preventDefault();
+      const shop = getCurrentShop(); if (!shop) return;
+      shop.openHours = document.getElementById('shHours').value.trim() || '10:00 AM – 9:00 PM';
+      shop.weeklyOff = document.getElementById('shWeeklyOff').value;
+      saveState(); renderSellerDashboard();
+      showToast(t('✓ সময়সূচি সেভ হয়েছে', '✓ Shop hours saved'));
     }
-
-    function clearSlotPhoto(idx) {
-      sellerDraftPhotos[idx] = null;
-      renderSellerDashboard();
-      showToast(t('ফটো সরানো হয়েছে', 'Photo removed'));
-    }
-
+    function handleSellerDraftCatChange(newCat) { sellerDraftCat = newCat; renderSellerDashboard(); }
+    function triggerSlotUpload(idx) { activePhotoSlotIdx = idx; const inp = document.getElementById('slotFilePicker'); if (inp) { inp.value = ''; inp.click(); } }
+    function clearSlotPhoto(idx) { sellerDraftPhotos[idx] = null; renderSellerDashboard(); showToast(t('ফটো সরানো হয়েছে', 'Photo removed')); }
     async function handleSlotFilePicked(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      if (file.size > 8 * 1024 * 1024) {
-        authFail(t('ছবির সাইজ ৮ MB-এর কম হতে হবে।', 'Image must be under 8 MB.'), 'slpErr');
-        return;
-      }
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      if (file.size > 8 * 1024 * 1024) { authFail(t('ছবির সাইজ ৮ MB-এর কম হতে হবে।', 'Under 8 MB only.'), 'slpErr'); return; }
       try {
         const compressed = await compressImageFile(file, 720, 0.65);
         const schema = LISTING_SCHEMAS[sellerDraftCat] || LISTING_SCHEMAS.smartphones;
         const labels = state.lang === 'bn' ? schema.slotLabelsBn : schema.slotLabelsEn;
-        sellerDraftPhotos[activePhotoSlotIdx] = {
-          label: labels[activePhotoSlotIdx] || `Photo ${activePhotoSlotIdx + 1}`,
-          dataUrl: compressed
-        };
+        sellerDraftPhotos[activePhotoSlotIdx] = { label: labels[activePhotoSlotIdx] || `Photo ${activePhotoSlotIdx + 1}`, dataUrl: compressed };
         renderSellerDashboard();
         showToast(t(`✓ ফটো ${activePhotoSlotIdx + 1} আপলোড হয়েছে`, `✓ Photo ${activePhotoSlotIdx + 1} uploaded`));
-      } catch (err) {
-        authFail(t('ছবি প্রসেস করা যায়নি।', 'Could not process photo.'), 'slpErr');
-      }
+      } catch (err) { authFail(t('ছবি প্রসেস করা যায়নি।', 'Error reading photo.'), 'slpErr'); }
     }
-
     function sellerPublishNewProduct(e) {
       e.preventDefault();
-      const shop = getCurrentShop();
-      if (!shop) return;
+      const shop = getCurrentShop(); if (!shop) return;
       const cat = document.getElementById('slpCat').value;
       const schema = LISTING_SCHEMAS[cat] || LISTING_SCHEMAS.smartphones;
-      const minReq = schema.minPhotos || 7;
-      const totalSlots = schema.maxPhotos || 8;
+      const minReq = schema.minPhotos || 7, totalSlots = schema.maxPhotos || 8;
       const uploadedPhotos = sellerDraftPhotos.slice(0, totalSlots).filter(Boolean);
-
-      if (uploadedPhotos.length < minReq) {
-        authFail(
-          t(`এই ক্যাটাগরির পণ্যের জন্য কমপক্ষে ${minReq}টি ছবি আপলোড করতে হবে (এখন ${uploadedPhotos.length}টি আপলোড করা আছে)।`, `Minimum ${minReq} photos required (${uploadedPhotos.length} uploaded).`),
-          'slpErr'
-        );
-        return;
-      }
-
+      if (uploadedPhotos.length < minReq) { authFail(t(`কমপক্ষে ${minReq}টি ছবি আপলোড করতে হবে (${uploadedPhotos.length}টি আছে)।`, `Minimum ${minReq} photos required.`), 'slpErr'); return; }
       const specValues = {};
-      schema.fields.forEach(f => {
-        const el = document.getElementById('spec_' + f.key);
-        const val = el ? el.value.trim() : '';
-        if (val) specValues[f.key] = val;
-      });
-
+      schema.fields.forEach(f => { const el = document.getElementById('spec_' + f.key); const val = el ? el.value.trim() : ''; if (val) specValues[f.key] = val; });
+      const rawVars = (document.getElementById('slpVars')?.value || '').split(',').map(s => s.trim()).filter(Boolean);
+      const rawCols = (document.getElementById('slpColors')?.value || '').split(',').map(s => s.trim()).filter(Boolean);
+      const colHexes = ['#184745', '#374151', '#B85124', '#274C77', '#D4A373'];
       const iconMap = { smartphones: 'phone', audio: 'earbuds', gadgets: 'watch', accessories: 'charger' };
-      const dispSummary = cat === 'smartphones'
-        ? [specValues.ram ? `RAM ${specValues.ram}` : '', specValues.storage || '', specValues.display || ''].filter(Boolean).join(' • ') || 'Smartphone'
-        : (specValues.accType || specValues.deviceType || specValues.display || t('ভেরিফায়েড ফিচার', 'Verified Specs'));
-      const camSummary = specValues.camera || specValues.ancMic || specValues.compatibility || specValues.calling || t('লোকাল স্টোর ভেরিফায়েড', 'Local Store Verified');
-      const batSummary = specValues.battery || specValues.outputSpec || specValues.waterRating || shop.name;
-
+      const dispSummary = cat === 'smartphones' ? [specValues.ram ? `RAM ${specValues.ram}` : '', specValues.storage || '', specValues.display || ''].filter(Boolean).join(' • ') || 'Smartphone' : (specValues.accType || specValues.deviceType || specValues.display || t('ভেরিফায়েড ফিচার', 'Verified'));
       const prod = {
-        id: 'p' + Date.now(),
-        name: document.getElementById('slpName').value.trim(),
-        brand: document.getElementById('slpBrand').value.trim(),
-        category: cat,
-        mrp: Number(document.getElementById('slpMrp').value),
-        rating: 4.7,
-        display: dispSummary,
-        camera: camSummary,
-        battery: batSummary,
-        specsMap: specValues,
-        photos: uploadedPhotos,
-        warranty: document.getElementById('slpWar').value.trim() || '6 Months',
-        color: cat === 'accessories' ? '#52605E' : '#184745',
-        iconType: iconMap[cat] || 'charger',
+        id: 'p' + Date.now(), name: document.getElementById('slpName').value.trim(), brand: document.getElementById('slpBrand').value.trim(),
+        category: cat, mrp: Number(document.getElementById('slpMrp').value), rating: 4.7,
+        display: dispSummary, camera: specValues.camera || specValues.ancMic || specValues.compatibility || specValues.calling || 'Verified',
+        battery: specValues.battery || specValues.outputSpec || specValues.waterRating || shop.name,
+        specsMap: specValues, variants: rawVars.map((lbl, idx) => ({ label: lbl, delta: idx * 1500 })),
+        colors: rawCols.map((nm, idx) => ({ name: nm, hex: colHexes[idx % colHexes.length] })),
+        photos: uploadedPhotos, warranty: document.getElementById('slpWar').value.trim() || '6 Months',
+        color: cat === 'accessories' ? '#52605E' : '#184745', iconType: iconMap[cat] || 'charger',
         commRate: cat === 'smartphones' ? (shop.commissionRate || 1.5) : 4.0,
-        offers: [{
-          shopId: shop.id,
-          price: Number(document.getElementById('slpPrice').value),
-          stock: Number(document.getElementById('slpStock').value)
-        }]
+        offers: [{ shopId: shop.id, price: Number(document.getElementById('slpPrice').value), stock: Number(document.getElementById('slpStock').value), freeGift: (document.getElementById('slpGift')?.value || '').trim() }]
       };
-
-      state.products.unshift(prod);
-      sellerDraftPhotos = [null, null, null, null, null, null, null, null];
-      saveState();
-      sellerTab = 'listings';
-      renderSellerDashboard();
-      showToast(t('🚀 আপনার পণ্য ও ছবিগুলো MobiBazar-এ লাইভ পাবলিশ হয়েছে!', '🚀 Product & photos published live!'));
+      state.products.unshift(prod); sellerDraftPhotos = [null,null,null,null,null,null,null,null];
+      saveState(); sellerTab = 'listings'; renderSellerDashboard();
+      showToast(t('🚀 পণ্য, ফ্রি গিফট ও ছবি লাইভ পাবলিশ হয়েছে!', '🚀 Published live!'));
     }
-
     function sellerAttachExisting(e) {
       e.preventDefault();
-      const shop = getCurrentShop();
-      if (!shop) return;
-      const prod = state.products.find(p => p.id === document.getElementById('sleProd').value);
-      if (!prod) return;
-      const price = Number(document.getElementById('slePrice').value);
-      const stock = Number(document.getElementById('sleStock').value);
+      const shop = getCurrentShop(); if (!shop) return;
+      const prod = state.products.find(p => p.id === document.getElementById('sleProd').value); if (!prod) return;
+      const price = Number(document.getElementById('slePrice').value), stock = Number(document.getElementById('sleStock').value), freeGift = (document.getElementById('sleGift')?.value || '').trim();
       const ex = prod.offers.find(o => o.shopId === shop.id);
-      if (ex) { ex.price = price; ex.stock = stock; }
-      else prod.offers.push({ shopId: shop.id, price, stock });
-      saveState();
-      sellerTab = 'listings';
-      renderSellerDashboard();
-      showToast(t('✓ আপনার দোকানের দাম ও স্টক লাইভ যুক্ত হয়েছে!', '✓ Shop offer live!'));
+      if (ex) { ex.price = price; ex.stock = stock; ex.freeGift = freeGift; } else prod.offers.push({ shopId: shop.id, price, stock, freeGift });
+      evaluatePriceStockAlerts(prod.id, price, stock);
+      saveState(); sellerTab = 'listings'; renderSellerDashboard();
+      showToast(t('✓ অফার ও ফ্রি গিফট লাইভ হয়েছে!', '✓ Shop offer live!'));
     }
-
     function sellerSaveListing(pid, oi) {
       const p = state.products.find(x => x.id === pid);
       if (p && p.offers[oi]) {
-        p.offers[oi].price = Math.max(1, Number(document.getElementById(`slpr_${pid}_${oi}`).value));
-        p.offers[oi].stock = Math.max(0, Number(document.getElementById(`slst_${pid}_${oi}`).value));
-        saveState();
-        showToast(t('✓ দাম ও স্টক আপডেট হয়েছে!', '✓ Price & stock updated!'));
+        const np = Math.max(1, Number(document.getElementById(`slpr_${pid}_${oi}`).value));
+        const ns = Math.max(0, Number(document.getElementById(`slst_${pid}_${oi}`).value));
+        p.offers[oi].price = np; p.offers[oi].stock = ns;
+        p.offers[oi].freeGift = (document.getElementById(`slgf_${pid}_${oi}`)?.value || '').trim();
+        evaluatePriceStockAlerts(pid, np, ns);
+        saveState(); showToast(t('✓ দাম, স্টক ও গিফট আপডেট হয়েছে!', '✓ Updated!'));
       }
     }
-
     function sellerRemoveListing(pid, oi) {
-      const p = state.products.find(x => x.id === pid);
-      if (!p) return;
-      p.offers.splice(oi, 1);
-      if (p.offers.length === 0) state.products = state.products.filter(x => x.id !== pid);
-      saveState();
-      renderSellerDashboard();
-      showToast(t('পণ্য লিস্ট থেকে সরানো হয়েছে', 'Listing removed'));
+      const p = state.products.find(x => x.id === pid); if (!p) return;
+      p.offers.splice(oi, 1); if (p.offers.length === 0) state.products = state.products.filter(x => x.id !== pid);
+      saveState(); renderSellerDashboard(); showToast(t('সরানো হয়েছে', 'Removed'));
     }
 
     /* ---------- PRO ADMIN PANEL (8 MODULES) ---------- */
@@ -4947,7 +5017,7 @@ Valid for 15 minutes. Do not share this code with anyone.`);
     }
 
     function updOrd(id, st) { const o = state.orders.find(x=>x.id===id); if (o) { o.status = st; saveState(); showToast(`${id} → ${st}`); } }
-    function saveOff(pid, oi) { const p = state.products.find(x=>x.id===pid); if (p && p.offers[oi]) { p.offers[oi].price = Number(document.getElementById(`pr_${pid}_${oi}`).value); p.offers[oi].stock = Number(document.getElementById(`st_${pid}_${oi}`).value); saveState(); showToast('Saved!'); } }
+    function saveOff(pid, oi) { const p = state.products.find(x=>x.id===pid); if (p && p.offers[oi]) { const np = Number(document.getElementById(`pr_${pid}_${oi}`).value); const ns = Number(document.getElementById(`st_${pid}_${oi}`).value); p.offers[oi].price = np; p.offers[oi].stock = ns; evaluatePriceStockAlerts(pid, np, ns); saveState(); showToast('Saved!'); } }
     function addProd(e) {
       e.preventDefault(); const c = document.getElementById('npC').value;
       const ic = { smartphones:'phone', audio:'earbuds', gadgets:'watch', accessories:'charger' };
@@ -4990,6 +5060,10 @@ Valid for 15 minutes. Do not share this code with anyone.`);
         passwordHash: r.passwordHash || hashPassword('shop123'),
         rating: 4.5,
         active: true,
+        isOpen: true,
+        openHours: '10:00 AM – 9:00 PM',
+        weeklyOff: 'None',
+        emiAvailable: true,
         commissionRate: state.settings.defaultCommRate || 1.5,
         settled: false
       });
@@ -5020,7 +5094,7 @@ Valid for 15 minutes. Do not share this code with anyone.`);
         <div style="display:flex;justify-content:space-between;border-bottom:2px solid var(--petrol-800);padding-bottom:10px;margin-bottom:12px;"><strong>MobiBazar</strong><strong>${o.id}</strong></div>
         <div style="font-size:13px;margin-bottom:10px;">${o.customer.name} • ${o.customer.phone}<br/>${o.customer.address} (${o.customer.pincode})</div>
         <div style="font-size:13px;margin-bottom:10px;">${o.items.map(i=>`• ${i.productName} (${i.shopName}) ×${i.qty} = ${fmtINR(i.price*i.qty)}`).join('<br/>')}</div>
-        <div style="font-weight:800;font-size:15px;">Total: ${fmtINR(o.total)} (${o.payment})</div>
+        ${o.imeiNumber ? `<div style="font-size:12.5px;margin-bottom:6px;"><strong>IMEI / Serial:</strong> <code>${o.imeiNumber}</code></div>` : ''}${o.exchange ? `<div style="font-size:12.5px;color:var(--sage-700);margin-bottom:6px;">🔄 Exchange (${o.exchange.brand} ${o.exchange.model}): −${fmtINR(o.exchange.value)}</div>` : ''}<div style="font-weight:800;font-size:15px;">Total: ${fmtINR(o.total)} (${o.payment})</div>
       </div><div style="text-align:right;margin-top:12px;"><button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Print</button></div>`;
       openModal('invoiceModal');
     }
@@ -5029,11 +5103,650 @@ Valid for 15 minutes. Do not share this code with anyone.`);
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'})); a.download = 'MobiBazar_Orders.csv'; a.click();
     }
 
+    
+    /* =====================================================================
+       v15 COMPLETE FEATURE ENGINE (ALL 15 FEATURES)
+       ===================================================================== */
+    function openV15Modal(title, bodyHtml) {
+      document.getElementById('v15ModTitle').textContent = title;
+      document.getElementById('v15ModBody').innerHTML = bodyHtml;
+      openModal('v15Modal');
+    }
+
+    /* --- 1. VERIFIED BUYER REVIEWS (PRODUCT + SHOP + PHOTO) --- */
+    let reviewDraftPhoto = null;
+    function openReviewModal(pid, sid, forceVerified = false) {
+      const u = getUser();
+      if (!u) { closeModal('productModal'); openAuthModal('signin'); return; }
+      reviewDraftPhoto = null;
+      const p = state.products.find(x => x.id === pid);
+      const s = state.shops.find(x => x.id === sid);
+      const hasDelivered = forceVerified || state.orders.some(o =>
+        (o.userId === u.id || normPhone(o.customer.phone) === normPhone(u.phone)) &&
+        o.status === 'Delivered' && o.items.some(i => i.productId === pid)
+      );
+      openV15Modal(t('⭐ প্রোডাক্ট ও দোকান রিভিউ দিন', '⭐ Rate Product & Shop'), `
+        <div class="security-notice-box">
+          📱 <strong>${p ? p.name : ''}</strong> • 🏪 <strong>${s ? s.name : ''}</strong>
+          ${hasDelivered ? `<span class="tag tag-sage" style="margin-left:6px;">✓ Verified Buyer</span>` : ''}
+        </div>
+        <form onsubmit="submitVerifiedReview(event,'${pid}','${sid}',${hasDelivered})" class="form-grid">
+          <div class="form-group">
+            <label>${t('প্রোডাক্ট রেটিং (১–৫) *', 'Product Rating *')}</label>
+            <select id="rvProdStar"><option value="5">★★★★★ (5 - অসাধারণ)</option><option value="4">★★★★ (4 - ভালো)</option><option value="3">★★★ (3 - মোটামুটি)</option><option value="2">★★ (2)</option><option value="1">★ (1)</option></select>
+          </div>
+          <div class="form-group">
+            <label>${t('দোকানের ব্যবহার ও সার্ভিস (১–৫) *', 'Shop Service Rating *')}</label>
+            <select id="rvShopStar"><option value="5">★★★★★ (5 - দারুণ সার্ভিস)</option><option value="4">★★★★ (4 - ভালো)</option><option value="3">★★★ (3 - মোটামুটি)</option><option value="2">★★ (2)</option><option value="1">★ (1)</option></select>
+          </div>
+          <div class="form-group full">
+            <label>${t('আপনার অভিজ্ঞতা লিখুন *', 'Your Review Comment *')}</label>
+            <input id="rvComment" required placeholder="${t('ফোনের কোয়ালিটি, সিল-প্যাক ও দোকানের সার্ভিস কেমন ছিল?', 'Share product quality & shop service...')}" />
+          </div>
+          <div class="form-group full">
+            <label>📷 ${t('ফোনের / বক্সের ছবি দিন (ঐচ্ছিক)', 'Upload Review Photo (Optional)')}</label>
+            <input type="file" accept="image/*" onchange="handleReviewPhotoPick(event)" />
+          </div>
+          <div class="form-group full"><button type="submit" class="btn btn-terra btn-lg" style="width:100%;">✓ ${t('রিভিউ সাবমিট করুন', 'Submit Review')}</button></div>
+        </form>
+      `);
+    }
+    async function handleReviewPhotoPick(e) {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      reviewDraftPhoto = await compressImageFile(f, 640, 0.65);
+      showToast(t('✓ রিভিউ ছবি যুক্ত হয়েছে', '✓ Review photo attached'));
+    }
+    async function submitVerifiedReview(e, pid, sid, isVerified) {
+      e.preventDefault();
+      const u = getUser(); if (!u) return;
+      state.reviews = state.reviews || [];
+      state.reviews.unshift({
+        id: 'rev-' + Date.now(),
+        productId: pid, shopId: sid,
+        userName: u.name, phone: u.phone,
+        prodRating: Number(document.getElementById('rvProdStar').value),
+        shopRating: Number(document.getElementById('rvShopStar').value),
+        comment: document.getElementById('rvComment').value.trim(),
+        photo: reviewDraftPhoto,
+        verified: !!isVerified,
+        date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+      });
+      reviewDraftPhoto = null;
+      await saveState();
+      closeModal('v15Modal');
+      showToast(t('⭐ আপনার রিভিউ লাইভ যুক্ত হয়েছে!', '⭐ Review published!'));
+      if (document.getElementById('productModal').classList.contains('open')) openProductModal(pid, true);
+    }
+
+    /* --- 2. ORDER CANCEL & RETURN / REPLACEMENT REQUEST --- */
+    let returnDraftPhoto = null;
+    function openCancelOrderModal(oid) {
+      openV15Modal(t('❌ অর্ডার বাতিল করুন', '❌ Cancel Order'), `
+        <p style="font-size:13px; color:var(--text-body); margin-bottom:12px;">${t('অর্ডার আইডি:', 'Order ID:')} <strong>${oid}</strong> — ${t('পিকআপ হওয়ার আগে বাতিল করলে কোনো চার্জ কাটবে না।', 'Free cancellation before pickup.')}</p>
+        <form onsubmit="confirmCancelOrder(event,'${oid}')">
+          <div class="form-group"><label>${t('বাতিলের কারণ বাছাই করুন *', 'Select Reason *')}</label>
+            <select id="canReason">
+              <option value="Changed mind / Found another model">${t('অন্য মডেল কিনব', 'Choosing another model')}</option>
+              <option value="Delivery taking too long">${t('ডেলিভারি দেরি হচ্ছে', 'Delivery time too long')}</option>
+              <option value="Buying directly from shop">${t('দোকানে গিয়ে সরাসরি কিনব', 'Buying directly at shop')}</option>
+              <option value="Wrong address / phone entered">${t('ভুল ঠিকানা বা ফোন দেওয়া হয়েছিল', 'Wrong address entered')}</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-danger-soft btn-lg" style="width:100%;">❌ ${t('অর্ডার বাতিল নিশ্চিত করুন', 'Confirm Cancellation')}</button>
+        </form>
+      `);
+    }
+    async function confirmCancelOrder(e, oid) {
+      e.preventDefault();
+      const o = state.orders.find(x => x.id === oid);
+      if (!o) return;
+      o.status = 'Cancelled';
+      o.cancelReason = document.getElementById('canReason').value;
+      (o.items || []).forEach(it => {
+        const p = state.products.find(x => x.id === it.productId);
+        const off = p && p.offers.find(f => f.shopId === it.shopId);
+        if (off) off.stock = Number(off.stock || 0) + Number(it.qty || 1);
+      });
+      await saveState();
+      closeModal('v15Modal');
+      showToast(t('অর্ডার বাতিল ও স্টক রিস্টোর হয়েছে', 'Order cancelled & stock restored'));
+      if (document.getElementById('trackModal').classList.contains('open')) renderTrack(oid);
+    }
+
+    function openReturnIssueModal(oid) {
+      returnDraftPhoto = null;
+      const o = state.orders.find(x => x.id === oid);
+      if (!o) return;
+      openV15Modal(t('🔄 রিটার্ন / রিপ্লেসমেন্ট রিকোয়েস্ট', '🔄 Return / Replacement Issue'), `
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">${t('সিল খোলা, ভুল মডেল বা কোনো সমস্যা থাকলে ছবি তুলে রিপোর্ট করুন — দোকানদার ও Admin দ্রুত সমাধান করবেন।', 'Report broken seal, wrong model or defect with photo proof.')}</p>
+        <form onsubmit="submitReturnIssue(event,'${oid}')">
+          <div class="form-group"><label>${t('সমস্যার ধরন *', 'Issue Type *')}</label>
+            <select id="retReason">
+              <option value="Seal broken / Tampered box">${t('বক্সের সিল খোলা বা ক্ষতিগ্রস্ত', 'Box seal broken / tampered')}</option>
+              <option value="Wrong model / Wrong RAM-ROM">${t('ভুল মডেল বা ভুল RAM/ROM এসেছে', 'Wrong model / variant received')}</option>
+              <option value="Device defect / Not turning on">${t('ফোন চালু হচ্ছে না / টেকনিক্যাল সমস্যা', 'Device defect / dead on arrival')}</option>
+              <option value="Missing accessories / GST bill">${t('বক্সে অ্যাক্সেসরিজ বা GST বিল নেই', 'Missing accessories or GST bill')}</option>
+            </select>
+          </div>
+          <div class="form-group"><label>📷 ${t('সমস্যার ছবি আপলোড করুন *', 'Upload Issue Photo *')}</label><input type="file" accept="image/*" required onchange="handleReturnPhotoPick(event)" /></div>
+          <button type="submit" class="btn btn-terra btn-lg" style="width:100%;">🚀 ${t('রিপ্লেসমেন্ট রিকোয়েস্ট পাঠান', 'Submit Return Request')}</button>
+        </form>
+      `);
+    }
+    async function handleReturnPhotoPick(e) {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      returnDraftPhoto = await compressImageFile(f, 680, 0.65);
+    }
+    async function submitReturnIssue(e, oid) {
+      e.preventDefault();
+      const o = state.orders.find(x => x.id === oid);
+      if (!o) return;
+      state.returnRequests = state.returnRequests || [];
+      state.returnRequests.unshift({
+        id: 'ret-' + Date.now(),
+        orderId: oid,
+        shopId: o.items[0] ? o.items[0].shopId : 's1',
+        userName: o.customer.name, phone: o.customer.phone,
+        reason: document.getElementById('retReason').value,
+        photo: returnDraftPhoto,
+        status: 'Open',
+        date: new Date().toLocaleDateString('en-IN')
+      });
+      returnDraftPhoto = null;
+      await saveState();
+      closeModal('v15Modal');
+      showToast(t('✓ রিটার্ন/রিপ্লেসমেন্ট রিকোয়েস্ট পাঠানো হয়েছে', '✓ Return request submitted'));
+      if (document.getElementById('trackModal').classList.contains('open')) renderTrack(oid);
+    }
+    async function resolveReturnReq(rid) {
+      const r = (state.returnRequests || []).find(x => x.id === rid);
+      if (r) { r.status = 'Resolved'; await saveState(); renderSellerDashboard(); showToast(t('✓ ইস্যু সমাধান হয়েছে', '✓ Issue marked resolved')); }
+    }
+
+    /* --- 3. PRE-DISPATCH SEALED BOX IMEI PROOF & LIFETIME DIGITAL GST BILL VAULT --- */
+    let sellerProofImeiImg = null;
+    let sellerProofBillImg = null;
+    function openSellerProofModal(oid) {
+      const o = state.orders.find(x => x.id === oid);
+      if (!o) return;
+      sellerProofImeiImg = o.imeiPhoto || null;
+      sellerProofBillImg = o.gstBillPhoto || null;
+      openV15Modal(t(`🛡️ সিল-প্যাকড IMEI প্রুফ ও GST বিল (${oid})`, `🛡️ IMEI Proof & GST Bill (${oid})`), `
+        <form onsubmit="saveSellerOrderProofs(event,'${oid}')" class="form-grid">
+          <div class="form-group full">
+            <label>${t('১৫ ডিজিটের IMEI / সিরিয়াল নম্বর *', '15-Digit IMEI / Serial Number *')}</label>
+            <input id="spImei" required value="${o.imeiNumber || ''}" placeholder="864512065432198" />
+          </div>
+          <div class="form-group">
+            <label>${t('ওয়ারেন্টি মেয়াদ (মাস)', 'Warranty Months')}</label>
+            <input type="number" id="spWarM" min="1" max="36" value="${o.warrantyMonths || 12}" />
+          </div>
+          <div class="form-group">
+            <label>📦 ${t('সিল-প্যাকড বক্স ও IMEI ছবি', 'Sealed Box + IMEI Photo')}</label>
+            <input type="file" accept="image/*" onchange="pickSellerProofImg(event,'imei')" />
+          </div>
+          <div class="form-group full">
+            <label>🧾 ${t('আসল GST বিলের ছবি (Customer Bill Vault-এ সেভ থাকবে)', 'Upload GST Invoice Photo (Saved in Customer Vault)')}</label>
+            <input type="file" accept="image/*" onchange="pickSellerProofImg(event,'bill')" />
+          </div>
+          <div class="form-group full"><button type="submit" class="btn btn-primary btn-lg" style="width:100%;">💾 ${t('IMEI প্রুফ ও GST বিল সেভ করুন', 'Save Proof & GST Bill')}</button></div>
+        </form>
+      `);
+    }
+    async function pickSellerProofImg(e, kind) {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const c = await compressImageFile(f, 760, 0.7);
+      if (kind === 'imei') sellerProofImeiImg = c;
+      else sellerProofBillImg = c;
+      showToast(t('✓ ছবি যুক্ত হয়েছে', '✓ Photo attached'));
+    }
+    async function saveSellerOrderProofs(e, oid) {
+      e.preventDefault();
+      const o = state.orders.find(x => x.id === oid);
+      if (!o) return;
+      o.imeiNumber = document.getElementById('spImei').value.trim();
+      o.warrantyMonths = Number(document.getElementById('spWarM').value || 12);
+      o.imeiPhoto = sellerProofImeiImg;
+      o.gstBillPhoto = sellerProofBillImg;
+      o.purchaseTimestamp = o.purchaseTimestamp || Date.now();
+      await saveState();
+      closeModal('v15Modal');
+      renderSellerDashboard();
+      showToast(t('🛡️ সিল-প্যাকড IMEI ও GST বিল কাস্টমারের অ্যাপে যুক্ত হয়েছে!', '🛡️ IMEI proof & GST bill uploaded!'));
+    }
+
+    function openBillVaultModal() {
+      const u = getUser();
+      const myOrders = u
+        ? state.orders.filter(o => (o.userId === u.id || normPhone(o.customer.phone) === normPhone(u.phone)) && o.status !== 'Cancelled')
+        : state.orders.slice(0, 2);
+      openV15Modal(t('🗂️ ডিজিটাল GST বিল ও ওয়ারেন্টি লকার', '🗂️ Lifetime Digital GST Bill & Warranty Vault'), `
+        <div class="security-notice-box">
+          🛡️ ${t('কাগজের বিল হারিয়ে গেলেও চিন্তা নেই — আপনার প্রতিটি ফোনের IMEI, আসল GST বিল ও ওয়ারেন্টির মেয়াদ এখানে আজীবন সেভ থাকবে।', 'Never lose a paper bill again — your IMEI, GST bill and live warranty countdown stay safe here forever.')}
+        </div>
+        ${myOrders.length ? myOrders.map(o => {
+          const months = Number(o.warrantyMonths || 12);
+          const startMs = o.purchaseTimestamp || (Date.now() - 2 * 86400000);
+          const expMs = startMs + months * 30 * 86400000;
+          const daysLeft = Math.max(0, Math.ceil((expMs - Date.now()) / 86400000));
+          const expStr = new Date(expMs).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+          return `<div class="vault-card">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <strong>📱 ${o.items.map(i => i.productName).join(', ')}</strong>
+              <span class="tag ${daysLeft > 0 ? 'tag-sage' : 'tag-rose'}">${daysLeft > 0 ? `⏳ ${daysLeft} ${t('দিন ওয়ারেন্টি বাকি', 'days left')}` : t('ওয়ারেন্টি শেষ', 'Expired')}</span>
+            </div>
+            <div style="font-size:12px; color:var(--text-muted); margin:5px 0;">
+              🏪 ${o.items[0] ? o.items[0].shopName : 'MobiBazar'} • Order: <strong>${o.id}</strong> • ${t('মেয়াদ:', 'Valid till:')} <strong>${expStr}</strong>
+            </div>
+            <div style="font-size:12.5px; margin-bottom:8px;">
+              🛡️ IMEI: <code>${o.imeiNumber || t('ডিসপ্যাচের সময় আপডেট হবে', 'Will update before dispatch')}</code>
+            </div>
+            <div style="display:flex; gap:7px; flex-wrap:wrap;">
+              ${o.gstBillPhoto ? `<button class="btn btn-primary btn-xs" onclick="openImageLightbox('${o.gstBillPhoto}','GST Bill — ${o.id}')">🧾 ${t('আসল GST বিল দেখুন', 'View GST Bill')}</button>` : ''}
+              ${o.imeiPhoto ? `<button class="btn btn-soft btn-xs" onclick="openImageLightbox('${o.imeiPhoto}','Sealed Box IMEI — ${o.id}')">📦 ${t('IMEI ছবি', 'IMEI Photo')}</button>` : ''}
+              <button class="btn btn-outline btn-xs" onclick="closeModal('v15Modal'); openInvoiceModal('${o.id}')">🖨️ ${t('ডিজিটাল স্লিপ', 'Print Slip')}</button>
+            </div>
+          </div>`;
+        }).join('') : `<p style="text-align:center; padding:26px; color:var(--text-muted);">${t('ভল্টে এখনো কোনো বিল নেই। অর্ডার করলে স্বয়ংক্রিয়ভাবে এখানে সেভ হবে।', 'No bills in your vault yet.')}</p>`}
+      `);
+    }
+
+    /* --- 4. PRICE LOCK (4 HOURS) & VISIT SHOP (0% DELIVERY) --- */
+    async function lockPriceAndVisit(pid, sid, price, variantLabel, freeGift) {
+      const u = getUser();
+      if (!u) { closeModal('productModal'); openAuthModal('signin'); return; }
+      const p = state.products.find(x => x.id === pid);
+      const s = state.shops.find(x => x.id === sid);
+      if (!p || !s) return;
+      const code = 'LOCK-' + Math.floor(1000 + Math.random() * 9000);
+      const lockObj = {
+        id: 'lk-' + Date.now(), code,
+        productId: pid, productName: variantLabel ? `${p.name} [${variantLabel}]` : p.name,
+        shopId: sid, shopName: s.name, shopArea: s.area,
+        userName: u.name, phone: u.phone,
+        lockedPrice: Number(price), freeGift: freeGift || '',
+        status: 'Active',
+        createdAt: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+        expiresAt: Date.now() + 4 * 60 * 60 * 1000
+      };
+      state.priceLocks = state.priceLocks || [];
+      state.priceLocks.unshift(lockObj);
+      await saveState();
+      closeModal('productModal');
+      openV15Modal(t('🔒 ৪ ঘণ্টার জন্য দাম লক হয়েছে!', '🔒 Price Locked for 4 Hours!'), `
+        <div style="text-align:center; padding:8px 0 14px;">
+          <div class="tag tag-sage" style="font-size:13px; padding:5px 14px;">Token: ${code}</div>
+          <h3 style="font-size:20px; margin:10px 0 4px;">${fmtINR(price)} <span style="font-size:13px; color:var(--sage-700);">(0% Delivery Fee)</span></h3>
+          <p style="font-size:13px; color:var(--text-body);">${lockObj.productName}</p>
+          ${freeGift ? `<div class="gift-pill" style="margin-top:8px;">🎁 ${freeGift}</div>` : ''}
+          <div style="background:var(--bg-canvas); border-radius:14px; padding:12px; margin:14px 0; text-align:left; font-size:12.5px;">
+            <div>🏪 <strong>${s.name}</strong></div>
+            <div>📍 ${s.area}</div>
+            <div>⏳ ${t('মেয়াদ:', 'Valid for:')} <strong>4 Hours</strong> — ${t('দোকানে গিয়ে এই টোকেন দেখালেই হাতে পরীক্ষা করে লক করা দামে কিনতে পারবেন।', 'Show this token at the shop to inspect & buy at the locked price.')}</div>
+          </div>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <a href="${getShopMapLink(s)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">🗺️ ${t('দোকানের Google Maps রুট', 'Google Maps Directions')}</a>
+            <button class="btn btn-outline btn-sm" onclick="openMyLocksModal()">🔒 ${t('আমার সব লক দেখুন', 'My Price Locks')}</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openMyLocksModal() {
+      const u = getUser();
+      const list = (state.priceLocks || []).filter(l => !u || normPhone(l.phone) === normPhone(u.phone));
+      openV15Modal(t(`🔒 প্রাইস লক ও দোকান ভিজিট (${list.length})`, `🔒 My Price Locks (${list.length})`),
+        list.length ? list.map(l => {
+          const minsLeft = Math.max(0, Math.floor((l.expiresAt - Date.now()) / 60000));
+          const shop = state.shops.find(s => s.id === l.shopId);
+          return `<div class="vault-card">
+            <div style="display:flex; justify-content:space-between; gap:8px;"><strong>${l.code} — ${fmtINR(l.lockedPrice)}</strong><span class="tag ${minsLeft>0 && l.status==='Active'?'tag-sage':'tag-amber'}">${l.status==='Sold' ? '✓ Sold' : minsLeft>0 ? `⏳ ${Math.floor(minsLeft/60)}h ${minsLeft%60}m` : 'Expired'}</span></div>
+            <div style="font-size:13px; font-weight:700; margin:4px 0;">${l.productName}</div>
+            <div style="font-size:12px; color:var(--text-muted);">🏪 ${l.shopName} (${l.shopArea}) ${l.freeGift ? `• 🎁 ${l.freeGift}` : ''}</div>
+            ${shop ? `<div style="margin-top:8px;"><a href="${getShopMapLink(shop)}" target="_blank" rel="noopener" class="btn btn-soft btn-xs">🗺️ ${t('দোকানে যাওয়ার ম্যাপ', 'Get Directions')}</a></div>` : ''}
+          </div>`;
+        }).join('') : `<p style="text-align:center; padding:26px; color:var(--text-muted);">${t('কোনো দাম লক করা নেই। যেকোনো পণ্যের ভেতরে "🔒 দাম লক" বাটনে ক্লিক করে ৪ ঘণ্টার জন্য দাম লক করতে পারবেন।', 'No active price locks yet.')}</p>`
+      );
+    }
+    async function markLockCompleted(lid) {
+      const l = (state.priceLocks || []).find(x => x.id === lid);
+      if (l) { l.status = 'Sold'; await saveState(); renderSellerDashboard(); showToast(t('✓ দোকান ভিজিট বিক্রি সম্পন্ন!', '✓ Marked sold at shop!')); }
+    }
+
+    /* --- 5. LIVE DOR-DAM / BEST QUOTE REQUEST (REVERSE AUCTION) --- */
+    function openDorDamModal(pid, refPrice, variantLabel = '') {
+      const u = getUser();
+      if (!u) { closeModal('productModal'); openAuthModal('signin'); return; }
+      const p = state.products.find(x => x.id === pid);
+      if (!p) return;
+      const suggested = Math.max(500, Math.round(refPrice * 0.96));
+      openV15Modal(t('🤝 লাইভ দরদাম — সব দোকান থেকে সেরা অফার নিন', '🤝 Live Dor-Dam — Request Best Local Quotes'), `
+        <div class="security-notice-box">
+          📱 <strong>${p.name} ${variantLabel ? `[${variantLabel}]` : ''}</strong><br/>
+          ${t('বর্তমান সর্বনিম্ন দাম:', 'Current lowest:')} <strong>${fmtINR(refPrice)}</strong> — ${t('আপনার পছন্দের বাজেট পাঠালে এলাকার সব অ্যাপ্রুভড দোকানদার ২ ঘণ্টার মধ্যে তাদের সিক্রেট সেরা দাম ও ফ্রি গিফট অফার পাঠাবে!', 'Send your target budget to all local shops and receive competing secret offers + free gifts!')}
+        </div>
+        <form onsubmit="submitDorDamRequest(event,'${pid}','${variantLabel.replace(/'/g,"")}')">
+          <div class="form-group"><label>${t('আপনার পছন্দের বাজেট / টার্গেট দাম (₹) *', 'Your Target Price (₹) *')}</label><input type="number" id="ddTarget" required min="100" value="${suggested}" /></div>
+          <div class="form-group"><label>${t('অতিরিক্ত চাহিদা (ঐচ্ছিক)', 'Extra Note (EMI / Exchange / Gift)')}</label><input id="ddNote" placeholder="${t('যেমন: Bajaj EMI চাই / ফ্রি কভার ও গ্লাস লাগবে', 'e.g., Need Bajaj EMI or free glass + cover')}" /></div>
+          <button type="submit" class="btn btn-terra btn-lg" style="width:100%;">🚀 ${t('সব লোকাল দোকানে দরদাম পাঠান', 'Broadcast to All Local Shops')}</button>
+        </form>
+      `);
+    }
+    async function submitDorDamRequest(e, pid, variantLabel) {
+      e.preventDefault();
+      const u = getUser(); if (!u) return;
+      const p = state.products.find(x => x.id === pid);
+      if (!p) return;
+      state.quotes = state.quotes || [];
+      state.quotes.unshift({
+        id: 'qt-' + Date.now(),
+        productId: pid,
+        productName: variantLabel ? `${p.name} [${variantLabel}]` : p.name,
+        userName: u.name, phone: u.phone, pincode: u.pincode || state.pincode,
+        targetPrice: Number(document.getElementById('ddTarget').value),
+        note: document.getElementById('ddNote').value.trim(),
+        status: 'Open',
+        offers: [],
+        createdAt: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+      });
+      await saveState();
+      closeModal('v15Modal');
+      showToast(t('🤝 সব লোকাল দোকানে আপনার দরদাম রিকোয়েস্ট পাঠানো হয়েছে!', '🤝 Quote request sent to all local shops!'));
+      openMyQuotesModal();
+    }
+    async function sellerReplyQuote(e, qid) {
+      e.preventDefault();
+      const shop = getCurrentShop(); if (!shop) return;
+      const q = (state.quotes || []).find(x => x.id === qid); if (!q) return;
+      q.offers = q.offers || [];
+      q.offers.push({
+        shopId: shop.id, shopName: shop.name,
+        price: Number(document.getElementById('sqp_' + qid).value),
+        gift: (document.getElementById('sqg_' + qid)?.value || '').trim(),
+        time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+      });
+      await saveState();
+      renderSellerDashboard();
+      showToast(t('✓ ক্রেতার কাছে আপনার সিক্রেট অফার পাঠানো হয়েছে!', '✓ Secret best offer sent to customer!'));
+    }
+    function openMyQuotesModal() {
+      const u = getUser();
+      const list = (state.quotes || []).filter(q => !u || normPhone(q.phone) === normPhone(u.phone));
+      openV15Modal(t(`🤝 আমার লাইভ দরদাম (${list.length})`, `🤝 My Live Dor-Dam Quotes (${list.length})`),
+        list.length ? list.map(q => `
+          <div class="vault-card">
+            <div style="display:flex; justify-content:space-between; gap:8px;"><strong>${q.productName}</strong><span class="tag tag-petrol">${t('আপনার বাজেট:', 'Target:')} ${fmtINR(q.targetPrice)}</span></div>
+            <div style="font-size:11.5px; color:var(--text-muted); margin:3px 0 8px;">${q.createdAt} ${q.note ? `• ${q.note}` : ''}</div>
+            ${(q.offers && q.offers.length)
+              ? q.offers.sort((a,b)=>a.price-b.price).map(of => `
+                  <div class="offer-card best" style="margin-bottom:6px; padding:10px 12px;">
+                    <div><strong>🏪 ${of.shopName}</strong> — <strong style="color:var(--petrol-800); font-size:15px;">${fmtINR(of.price)}</strong>${of.gift ? `<div class="gift-pill">🎁 ${of.gift}</div>` : ''}</div>
+                    <button class="btn btn-terra btn-xs" onclick="closeModal('v15Modal'); buyNowDirect('${q.productId}','${of.shopId}',${of.price},'Dor-Dam Offer')">⚡ ${t('অ্যাকসেপ্ট ও অর্ডার', 'Accept & Order')}</button>
+                  </div>
+                `).join('')
+              : `<div style="font-size:12px; color:var(--amber-700);">⏳ ${t('দোকানদারদের অফারের অপেক্ষায় আছে...', 'Waiting for local shop offers...')}</div>`}
+          </div>
+        `).join('') : `<p style="text-align:center; padding:26px; color:var(--text-muted);">${t('এখনো কোনো দরদাম শুরু করেননি। যেকোনো পণ্যে ক্লিক করে "🤝 সব দোকানে দরদাম করুন" বাটনে চাপ দিন!', 'No quote requests yet. Open any product and tap Ask Best Quote!')}</p>`
+      );
+    }
+
+    /* --- 6. OLD PHONE EXCHANGE ESTIMATOR --- */
+    function openExchangeModal(targetPid = '', newPhonePrice = 0) {
+      openV15Modal(t('🔄 পুরনো ফোন এক্সচেঞ্জ ক্যালকুলেটর', '🔄 Old Phone Exchange Estimator'), `
+        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">${t('আপনার পুরনো ফোনের তথ্য দিন — সাথে সাথে আনুমানিক এক্সচেঞ্জ দাম দেখুন এবং নতুন ফোনের অর্ডারে যুক্ত করুন।', 'Enter your old phone condition for an instant local exchange quote verified at doorstep.')}</p>
+        <div class="form-grid">
+          <div class="form-group"><label>${t('পুরনো ফোনের ব্র্যান্ড', 'Old Brand')}</label>
+            <select id="exBrand" onchange="calcExchangeLive(${newPhonePrice})">
+              <option value="Apple" data-base="22000">Apple iPhone</option>
+              <option value="Samsung" data-base="11500" selected>Samsung</option>
+              <option value="OnePlus" data-base="12500">OnePlus</option>
+              <option value="Xiaomi" data-base="8500">Xiaomi / Redmi / Poco</option>
+              <option value="Vivo" data-base="9000">Vivo / iQOO</option>
+              <option value="Realme" data-base="8000">Realme / Oppo / Motorola</option>
+            </select>
+          </div>
+          <div class="form-group"><label>${t('মডেল নাম', 'Model Name')}</label><input id="exModel" value="Galaxy M33 5G" oninput="calcExchangeLive(${newPhonePrice})" /></div>
+          <div class="form-group"><label>${t('বয়স (কত বছর পুরনো)', 'Phone Age')}</label>
+            <select id="exAge" onchange="calcExchangeLive(${newPhonePrice})">
+              <option value="1.0">${t('১ বছরের কম', 'Under 1 Year')}</option>
+              <option value="0.78" selected>${t('১ – ২ বছর', '1 – 2 Years')}</option>
+              <option value="0.55">${t('২ – ৩ বছর', '2 – 3 Years')}</option>
+              <option value="0.35">${t('৩ বছরের বেশি', '3+ Years')}</option>
+            </select>
+          </div>
+          <div class="form-group"><label>${t('ডিসপ্লে ও স্ক্রিনের অবস্থা', 'Screen Condition')}</label>
+            <select id="exScreen" onchange="calcExchangeLive(${newPhonePrice})">
+              <option value="1.0" selected>${t('একদম ফ্রেশ, দাগ নেই', 'Flawless / No Scratch')}</option>
+              <option value="0.8">${t('হালকা দাগ আছে', 'Minor Scratches')}</option>
+              <option value="0.45">${t('কাঁচ ফাটা (টাচ কাজ করে)', 'Cracked Glass (Touch OK)')}</option>
+            </select>
+          </div>
+          <div class="form-group full"><label>${t('অরিজিনাল বক্স ও চার্জার আছে?', 'Original Box & Bill Available?')}</label>
+            <select id="exBox" onchange="calcExchangeLive(${newPhonePrice})">
+              <option value="800" selected>${t('হ্যাঁ — বক্স, চার্জার ও বিল আছে (+₹800)', 'Yes — Box + Bill (+₹800)')}</option>
+              <option value="0">${t('না — শুধু ফোন আছে', 'No — Phone only')}</option>
+            </select>
+          </div>
+        </div>
+        <div class="exchange-val-banner" id="exResultBox"></div>
+        <button class="btn btn-terra btn-lg" style="width:100%;" onclick="applyExchangeEstimate('${targetPid}')">✓ ${t('এই এক্সচেঞ্জ ভ্যালু অর্ডারে যুক্ত করুন', 'Apply Exchange Value to Order')}</button>
+      `);
+      calcExchangeLive(newPhonePrice);
+    }
+    function calcExchangeLive(newPhonePrice = 0) {
+      const sel = document.getElementById('exBrand');
+      if (!sel) return 0;
+      const base = Number(sel.options[sel.selectedIndex].getAttribute('data-base') || 8000);
+      const age = Number(document.getElementById('exAge').value || 0.75);
+      const scr = Number(document.getElementById('exScreen').value || 1);
+      const boxBonus = Number(document.getElementById('exBox').value || 0);
+      const est = Math.max(1200, Math.round((base * age * scr + boxBonus) / 100) * 100);
+      const out = document.getElementById('exResultBox');
+      if (out) {
+        out.innerHTML = `
+          <div style="font-size:12px; color:#CBE0DD;">${t('আনুমানিক লোকাল এক্সচেঞ্জ মূল্য', 'Estimated Local Exchange Value')}</div>
+          <div class="ev-amt" data-val="${est}">${fmtINR(est)}</div>
+          ${newPhonePrice > 0 ? `<div style="font-size:13px; color:#A7F3D0; font-weight:700; margin-top:4px;">${t('নতুন ফোনের কার্যকর দাম হবে:', 'Effective New Phone Price:')} ${fmtINR(Math.max(0, newPhonePrice - est))}</div>` : ''}
+        `;
+      }
+      return est;
+    }
+    function applyExchangeEstimate(targetPid) {
+      const val = calcExchangeLive(0);
+      activeExchangeOffer = {
+        brand: document.getElementById('exBrand').value,
+        model: document.getElementById('exModel').value.trim() || 'Old Phone',
+        value: val
+      };
+      closeModal('v15Modal');
+      showToast(t(`🔄 ${fmtINR(val)} এক্সচেঞ্জ ছাড় চেকআউটে যুক্ত হয়েছে!`, `🔄 ${fmtINR(val)} exchange applied!`));
+      if (targetPid) openProductModal(targetPid, true);
+    }
+
+    /* --- 7. QUICK PRESET Q&A WITH SHOPKEEPER --- */
+    async function askPresetQuestion(pid, sid, questionText) {
+      const u = getUser();
+      const userName = u ? u.name : t('ক্রেতা', 'Buyer');
+      state.qna = state.qna || [];
+      state.qna.unshift({
+        id: 'qa-' + Date.now(),
+        productId: pid, shopId: sid,
+        userName, question: questionText,
+        answer: '', answeredBy: '',
+        date: new Date().toLocaleDateString('en-IN')
+      });
+      await saveState();
+      showToast(t('💬 প্রশ্নটি দোকানদারের কাছে পাঠানো হয়েছে!', '💬 Question sent to shopkeeper!'));
+      openProductModal(pid, true);
+    }
+    async function sellerReplyQna(e, qid) {
+      e.preventDefault();
+      const shop = getCurrentShop(); if (!shop) return;
+      const q = (state.qna || []).find(x => x.id === qid); if (!q) return;
+      q.answer = document.getElementById('qnaRep_' + qid).value.trim();
+      q.answeredBy = shop.name;
+      await saveState();
+      renderSellerDashboard();
+      showToast(t('✓ উত্তর প্রোডাক্ট পেজে পাবলিশ হয়েছে!', '✓ Answer published on product page!'));
+    }
+
+    /* --- 8. PRICE DROP & BACK-IN-STOCK ALERTS --- */
+    function openPriceAlertModal(pid, currentPrice = 0) {
+      const u = getUser();
+      const p = state.products.find(x => x.id === pid);
+      if (!p) return;
+      const targetDefault = currentPrice > 0 ? Math.max(100, currentPrice - 500) : p.mrp;
+      openV15Modal(t('🔔 দাম কমা ও স্টক অ্যালার্ট সেট করুন', '🔔 Set Price Drop / Back-in-Stock Alert'), `
+        <p style="font-size:13px; color:var(--text-body); margin-bottom:12px;">📱 <strong>${p.name}</strong> — ${t('কোনো লোকাল দোকানদার দাম কমালে বা স্টক তুললেই আপনাকে জানানো হবে।', 'Get alerted automatically when any local shop lowers the price or restocks.')}</p>
+        <form onsubmit="submitPriceAlert(event,'${pid}')">
+          <div class="form-group"><label>${t('টার্গেট দাম (₹) — এর নিচে নামলে জানাবে', 'Target Price (₹)')}</label><input type="number" id="alTarget" required min="50" value="${targetDefault}" /></div>
+          <div class="form-group"><label>${t('আপনার মোবাইল নম্বর *', 'Your Mobile *')}</label><input type="tel" id="alPhone" required pattern="[0-9]{10}" value="${u ? u.phone : ''}" /></div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">🔔 ${t('অ্যালার্ট চালু করুন', 'Activate Alert')}</button>
+        </form>
+      `);
+    }
+    async function submitPriceAlert(e, pid) {
+      e.preventDefault();
+      const p = state.products.find(x => x.id === pid);
+      state.alerts = state.alerts || [];
+      state.alerts.unshift({
+        id: 'al-' + Date.now(),
+        productId: pid, productName: p ? p.name : pid,
+        targetPrice: Number(document.getElementById('alTarget').value),
+        phone: normPhone(document.getElementById('alPhone').value),
+        triggered: false, triggeredMsg: '',
+        date: new Date().toLocaleDateString('en-IN')
+      });
+      await saveState();
+      closeModal('v15Modal');
+      showToast(t('🔔 অ্যালার্ট সেট হয়েছে! দাম কমলে বা স্টক এলেই জানাব।', '🔔 Price/Stock alert activated!'));
+    }
+    function evaluatePriceStockAlerts(pid, newPrice, newStock) {
+      if (newStock <= 0) return;
+      (state.alerts || []).forEach(al => {
+        if (al.productId === pid && newPrice <= al.targetPrice) {
+          al.triggered = true;
+          al.triggeredMsg = t(`🎉 সুখবর! দাম এখন ${fmtINR(newPrice)} ও স্টক আছে!`, `🎉 Price dropped to ${fmtINR(newPrice)} & in stock!`);
+        }
+      });
+    }
+    function openMyAlertsModal() {
+      const u = getUser();
+      const list = (state.alerts || []).filter(a => !u || normPhone(a.phone) === normPhone(u.phone));
+      openV15Modal(t(`🔔 আমার প্রাইস ও স্টক অ্যালার্ট (${list.length})`, `🔔 My Price & Stock Alerts (${list.length})`),
+        list.length ? list.map(a => `
+          <div class="vault-card">
+            <div style="display:flex; justify-content:space-between; gap:8px;"><strong>${a.productName}</strong><span class="tag ${a.triggered?'tag-sage':'tag-amber'}">${a.triggered ? '🎉 Triggered!' : `≤ ${fmtINR(a.targetPrice)}`}</span></div>
+            ${a.triggered ? `<div style="font-size:12.5px; color:var(--sage-700); font-weight:700; margin-top:4px;">${a.triggeredMsg}</div>` : `<div style="font-size:12px; color:var(--text-muted); margin-top:3px;">${t('টার্গেট দাম:', 'Watching for:')} ${fmtINR(a.targetPrice)}</div>`}
+            <div style="margin-top:8px;"><button class="btn btn-soft btn-xs" onclick="closeModal('v15Modal'); openProductModal('${a.productId}')">${t('পণ্য দেখুন', 'View Product')}</button></div>
+          </div>
+        `).join('') : `<p style="text-align:center; padding:26px; color:var(--text-muted);">${t('কোনো অ্যালার্ট সেট করা নেই।', 'No alerts set yet.')}</p>`
+      );
+    }
+
+    /* --- 9. LOCAL MOBILE REPAIR & SCREEN CHANGE QUOTE --- */
+    let repairDraftPhoto = null;
+    function openRepairModal(preferredShopId = '') {
+      const u = getUser();
+      repairDraftPhoto = null;
+      const myRepairs = (state.repairRequests || []).filter(r => !u || normPhone(r.phone) === normPhone(u.phone));
+      openV15Modal(t('🛠️ লোকাল মোবাইল রিপেয়ার ও স্ক্রিন কোট', '🛠️ Local Mobile Repair & Screen Quote'), `
+        <div class="security-notice-box">
+          🔧 ${t('ভাঙা ডিসপ্লে, ব্যাটারি চেঞ্জ বা চার্জিং পোর্টের জন্য এলাকার সেরা টেকনিশিয়ান দোকানগুলোর রেট তুলনা করে নিন।', 'Compare genuine repair quotes (Original / OG / Compatible parts + time) from verified local shops.')}
+        </div>
+        <form onsubmit="submitRepairQuoteReq(event,'${preferredShopId}')" class="form-grid" style="margin-bottom:16px;">
+          <div class="form-group"><label>${t('ফোনের ব্র্যান্ড *', 'Phone Brand *')}</label><input id="repBrand" required placeholder="Redmi / Samsung / Vivo" /></div>
+          <div class="form-group"><label>${t('মডেল *', 'Model *')}</label><input id="repModel" required placeholder="Note 12 / Galaxy A14" /></div>
+          <div class="form-group"><label>${t('কী সমস্যা হয়েছে? *', 'Issue Type *')}</label>
+            <select id="repIssue">
+              <option value="Broken Screen / Display">${t('ডিসপ্লে / স্ক্রিন ভেঙে গেছে', 'Broken Screen / Display')}</option>
+              <option value="Battery Replacement">${t('ব্যাটারি পরিবর্তন', 'Battery Replacement')}</option>
+              <option value="Charging Port / IC">${t('চার্জিং পোর্ট বা IC সমস্যা', 'Charging Port / IC Issue')}</option>
+              <option value="Speaker / Mic / Camera">${t('স্পিকার / মাইক / ক্যামেরা', 'Speaker / Mic / Camera')}</option>
+              <option value="Water Damage / Dead">${t('জলে পড়ে গেছে / চালু হচ্ছে না', 'Water Damage / Dead')}</option>
+            </select>
+          </div>
+          <div class="form-group"><label>${t('আপনার মোবাইল *', 'Your Mobile *')}</label><input type="tel" id="repPhone" required pattern="[0-9]{10}" value="${u ? u.phone : ''}" /></div>
+          <div class="form-group full"><label>📷 ${t('ফোনের সমস্যার ছবি (ঐচ্ছিক)', 'Damage Photo (Optional)')}</label><input type="file" accept="image/*" onchange="pickRepairPhoto(event)" /></div>
+          <div class="form-group full"><button type="submit" class="btn btn-terra btn-lg" style="width:100%;">🛠️ ${t('দোকানগুলো থেকে রিপেয়ার কোট চান', 'Get Local Repair Quotes')}</button></div>
+        </form>
+
+        ${myRepairs.length ? `
+          <h4 style="font-size:14px; font-weight:800; margin-bottom:8px;">📋 ${t('আপনার রিপেয়ার রিকোয়েস্ট ও দোকানগুলোর কোট:', 'Your Repair Requests & Shop Quotes:')}</h4>
+          ${myRepairs.map(r => `
+            <div class="vault-card">
+              <div style="display:flex; justify-content:space-between;"><strong>${r.brand} ${r.model}</strong><span class="tag tag-terra">${r.issue}</span></div>
+              ${(r.quotes && r.quotes.length) ? r.quotes.sort((a,b)=>a.cost-b.cost).map(q => `
+                <div class="offer-card best" style="margin-top:8px; margin-bottom:0; padding:9px 12px;">
+                  <div><strong>🏪 ${q.shopName}</strong> — <strong style="color:var(--petrol-800);">${fmtINR(q.cost)}</strong><div style="font-size:11.5px; color:var(--text-muted);">${q.partType} • ⏱️ ${q.eta}</div></div>
+                  <a href="${getShopMapLink(state.shops.find(s=>s.id===q.shopId) || {name:q.shopName, area:'Uttar Dinajpur'})}" target="_blank" rel="noopener" class="btn btn-primary btn-xs">🗺️ ${t('দোকানে যান', 'Visit Shop')}</a>
+                </div>
+              `).join('') : `<div style="font-size:12px; color:var(--amber-700); margin-top:5px;">⏳ ${t('লোকাল দোকানগুলোর কোটের অপেক্ষায়...', 'Waiting for shop quotes...')}</div>`}
+            </div>
+          `).join('')}
+        ` : ''}
+      `);
+    }
+    async function pickRepairPhoto(e) {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      repairDraftPhoto = await compressImageFile(f, 640, 0.65);
+    }
+    async function submitRepairQuoteReq(e, preferredShopId) {
+      e.preventDefault();
+      const u = getUser();
+      state.repairRequests = state.repairRequests || [];
+      state.repairRequests.unshift({
+        id: 'rep-' + Date.now(),
+        brand: document.getElementById('repBrand').value.trim(),
+        model: document.getElementById('repModel').value.trim(),
+        issue: document.getElementById('repIssue').value,
+        userName: u ? u.name : t('ক্রেতা', 'Customer'),
+        phone: normPhone(document.getElementById('repPhone').value),
+        pincode: (u && u.pincode) || state.pincode,
+        preferredShopId: preferredShopId || '',
+        photo: repairDraftPhoto,
+        status: 'Open',
+        quotes: [],
+        date: new Date().toLocaleDateString('en-IN')
+      });
+      repairDraftPhoto = null;
+      await saveState();
+      showToast(t('🛠️ রিপেয়ার কোট রিকোয়েস্ট সব দোকানে পাঠানো হয়েছে!', '🛠️ Repair quote request sent!'));
+      openRepairModal(preferredShopId);
+    }
+    async function sellerReplyRepair(e, rid) {
+      e.preventDefault();
+      const shop = getCurrentShop(); if (!shop) return;
+      const r = (state.repairRequests || []).find(x => x.id === rid); if (!r) return;
+      r.quotes = r.quotes || [];
+      r.quotes.push({
+        shopId: shop.id, shopName: shop.name,
+        cost: Number(document.getElementById('rpc_' + rid).value),
+        partType: document.getElementById('rpp_' + rid).value,
+        eta: document.getElementById('rpe_' + rid).value.trim() || '1 Hour'
+      });
+      await saveState();
+      renderSellerDashboard();
+      showToast(t('✓ রিপেয়ার কোট পাঠানো হয়েছে!', '✓ Repair quote sent!'));
+    }
+
     // Boot: Pull cloud data (if configured) and route directly to Sign In / Sign Up Gateway on link click
     async function bootApp() {
       applyTheme();
       await pullFromCloud(false);
-      const hash = (window.location.hash || '').toLowerCase();
+      const rawHash = window.location.hash || '';
+      const hash = rawHash.toLowerCase();
+      if (hash.startsWith('#product=')) {
+        const pid = rawHash.slice(9).trim();
+        state.auth.guestMode = true;
+        switchView('store');
+        setTimeout(() => openProductModal(pid), 120);
+        return;
+      }
       if (hash === '#store-register' || hash === '#partner-signup') {
         switchView('store_register');
       } else if (hash === '#store-login') {
