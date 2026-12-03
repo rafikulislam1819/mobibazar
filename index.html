@@ -1266,8 +1266,8 @@
     /* =====================================================================
        MOBIBAZAR SIGNATURE v7 ENGINE
        ===================================================================== */
-    const STORAGE_KEY = 'mobibazar_live_v10';
-    const CLOUD_CFG_KEY = 'mobibazar_cloud_cfg_v10';
+    const STORAGE_KEY = 'mobibazar_live_v11';
+    const CLOUD_CFG_KEY = 'mobibazar_cloud_cfg_persistent';
     // Optional: Paste your Supabase Project URL & Anon Key here for permanent multi-device live sync
     const HARDCODED_CLOUD = { url: 'https://onehpwetkckccbqoakyy.supabase.co', anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uZWhwd2V0a2NrY2NicW9ha3l5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMTIyMjMsImV4cCI6MjExMTc4ODIyM30.bqIg8RJXwIs9n2rdJ8nLbguoFyJrLLXtkdstMnAtLpk' };
     const AUTH_SALT = 'MobiBazar_UD_2026::';
@@ -1469,24 +1469,52 @@
     let currentAuthTab = 'signin', returnToCheckout = false;
 
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          if (!p.auth) p.auth = JSON.parse(JSON.stringify(DEFAULT_STATE.auth));
-          if (!p.users) p.users = JSON.parse(JSON.stringify(DEFAULT_STATE.users));
-          if (!p.comparePair) p.comparePair = ['p1', 'p4'];
-          return p;
-        }
-      } catch (e) {}
+      const candidateKeys = [
+        STORAGE_KEY,
+        'mobibazar_live_v10',
+        'mobibazar_live_v9',
+        'mobibazar_signature_v8',
+        'mobibazar_signature_v7'
+      ];
+      for (const key of candidateKeys) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (!p.auth) p.auth = JSON.parse(JSON.stringify(DEFAULT_STATE.auth));
+            if (p.auth.currentShopId === undefined) p.auth.currentShopId = null;
+            if (p.auth.guestMode === undefined) p.auth.guestMode = false;
+            if (!p.users) p.users = JSON.parse(JSON.stringify(DEFAULT_STATE.users));
+            if (!p.comparePair) p.comparePair = ['p1', 'p4'];
+            return p;
+          }
+        } catch (e) {}
+      }
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
     function getCloudConfig() {
-      if (HARDCODED_CLOUD.url && HARDCODED_CLOUD.anonKey) return HARDCODED_CLOUD;
-      try {
-        const raw = localStorage.getItem(CLOUD_CFG_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
+      if (HARDCODED_CLOUD.url && HARDCODED_CLOUD.anonKey) {
+        return { url: HARDCODED_CLOUD.url.trim(), anonKey: HARDCODED_CLOUD.anonKey.trim() };
+      }
+      const keysToCheck = [
+        CLOUD_CFG_KEY,
+        'mobibazar_cloud_cfg_v10',
+        'mobibazar_cloud_cfg_v9',
+        'mobibazar_cloud_cfg'
+      ];
+      for (const k of keysToCheck) {
+        try {
+          const raw = localStorage.getItem(k);
+          if (raw) {
+            const cfg = JSON.parse(raw);
+            if (cfg && cfg.url && cfg.anonKey) {
+              const clean = { url: String(cfg.url).trim(), anonKey: String(cfg.anonKey).trim() };
+              localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(clean));
+              return clean;
+            }
+          }
+        } catch (e) {}
+      }
       return { url: '', anonKey: '' };
     }
     function saveState(skipCloud = false) {
@@ -1525,24 +1553,40 @@
       const cfg = getCloudConfig();
       if (!cfg.url || !cfg.anonKey) return false;
       try {
-        const res = await fetch(cfg.url.replace(/\/$/, '') + '/rest/v1/mobibazar_state?id=eq.main&select=payload', {
+        const endpoint = cfg.url.replace(/\/$/, '') + '/rest/v1/mobibazar_state?id=eq.main&select=payload';
+        const res = await fetch(endpoint, {
           headers: { 'apikey': cfg.anonKey, 'Authorization': 'Bearer ' + cfg.anonKey }
         });
         if (!res.ok) return false;
         const rows = await res.json();
         if (rows && rows.length && rows[0].payload) {
           const p = rows[0].payload;
-          if (p.users) state.users = p.users;
+          // Preserve any local shops/requests/products/users created on this device that aren't in cloud yet
+          const localExtraShops = (state.shops || []).filter(ls => !(p.shops || []).some(cs => cs.phone === ls.phone || cs.id === ls.id));
+          const localExtraReqs  = (state.partnerRequests || []).filter(lr => !(p.partnerRequests || []).some(cr => cr.phone === lr.phone || cr.id === lr.id));
+          const localExtraProds = (state.products || []).filter(lp => !(p.products || []).some(cp => cp.id === lp.id));
+          const localExtraUsers = (state.users || []).filter(lu => !(p.users || []).some(cu => cu.phone === lu.phone || cu.id === lu.id));
+
+          if (p.users) state.users = [...localExtraUsers, ...p.users];
           if (p.settings) state.settings = p.settings;
           if (p.zones) state.zones = p.zones;
-          if (p.shops) state.shops = p.shops;
-          if (p.products) state.products = p.products;
+          if (p.shops) state.shops = [...localExtraShops, ...p.shops];
+          if (p.products) state.products = [...localExtraProds, ...p.products];
           if (p.orders) state.orders = p.orders;
-          if (p.partnerRequests) state.partnerRequests = p.partnerRequests;
+          if (p.partnerRequests) state.partnerRequests = [...localExtraReqs, ...p.partnerRequests];
           if (p.adminUserId) state.auth.adminUserId = p.adminUserId;
           if (p.adminPasswordHash) state.auth.adminPasswordHash = p.adminPasswordHash;
+
           saveState(true);
+          if (localExtraShops.length || localExtraReqs.length || localExtraProds.length || localExtraUsers.length) {
+            pushToCloud();
+          }
           if (notify) { renderCurrentView(); showToast('☁️ Cloud data synced!'); }
+          return true;
+        } else {
+          // Table is empty on first boot: seed cloud automatically once
+          await pushToCloud();
+          if (notify) { renderCurrentView(); showToast('☁️ Initialized cloud database!'); }
           return true;
         }
       } catch (e) {}
@@ -2320,7 +2364,7 @@
         </div>
 
         ${u ? `<button class="btn btn-danger-soft" style="width:100%;" onclick="logoutCustomer()">🚪 ${t('লগ আউট করুন', 'Sign Out')}</button>` : ''}
-        <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:14px;">MobiBazar Live v10 • Uttar Dinajpur</div>
+        <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:14px;">MobiBazar Live v11 • Uttar Dinajpur</div>
       `;
     }
 
