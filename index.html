@@ -1996,6 +1996,121 @@
       return s;
     }
 
+    function normEmail(val) {
+      return String(val || '').trim().toLowerCase();
+    }
+
+    // Role-aware strict uniqueness guard:
+    // - scope='customer': Blocks duplicate phone/email across Customers, Approved Shops (use Sign In directly) & Pending Stores.
+    // - scope='store': Blocks duplicate phone/email across Approved & Pending Stores, while ALLOWING an existing Customer to apply for Store Registration (requires Admin Approval).
+    function findDuplicateContact(phone, email, opts = {}) {
+      const scope = (opts && opts.scope) || 'customer';
+      const excludeUserId = (opts && opts.excludeUserId) || null;
+      const excludeShopId = (opts && opts.excludeShopId) || null;
+      const ph = normPhone(phone);
+      const em = normEmail(email);
+
+      if (scope === 'customer') {
+        for (const u of (state.users || [])) {
+          if (excludeUserId && u.id === excludeUserId) continue;
+          if (ph && normPhone(u.phone) === ph) {
+            return { field: 'phone', owner: 'customer', msg: t('এই মোবাইল নম্বরটি আগেই একটি কাস্টমার অ্যাকাউন্টে ব্যবহৃত হয়েছে। একই নম্বর দিয়ে দ্বিতীয় অ্যাকাউন্ট খোলা যাবে না।', 'This mobile number is already registered with a customer account.') };
+          }
+          if (em && normEmail(u.email) === em) {
+            return { field: 'email', owner: 'customer', msg: t('এই ইমেইলটি আগেই একটি কাস্টমার অ্যাকাউন্টে ব্যবহৃত হয়েছে। একই ইমেইল দ্বিতীয়বার ব্যবহার করা যাবে না।', 'This email is already registered with a customer account.') };
+          }
+        }
+      }
+
+      for (const s of (state.shops || [])) {
+        if (excludeShopId && s.id === excludeShopId) continue;
+        if (ph && normPhone(s.phone) === ph) {
+          return {
+            field: 'phone', owner: 'shop',
+            msg: scope === 'customer'
+              ? t('এই মোবাইল নম্বরটি একটি অ্যাপ্রুভড স্টোরে আছে — নতুন সাইন আপ না করে সরাসরি "সাইন ইন" ট্যাব থেকে লগইন করুন!', 'This number belongs to an approved store — sign in directly from the Sign In tab!')
+              : t('এই মোবাইল নম্বরটি আগেই একটি পার্টনার স্টোরে রেজিস্টার্ড আছে।', 'This mobile number is already registered with a partner store.')
+          };
+        }
+        if (em && normEmail(s.email) === em) {
+          return {
+            field: 'email', owner: 'shop',
+            msg: scope === 'customer'
+              ? t('এই ইমেইলটি একটি অ্যাপ্রুভড স্টোরে আছে — নতুন সাইন আপ না করে সরাসরি "সাইন ইন" ট্যাব থেকে লগইন করুন!', 'This email belongs to an approved store — sign in directly from the Sign In tab!')
+              : t('এই ইমেইলটি আগেই একটি পার্টনার স্টোরে রেজিস্টার্ড আছে।', 'This email is already registered with a partner store.')
+          };
+        }
+      }
+
+      for (const r of (state.partnerRequests || [])) {
+        if (ph && normPhone(r.phone) === ph) {
+          return { field: 'phone', owner: 'pending_shop', msg: t('এই মোবাইল নম্বরটি আগেই একটি পেন্ডিং স্টোর আবেদনে ব্যবহৃত হয়েছে।', 'This mobile number is already used in a pending store request.') };
+        }
+        if (em && normEmail(r.email) === em) {
+          return { field: 'email', owner: 'pending_shop', msg: t('এই ইমেইলটি আগেই একটি পেন্ডিং স্টোর আবেদনে ব্যবহৃত হয়েছে।', 'This email is already used in a pending store request.') };
+        }
+      }
+      return null;
+    }
+
+    // Allows an Admin-Approved Active Store to sign in directly to the Customer page using its store phone/email + password
+    function resolveCustomerOrApprovedShopLogin(rawId, passwordHash) {
+      const cleanRaw = String(rawId || '').trim().toLowerCase();
+      const phId = normPhone(cleanRaw);
+
+      // 1. Regular customer account match
+      const existingUser = (state.users || []).find(x =>
+        (normPhone(x.phone) === phId || (x.email && normEmail(x.email) === cleanRaw)) &&
+        x.passwordHash === passwordHash
+      );
+      if (existingUser) return { ok: true, user: existingUser, viaShop: false };
+
+      // 2. Approved active store match (can login directly to customer page!)
+      const matchedShop = (state.shops || []).find(s =>
+        (normPhone(s.phone) === phId || (s.email && normEmail(s.email) === cleanRaw)) &&
+        s.passwordHash === passwordHash
+      );
+      if (matchedShop) {
+        if (!matchedShop.active) {
+          return { ok: false, msg: t('আপনার স্টোরটি বর্তমানে Admin দ্বারা Paused আছে।', 'Your store is currently paused by Admin.') };
+        }
+        let linkedUser = (state.users || []).find(x =>
+          x.linkedShopId === matchedShop.id ||
+          normPhone(x.phone) === normPhone(matchedShop.phone) ||
+          (matchedShop.email && x.email && normEmail(x.email) === normEmail(matchedShop.email))
+        );
+        if (!linkedUser) {
+          linkedUser = {
+            id: 'u-shop-' + matchedShop.id,
+            linkedShopId: matchedShop.id,
+            name: matchedShop.owner || matchedShop.name,
+            phone: normPhone(matchedShop.phone),
+            email: normEmail(matchedShop.email || ''),
+            address: matchedShop.area || '',
+            pincode: matchedShop.pincode || state.pincode,
+            coins: 50,
+            passwordHash: matchedShop.passwordHash,
+            createdAt: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+          };
+          state.users.unshift(linkedUser);
+        } else {
+          linkedUser.linkedShopId = matchedShop.id;
+          if (!linkedUser.email && matchedShop.email) linkedUser.email = normEmail(matchedShop.email);
+        }
+        return { ok: true, user: linkedUser, viaShop: true, shop: matchedShop };
+      }
+
+      // 3. Pending (unapproved) store cannot login until Admin approves
+      const pendingShop = (state.partnerRequests || []).find(r =>
+        normPhone(r.phone) === phId || (r.email && normEmail(r.email) === cleanRaw)
+      );
+      if (pendingShop) {
+        return { ok: false, msg: t(`⏳ "${pendingShop.shopName}" এখনো Admin অ্যাপ্রুভ করেনি। অ্যাপ্রুভ হলেই এই নম্বর/ইমেইল দিয়ে স্টোর ও কাস্টমার দুই পেজেই লগইন করতে পারবেন।`, `⏳ "${pendingShop.shopName}" is awaiting Admin approval before login.`) };
+      }
+
+      return { ok: false, msg: t('ভুল মোবাইল/ইমেইল বা পাসওয়ার্ড।', 'Invalid mobile/email or password.') };
+    }
+
     function compressImageFile(file, maxDim = 760, quality = 0.68) {
       return new Promise((resolve, reject) => {
         if (!file.type || !file.type.startsWith('image/')) {
@@ -2263,7 +2378,8 @@
           const localExtraProds = (state.products || []).filter(lp => lp.id && !cloudProds.some(cp => cp.id === lp.id));
           const localExtraUsers = (state.users || []).filter(lu => {
             const ph = normPhone(lu.phone);
-            return ph && !cloudUsers.some(cu => normPhone(cu.phone) === ph || cu.id === lu.id);
+            const em = normEmail(lu.email);
+            return ph && !cloudUsers.some(cu => normPhone(cu.phone) === ph || (em && normEmail(cu.email) === em) || cu.id === lu.id);
           });
           const localExtraOrders = (state.orders || []).filter(lo => lo.id && !cloudOrders.some(co => co.id === lo.id));
 
@@ -3336,20 +3452,41 @@
     function openEditProfileModal() {
       const u = getUser(); if (!u) { openAuthModal('signin'); return; }
       document.getElementById('epBody').innerHTML = `
+        <div class="auth-error" id="epErr"></div>
         <form onsubmit="saveProfile(event)" class="form-grid">
-          <div class="form-group"><label>${t('নাম','Name')}</label><input id="pfN" required value="${u.name}" /></div>
-          <div class="form-group"><label>${t('মোবাইল','Phone')}</label><input id="pfP" required pattern="[0-9]{10}" value="${u.phone}" /></div>
-          <div class="form-group full"><label>${t('ইমেইল (OTP রিকভারির জন্য)','Recovery Email')}</label><input type="email" id="pfE" value="${u.email||''}" placeholder="name@gmail.com" /></div>
+          <div class="form-group"><label>${t('নাম *','Name *')}</label><input id="pfN" required value="${u.name}" /></div>
+          <div class="form-group"><label>${t('মোবাইল (১০ ডিজিট) *','Phone (10 digits) *')}</label><input type="tel" id="pfP" required pattern="[0-9]{10}" maxlength="10" value="${u.phone}" /></div>
+          <div class="form-group full"><label>${t('ইমেইল (OTP রিকভারির জন্য আবশ্যক) *','Recovery Email *')}</label><input type="email" id="pfE" required value="${u.email||''}" placeholder="name@gmail.com" /></div>
           <div class="form-group full"><label>${t('ঠিকানা','Address')}</label><input id="pfA" value="${u.address||''}" /></div>
           <div class="form-group full"><button type="submit" class="btn btn-primary" style="width:100%;">${t('সেভ করুন','Save')}</button></div>
         </form>
       `;
       openModal('editProfileModal');
     }
-    function saveProfile(e) {
-      e.preventDefault(); const u = getUser(); if (!u) return;
-      u.name = document.getElementById('pfN').value.trim(); u.phone = normPhone(document.getElementById('pfP').value.trim()); u.email = (document.getElementById('pfE')?.value || '').trim().toLowerCase(); u.address = document.getElementById('pfA').value.trim();
-      saveState(); closeModal('editProfileModal'); renderAccount(); showToast(t('প্রোফাইল সেভ হয়েছে','Profile saved'));
+    async function saveProfile(e) {
+      e.preventDefault();
+      await pullFromCloud(false);
+      const u = getUser(); if (!u) return;
+      const newName = document.getElementById('pfN').value.trim();
+      const newPhone = normPhone(document.getElementById('pfP').value.trim());
+      const newEmail = normEmail(document.getElementById('pfE')?.value || '');
+      const newAddr = document.getElementById('pfA').value.trim();
+      if (!/^[0-9]{10}$/.test(newPhone)) {
+        authFail(t('সঠিক ১০ ডিজিটের মোবাইল নম্বর দিন।', 'Enter a valid 10-digit mobile number.'), 'epErr');
+        return;
+      }
+      if (!newEmail || !newEmail.includes('@')) {
+        authFail(t('সঠিক ইমেইল অ্যাড্রেস দিন।', 'Enter a valid email address.'), 'epErr');
+        return;
+      }
+      const ownShop = (state.shops || []).find(s => s.id === u.linkedShopId || normPhone(s.phone) === normPhone(u.phone));
+      const dup = findDuplicateContact(newPhone, newEmail, { scope: 'customer', excludeUserId: u.id, excludeShopId: ownShop ? ownShop.id : null });
+      if (dup) {
+        authFail(dup.msg, 'epErr');
+        return;
+      }
+      u.name = newName; u.phone = newPhone; u.email = newEmail; u.address = newAddr;
+      await saveState(); closeModal('editProfileModal'); renderAccount(); showToast(t('✓ প্রোফাইল নিরাপদে সেভ হয়েছে','✓ Profile saved securely'));
     }
 
     function openHelpModal() {
@@ -3364,20 +3501,27 @@
 
     function openPartnerModal() {
       document.getElementById('partnerBody').innerHTML = `
+        <div class="auth-error" id="ptErr"></div>
         <form onsubmit="submitPartner(event)" class="form-grid">
           <div class="form-group"><label>${t('দোকানের নাম *','Shop Name *')}</label><input id="ptS" required /></div>
           <div class="form-group"><label>${t('মালিকের নাম *','Owner *')}</label><input id="ptO" required /></div>
-          <div class="form-group"><label>${t('ফোন *','Phone *')}</label><input id="ptP" required pattern="[0-9]{10}" /></div>
-          <div class="form-group"><label>${t('এলাকা *','Area *')}</label><input id="ptA" required /></div>
+          <div class="form-group"><label>${t('ফোন (১০ ডিজিট) *','Phone *')}</label><input type="tel" id="ptP" required pattern="[0-9]{10}" maxlength="10" /></div>
+          <div class="form-group"><label>${t('ইমেইল *','Email *')}</label><input type="email" id="ptE" required placeholder="shop@gmail.com" /></div>
+          <div class="form-group full"><label>${t('এলাকা *','Area *')}</label><input id="ptA" required /></div>
           <div class="form-group full"><button type="submit" class="btn btn-primary btn-lg" style="width:100%;">${t('আবেদন জমা দিন','Submit Request')}</button></div>
         </form>
       `;
       openModal('partnerModal');
     }
-    function submitPartner(e) {
+    async function submitPartner(e) {
       e.preventDefault();
-      state.partnerRequests.unshift({ id: 'req-'+Date.now(), shopName: document.getElementById('ptS').value.trim(), owner: document.getElementById('ptO').value.trim(), phone: document.getElementById('ptP').value.trim(), area: document.getElementById('ptA').value.trim(), date: new Date().toLocaleDateString('en-IN') });
-      saveState(); closeModal('partnerModal'); showToast(t('আবেদন জমা হয়েছে!','Partner request submitted!'));
+      await pullFromCloud(false);
+      const phone = normPhone(document.getElementById('ptP').value.trim());
+      const email = normEmail(document.getElementById('ptE')?.value || '');
+      const dup = findDuplicateContact(phone, email, { scope: 'store' });
+      if (dup) { authFail(dup.msg, 'ptErr'); return; }
+      state.partnerRequests.unshift({ id: 'req-'+Date.now(), shopName: document.getElementById('ptS').value.trim(), owner: document.getElementById('ptO').value.trim(), phone, email, area: document.getElementById('ptA').value.trim(), date: new Date().toLocaleDateString('en-IN') });
+      await saveState(); closeModal('partnerModal'); showToast(t('আবেদন জমা হয়েছে!','Partner request submitted!'));
     }
 
     /* ---------- AUTH (CUSTOMER + PROTECTED ADMIN) ---------- */
@@ -3400,12 +3544,14 @@
         </form>
         `;
       } else if (currentAuthTab === 'signup') {
-        body = `<form onsubmit="doSignUp(event)" class="form-grid">
-          <div class="form-group full"><label>${t('নাম *','Name *')}</label><input id="suN" required /></div>
-          <div class="form-group"><label>${t('মোবাইল *','Mobile *')}</label><input id="suP" required pattern="[0-9]{10}" /></div>
-          <div class="form-group"><label>${t('পিনকোড','Pincode')}</label><input id="suPin" value="${state.pincode}" pattern="[0-9]{6}" /></div>
-          <div class="form-group full"><label>${t('পাসওয়ার্ড (৬+ অক্ষর) *','Password (6+ chars) *')}</label><div class="pw-wrap"><input type="password" id="suPw" required minlength="6" /><button type="button" class="pw-eye" onclick="togglePw('suPw')">👁️</button></div></div>
-          <div class="form-group full"><button type="submit" class="btn btn-terra btn-lg" style="width:100%;">${t('অ্যাকাউন্ট খুলুন','Create Account')}</button></div>
+        body = `<form onsubmit="doSignUp(event)" class="form-grid" autocomplete="off">
+          <div class="form-group full"><label>${t('সম্পূর্ণ নাম *','Full Name *')}</label><input id="suN" required autocomplete="off" /></div>
+          <div class="form-group"><label>${t('মোবাইল (১০ ডিজিট) *','Mobile (10 digits) *')}</label><input type="tel" id="suP" required pattern="[0-9]{10}" maxlength="10" autocomplete="off" /></div>
+          <div class="form-group"><label>${t('পিনকোড *','Pincode *')}</label><input id="suPin" required value="${state.pincode}" pattern="[0-9]{6}" maxlength="6" /></div>
+          <div class="form-group full"><label>${t('ইমেইল অ্যাড্রেস (আবশ্যক) *','Email Address (Required) *')}</label><input type="email" id="suE" required autocomplete="off" placeholder="name@gmail.com" /></div>
+          <div class="form-group"><label>${t('পাসওয়ার্ড (৬+ অক্ষর) *','Password *')}</label><div class="pw-wrap"><input type="password" id="suPw" required minlength="6" autocomplete="new-password" /><button type="button" class="pw-eye" onclick="togglePw('suPw')">👁️</button></div></div>
+          <div class="form-group"><label>${t('পাসওয়ার্ড নিশ্চিত *','Confirm *')}</label><div class="pw-wrap"><input type="password" id="suPw2" required minlength="6" autocomplete="new-password" /><button type="button" class="pw-eye" onclick="togglePw('suPw2')">👁️</button></div></div>
+          <div class="form-group full"><button type="submit" class="btn btn-terra btn-lg" style="width:100%;">${t('নিরাপদ অ্যাকাউন্ট খুলুন','Create Account')}</button></div>
         </form>`;
       } else {
         body = `<form onsubmit="doAdminLogin(event)">
@@ -3418,20 +3564,39 @@
       document.getElementById('authBody').innerHTML = tabs + body;
     }
     function authFail(msg, id='authErr') { const b = document.getElementById(id); if (b) { b.textContent = msg; b.classList.add('show'); } }
-    function doSignIn(e) {
+    async function doSignIn(e) {
       e.preventDefault();
-      const id = document.getElementById('siId').value.trim().toLowerCase(), h = hashPassword(document.getElementById('siPw').value);
-      const u = state.users.find(x => (x.phone === id || (x.email && x.email.toLowerCase() === id)) && x.passwordHash === h);
-      if (!u) { authFail(t('ভুল তথ্য দিয়েছেন।', 'Invalid credentials.')); return; }
-      state.auth.currentUserId = u.id; saveState(); closeModal('authModal'); refreshAll(); showToast(`স্বাগতম, ${u.name}!`);
+      await pullFromCloud(false);
+      const rawId = document.getElementById('siId').value.trim();
+      const h = hashPassword(document.getElementById('siPw').value);
+      const res = resolveCustomerOrApprovedShopLogin(rawId, h);
+      if (!res.ok) { authFail(res.msg); return; }
+      state.auth.currentUserId = res.user.id; state.auth.guestMode = false;
+      await saveState(); closeModal('authModal'); refreshAll();
+      showToast(res.viaShop ? t(`🏪 স্বাগতম, ${res.user.name} (Verified Store)!`, `🏪 Welcome, ${res.user.name}!`) : `স্বাগতম, ${res.user.name}!`);
       if (returnToCheckout) { returnToCheckout = false; if (state.cart.length) openCheckoutModal(); }
     }
-    function doSignUp(e) {
+    async function doSignUp(e) {
       e.preventDefault();
-      const phone = document.getElementById('suP').value.trim();
-      if (state.users.some(x => x.phone === phone)) { authFail(t('এই নম্বর আগেই রেজিস্টার্ড।', 'Already registered.')); return; }
-      const u = { id: 'u'+Date.now(), name: document.getElementById('suN').value.trim(), phone, email: '', address: '', pincode: document.getElementById('suPin').value.trim() || state.pincode, coins: 50, passwordHash: hashPassword(document.getElementById('suPw').value), createdAt: new Date().toLocaleDateString('en-IN') };
-      state.users.unshift(u); state.auth.currentUserId = u.id; saveState(); closeModal('authModal'); refreshAll(); showToast(t('অ্যাকাউন্ট তৈরি হয়েছে!','Account created!'));
+      await pullFromCloud(false);
+      const name = document.getElementById('suN').value.trim();
+      const phone = normPhone(document.getElementById('suP').value.trim());
+      const email = normEmail(document.getElementById('suE')?.value || '');
+      const pin = document.getElementById('suPin').value.trim() || state.pincode;
+      const pw = document.getElementById('suPw').value;
+      const pw2 = document.getElementById('suPw2')?.value;
+      if (pw2 !== undefined && pw !== pw2) { authFail(t('দুটি পাসওয়ার্ড মেলেনি।', 'Passwords do not match.')); return; }
+      if (!/^[0-9]{10}$/.test(phone)) { authFail(t('সঠিক ১০ ডিজিটের মোবাইল নম্বর দিন।', 'Enter valid 10-digit mobile.')); return; }
+      if (!email || !email.includes('@')) { authFail(t('সঠিক ইমেইল অ্যাড্রেস দিন।', 'Enter valid email address.')); return; }
+      const dup = findDuplicateContact(phone, email, { scope: 'customer' });
+      if (dup) { authFail(dup.msg); return; }
+      if (state.users.some(x => x.name.trim().toLowerCase() === name.toLowerCase() && x.pincode === pin)) {
+        authFail(t('একই নামে ও একই পিনকোডে আগেই একটি অ্যাকাউন্ট রয়েছে।', 'Duplicate account with same name and pincode blocked.'));
+        return;
+      }
+      const u = { id: 'u'+Date.now(), name, phone, email, address: '', pincode: pin, coins: 50, passwordHash: hashPassword(pw), createdAt: new Date().toLocaleDateString('en-IN') };
+      state.users.unshift(u); state.auth.currentUserId = u.id; state.auth.guestMode = false;
+      await saveState(); closeModal('authModal'); refreshAll(); showToast(t('✓ নিরাপদ অ্যাকাউন্ট তৈরি হয়েছে!','✓ Account created!'));
       if (returnToCheckout) { returnToCheckout = false; if (state.cart.length) openCheckoutModal(); }
     }
     function getCurrentShop() {
@@ -3634,7 +3799,7 @@
           ? t('নতুন কাস্টমার অ্যাকাউন্ট খুলুন', 'Create Your Account')
           : t('পার্টনার স্টোর ড্যাশবোর্ড লগইন', 'Partner Store Login');
       const headSub = gwAuthTab === 'signin'
-        ? t('মোবাইল বা ইমেইল ও পাসওয়ার্ড দিয়ে নিরাপদে প্রবেশ করুন।', 'Sign in securely with your mobile/email and password.')
+        ? t('কাস্টমার অথবা অ্যাপ্রুভড স্টোরের মোবাইল/ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।', 'Sign in with your Customer or Approved Store mobile/email & password.')
         : gwAuthTab === 'signup'
           ? t('দ্রুত অর্ডার ও ইমেইল OTP রিকভারির জন্য সঠিক তথ্য দিন।', 'Fill in your details with email for OTP security & order tracking.')
           : t('Admin অ্যাপ্রুভড দোকানদাররা এখান থেকে পণ্য ও স্টক পরিচালনা করবেন।', 'Approved shop owners can manage products, pricing & orders.');
@@ -4130,7 +4295,11 @@
       if (role === 'seller') {
         const shop = state.shops.find(s => normPhone(s.phone) === phone);
         const pend = state.partnerRequests.find(r => normPhone(r.phone) === phone);
-        if (shop) shop.passwordHash = h;
+        if (shop) {
+          shop.passwordHash = h;
+          const linkedU = (state.users || []).find(x => x.linkedShopId === shop.id);
+          if (linkedU) linkedU.passwordHash = h;
+        }
         if (pend) pend.passwordHash = h;
       } else {
         const u = state.users.find(x => normPhone(x.phone) === phone);
@@ -4141,16 +4310,15 @@
     async function gwCustomerSignIn(e) {
       e.preventDefault();
       await pullFromCloud(false);
-      const rawId = document.getElementById('gwSiId').value.trim().toLowerCase();
-      const phId = normPhone(rawId);
+      const rawId = document.getElementById('gwSiId').value.trim();
       const h = hashPassword(document.getElementById('gwSiPw').value);
-      const u = state.users.find(x => (normPhone(x.phone) === phId || (x.email && x.email.toLowerCase() === rawId)) && x.passwordHash === h);
-      if (!u) { authFail(t('ভুল মোবাইল/ইমেইল বা পাসওয়ার্ড।', 'Invalid mobile/email or password.'), 'gwErr'); return; }
-      state.auth.currentUserId = u.id;
+      const res = resolveCustomerOrApprovedShopLogin(rawId, h);
+      if (!res.ok) { authFail(res.msg, 'gwErr'); return; }
+      state.auth.currentUserId = res.user.id;
       state.auth.guestMode = false;
-      if (u.pincode && state.zones[u.pincode]) state.pincode = u.pincode;
+      if (res.user.pincode && state.zones[res.user.pincode]) state.pincode = res.user.pincode;
       await saveState();
-      showToast(t(`স্বাগতম, ${u.name}!`, `Welcome back, ${u.name}!`));
+      showToast(res.viaShop ? t(`🏪 স্বাগতম, ${res.user.name} (অ্যাপ্রুভড স্টোর অ্যাকাউন্ট)!`, `🏪 Welcome, ${res.user.name} (Approved Store)!`) : t(`স্বাগতম, ${res.user.name}!`, `Welcome back, ${res.user.name}!`));
       switchView('store');
     }
 
@@ -4168,12 +4336,13 @@
         authFail(t('দুটি পাসওয়ার্ড মেলেনি।', 'Passwords do not match.'), 'gwErr');
         return;
       }
-      if (state.users.some(x => normPhone(x.phone) === phone)) {
-        authFail(t('এই মোবাইল নম্বর দিয়ে আগেই কাস্টমার অ্যাকাউন্ট খোলা আছে। সাইন ইন করুন।', 'This mobile number is already registered. Duplicate sign-up blocked.'), 'gwErr');
+      if (!/^[0-9]{10}$/.test(phone)) {
+        authFail(t('সঠিক ১০ ডিজিটের মোবাইল নম্বর দিন।', 'Enter a valid 10-digit mobile number.'), 'gwErr');
         return;
       }
-      if (email && state.users.some(x => (x.email || '').toLowerCase() === email)) {
-        authFail(t('এই ইমেইল দিয়ে আগেই একটি অ্যাকাউন্ট খোলা আছে।', 'This email is already registered.'), 'gwErr');
+      const dup = findDuplicateContact(phone, email, { scope: 'customer' });
+      if (dup) {
+        authFail(dup.msg, 'gwErr');
         return;
       }
       if (state.users.some(x => x.name.trim().toLowerCase() === name.toLowerCase() && x.pincode === pin)) {
@@ -4208,11 +4377,21 @@
         return;
       }
 
-      const shop = state.shops.find(s => normPhone(s.phone) === phone && s.passwordHash === h);
-      if (!shop) {
-        authFail(t('ভুল স্টোর মোবাইল নম্বর বা পাসওয়ার্ড। আগে স্টোর রেজিস্ট্রেশন ও Admin অ্যাপ্রুভাল সম্পন্ন করুন।', 'Invalid store mobile or password.'), 'gwErr');
+      const anyShopByPhone = state.shops.find(s => normPhone(s.phone) === phone);
+      if (!anyShopByPhone) {
+        const isCustomerOnly = (state.users || []).some(u => normPhone(u.phone) === phone);
+        if (isCustomerOnly) {
+          authFail(t('❌ এটি শুধুমাত্র কাস্টমার অ্যাকাউন্ট — সরাসরি স্টোর লগইন করা যাবে না! আগে নিচের "দোকান রেজিস্ট্রেশন" থেকে আবেদন করুন এবং Admin অ্যাপ্রুভাল নিন।', '❌ Customer accounts cannot log in to Store directly. Please complete Store Registration and get Admin approval first.'), 'gwErr');
+        } else {
+          authFail(t('এই নম্বরে কোনো অ্যাপ্রুভড স্টোর নেই। আগে স্টোর রেজিস্ট্রেশন ও Admin অ্যাপ্রুভাল সম্পন্ন করুন।', 'No approved store found with this mobile. Complete Store Registration & Admin approval first.'), 'gwErr');
+        }
         return;
       }
+      if (anyShopByPhone.passwordHash !== h) {
+        authFail(t('ভুল স্টোর পাসওয়ার্ড।', 'Incorrect store password.'), 'gwErr');
+        return;
+      }
+      const shop = anyShopByPhone;
       if (!shop.active) {
         authFail(t('আপনার স্টোরটি বর্তমানে Admin দ্বারা Paused আছে।', 'Your store is currently paused by Admin.'), 'gwErr');
         return;
@@ -4528,15 +4707,16 @@
         return;
       }
 
+      if (!/^[0-9]{10}$/.test(phone)) {
+        authFail(t('সঠিক ১০ ডিজিটের মোবাইল নম্বর দিন।', 'Enter a valid 10-digit mobile number.'), 'srErr');
+        return;
+      }
+      const dup = findDuplicateContact(phone, email, { scope: 'store' });
+      if (dup) {
+        authFail(dup.msg, 'srErr');
+        return;
+      }
       const allStores = [...state.shops, ...state.partnerRequests];
-      if (allStores.some(s => normPhone(s.phone) === phone)) {
-        authFail(t('এই মোবাইল নম্বর দিয়ে আগেই একটি স্টোর রেজিস্টার্ড বা পেন্ডিং রয়েছে।', 'Duplicate mobile number blocked.'), 'srErr');
-        return;
-      }
-      if (email && allStores.some(s => (s.email || '').toLowerCase() === email)) {
-        authFail(t('এই ইমেইল দিয়ে আগেই একটি স্টোর রেজিস্টার্ড রয়েছে।', 'Duplicate store email blocked.'), 'srErr');
-        return;
-      }
       if (allStores.some(s => (s.docNum || '').toUpperCase() === docNum)) {
         authFail(t('এই সরকারি ডকুমেন্ট নম্বর দিয়ে আগেই আবেদন করা হয়েছে।', 'Duplicate government document number blocked.'), 'srErr');
         return;
@@ -5067,6 +5247,9 @@ Valid for 15 minutes. Do not share this code with anyone.`);
         commissionRate: state.settings.defaultCommRate || 1.5,
         settled: false
       });
+      const createdShop = state.shops[state.shops.length - 1];
+      const existingCust = (state.users || []).find(u => normPhone(u.phone) === normPhone(createdShop.phone) || (createdShop.email && normEmail(u.email) === normEmail(createdShop.email)));
+      if (existingCust) existingCust.linkedShopId = createdShop.id;
       state.partnerRequests.splice(i, 1);
       saveState(); renderAdmin();
       showToast(t(`✓ ${r.shopName} অ্যাপ্রুভ হয়েছে! এখন স্টোর লগইন করে পণ্য লিস্ট করতে পারবে।`, `✓ ${r.shopName} approved & live!`));
