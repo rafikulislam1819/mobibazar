@@ -1408,6 +1408,183 @@
     .p-share-btn:hover { background:var(--bg-mint); border-color:var(--petrol-800); }
     @media (max-width:780px) { .quick-action-strip { grid-template-columns:repeat(2,1fr); } .emi-grid { grid-template-columns:repeat(2,1fr); } }
 
+    
+    /* =====================================================================
+       v16 UPGRADES: 5-PHONE COMPARE, PHOTO GALLERY, UNIVERSAL BACK & MASTER ADMIN
+       ===================================================================== */
+    .hdr-left-group { display:flex; align-items:center; gap:8px; min-width:0; }
+    .uni-back-btn {
+      display:inline-flex; align-items:center; gap:5px;
+      padding:6.5px 12px; border-radius:var(--r-pill);
+      background:var(--bg-surface); border:1.5px solid var(--border-md);
+      color:var(--text-main); font-size:12.5px; font-weight:800;
+      cursor:pointer; box-shadow:var(--shadow-xs); transition:all var(--ease);
+      white-space:nowrap; flex-shrink:0;
+    }
+    .uni-back-btn:hover { border-color:var(--petrol-800); background:var(--bg-mint); color:var(--petrol-800); }
+    body.dark-mode .uni-back-btn:hover { color:#99F6E4; }
+    .modal-head-left { display:flex; align-items:center; gap:9px; min-width:0; }
+    .modal-back-btn {
+      width:32px; height:32px; border-radius:50%;
+      border:1px solid var(--border-md); background:var(--bg-surface);
+      color:var(--text-main); font-size:15px; font-weight:800;
+      cursor:pointer; display:inline-flex; align-items:center; justify-content:center;
+      flex-shrink:0; transition:all var(--ease);
+    }
+    .modal-back-btn:hover { background:var(--bg-mint); border-color:var(--petrol-800); color:var(--petrol-800); }
+
+    /* Clickable Image vs Clickable Details hints */
+    .p-stage { cursor:zoom-in; }
+    .p-img-pill {
+      position:absolute; bottom:8px; right:8px;
+      background:rgba(15, 38, 37, 0.78); color:#FAF8F5;
+      font-size:10px; font-weight:700; padding:3px 8px;
+      border-radius:99px; pointer-events:none;
+      display:inline-flex; align-items:center; gap:3px;
+    }
+    .p-detail-zone { cursor:pointer; }
+    .p-detail-zone:hover .p-title { color:var(--petrol-800); text-decoration:underline; }
+    body.dark-mode .p-detail-zone:hover .p-title { color:#7DD3C8; }
+
+    /* Interactive Multi-Photo Gallery Viewer */
+    .gal-main-stage {
+      position:relative; background:var(--bg-canvas); border:1px solid var(--border);
+      border-radius:18px; min-height:280px; display:flex; align-items:center; justify-content:center;
+      overflow:hidden; padding:18px; margin-bottom:12px;
+    }
+    .gal-main-stage img {
+      max-width:100%; max-height:360px; object-fit:contain; border-radius:14px;
+    }
+    .gal-nav-btn {
+      position:absolute; top:50%; transform:translateY(-50%);
+      width:38px; height:38px; border-radius:50%;
+      background:rgba(15, 38, 37, 0.75); color:#FAF8F5; border:none;
+      font-size:20px; font-weight:800; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      transition:all var(--ease); z-index:4;
+    }
+    .gal-nav-btn:hover { background:var(--terra-600); }
+    .gal-nav-btn.prev { left:10px; }
+    .gal-nav-btn.next { right:10px; }
+    .gal-counter-pill {
+      position:absolute; top:10px; right:10px;
+      background:rgba(15, 38, 37, 0.78); color:#FAF8F5;
+      font-size:11px; font-weight:800; padding:3px 10px; border-radius:99px;
+    }
+    .gal-caption-bar {
+      position:absolute; bottom:10px; left:50%; transform:translateX(-50%);
+      background:rgba(15, 38, 37, 0.78); color:#FAF8F5;
+      font-size:11.5px; font-weight:700; padding:4px 12px; border-radius:99px;
+      white-space:nowrap; max-width:90%; overflow:hidden; text-overflow:ellipsis;
+    }
+    .gal-thumbs {
+      display:flex; gap:8px; overflow-x:auto; padding:4px 2px 8px;
+    }
+    .gal-thumb {
+      width:68px; height:68px; border-radius:12px; flex-shrink:0;
+      border:2px solid var(--border); background:var(--bg-canvas);
+      overflow:hidden; cursor:pointer; display:flex; align-items:center; justify-content:center;
+      transition:all var(--ease);
+    }
+    .gal-thumb.active { border-color:var(--terra-600); box-shadow:0 0 0 2px rgba(223,109,60,0.22); }
+    .gal-thumb img { width:100%; height:100%; object-fit:cover; }
+
+    /* Multi-Phone Comparison Studio (Up to 5+ Phones + Plus Button) */
+    .cmp-toolbar {
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px; flex-wrap:wrap; margin-bottom:14px;
+    }
+    .cmp-slots-bar {
+      display:flex; gap:10px; overflow-x:auto; padding-bottom:8px; margin-bottom:14px;
+      align-items:stretch;
+    }
+    .cmp-slot-pill {
+      min-width:195px; max-width:230px; flex:1 0 195px;
+      background:var(--bg-canvas); border:1.5px solid var(--border);
+      border-radius:16px; padding:10px 11px; position:relative;
+      display:flex; flex-direction:column; gap:6px;
+    }
+    .cmp-slot-pill select {
+      width:100%; padding:7px 9px; border-radius:10px;
+      border:1.5px solid var(--border-md); background:var(--bg-surface);
+      color:var(--text-main); font-size:12.5px; font-weight:700;
+    }
+    .cmp-remove-col {
+      position:absolute; top:7px; right:7px;
+      width:22px; height:22px; border-radius:50%;
+      background:var(--rose-100); color:var(--rose-700);
+      border:none; font-size:12px; font-weight:800; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .cmp-add-slot-btn {
+      min-width:145px; flex:0 0 145px;
+      border:2px dashed var(--petrol-700); border-radius:16px;
+      background:var(--bg-mint); color:var(--petrol-800);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+      padding:12px 10px; cursor:pointer; font-weight:800; font-size:12.5px;
+      transition:all var(--ease);
+    }
+    body.dark-mode .cmp-add-slot-btn { color:#99F6E4; border-color:#3A7A73; }
+    .cmp-add-slot-btn:hover { background:var(--petrol-800); color:#FAF8F5; border-style:solid; }
+    .cmp-add-plus {
+      width:34px; height:34px; border-radius:50%;
+      background:var(--terra-600); color:#FFFFFF;
+      font-size:20px; font-weight:800; display:flex; align-items:center; justify-content:center;
+    }
+    .cmp-table-multi { width:100%; border-collapse:collapse; font-size:13px; min-width:640px; }
+    .cmp-table-multi th {
+      position:sticky; left:0; z-index:2;
+      background:var(--bg-canvas); color:var(--text-muted);
+      text-align:left; padding:11px 12px; font-size:11.5px; font-weight:800;
+      text-transform:uppercase; width:165px; min-width:145px;
+      border-bottom:1px solid var(--border); border-right:1px solid var(--border);
+    }
+    .cmp-table-multi td {
+      padding:11px 12px; border-bottom:1px solid var(--border);
+      border-right:1px solid var(--border); vertical-align:top; min-width:185px;
+      background:var(--bg-surface);
+    }
+    .cmp-table-multi td:last-child { border-right:none; }
+    .cmp-table-multi tr.cmp-diff-row td { background:rgba(223, 109, 60, 0.045); }
+    .cmp-prod-img-btn {
+      display:inline-flex; flex-direction:column; align-items:center; gap:4px;
+      padding:8px; border-radius:14px; background:var(--bg-canvas); border:1px solid var(--border);
+      cursor:zoom-in; transition:all var(--ease); margin-bottom:7px;
+    }
+    .cmp-prod-img-btn:hover { border-color:var(--petrol-800); transform:scale(1.03); }
+    .cmp-prod-name-link {
+      font-weight:800; font-size:13.5px; color:var(--text-main); cursor:pointer;
+      display:inline-block; line-height:1.3;
+    }
+    .cmp-prod-name-link:hover { color:var(--petrol-800); text-decoration:underline; }
+    body.dark-mode .cmp-prod-name-link:hover { color:#7DD3C8; }
+
+    /* Admin Sub-tabs & Deep Editor */
+    .adm-subtabs { display:flex; gap:7px; overflow-x:auto; padding-bottom:8px; margin-bottom:12px; }
+    .adm-subtab {
+      flex:0 0 auto; padding:7px 14px; border-radius:var(--r-pill);
+      border:1px solid var(--border-md); background:var(--bg-surface);
+      color:var(--text-body); font-size:12.5px; font-weight:700; cursor:pointer;
+    }
+    .adm-subtab.active { background:var(--petrol-800); color:#FAF8F5; border-color:var(--petrol-800); }
+    .adm-search-bar {
+      display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;
+    }
+    .adm-search-bar input, .adm-search-bar select {
+      padding:8px 12px; border-radius:11px; border:1.5px solid var(--border-md);
+      background:var(--bg-surface); color:var(--text-main); font-size:13px; font-weight:600;
+    }
+    .adm-photo-strip { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .adm-photo-item {
+      position:relative; width:72px; height:72px; border-radius:11px;
+      overflow:hidden; border:1.5px solid var(--border);
+    }
+    .adm-photo-item img { width:100%; height:100%; object-fit:cover; }
+    .adm-photo-del {
+      position:absolute; top:3px; right:3px; width:20px; height:20px; border-radius:50%;
+      background:rgba(180,35,60,0.92); color:#fff; border:none; font-size:11px; font-weight:800; cursor:pointer;
+    }
+
     /* Toast (strictly non-blocking so bottom dock taps are NEVER intercepted) */
     .toast {
       position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%) translateY(16px);
@@ -1496,7 +1673,7 @@
   <section id="storeRegisterView">
     <header class="calm-header">
       <div class="wrap header-row">
-        <button class="btn btn-outline btn-sm" onclick="switchView('gateway')" id="regBackBtn">← সাইন ইন পেজ</button>
+        <button class="uni-back-btn" onclick="goBackUniversal()" id="regBackBtn">← ফিরে যান</button>
         <div style="display:flex; gap:7px; align-items:center;">
           <button class="btn btn-soft btn-xs" onclick="openStoreLoginDirect()" id="regAlreadyBtn">🏪 স্টোর লগইন</button>
           <button class="icon-circle-btn" onclick="toggleLang()" id="regLangBtn">EN</button>
@@ -1513,6 +1690,7 @@
     <header class="seller-topbar">
       <div class="wrap header-row" style="flex-wrap:wrap;">
         <div style="display:flex; align-items:center; gap:10px;">
+          <button class="uni-back-btn" onclick="goBackUniversal()" id="slBackBtn">← <span id="slBackLbl">ফিরে যান</span></button>
           <div style="width:40px; height:40px; border-radius:12px; background:var(--petrol-800); color:#FAF8F5; display:flex; align-items:center; justify-content:center; font-size:19px;">🏪</div>
           <div>
             <div style="font-size:16.5px; font-weight:800; color:var(--text-main);" id="sellerShopTitle">Partner Store</div>
@@ -1537,7 +1715,9 @@
     <!-- MINIMAL CALM HEADER -->
     <header class="calm-header">
       <div class="wrap header-row">
-        <div class="brand-mark" onclick="switchTab('home')">
+        <div class="hdr-left-group">
+          <button class="uni-back-btn" id="appHdrBackBtn" onclick="goBackUniversal()" style="display:none;">← <span id="appBackLbl">ফিরে যান</span></button>
+          <div class="brand-mark" onclick="switchTab('home')">
           <svg viewBox="0 0 120 120" aria-label="MobiBazar Logo">
             <rect x="4" y="4" width="112" height="112" rx="30" fill="#184745"/>
             <path d="M36 36 C36 22,84 22,84 36" fill="none" stroke="#E57A4B" stroke-width="5.5" stroke-linecap="round"/>
@@ -1550,6 +1730,7 @@
             <div class="brand-title">Mobi<span>Bazar</span></div>
             <div class="brand-loc-sub" id="hdrSub">উত্তর দিনাজপুর</div>
           </div>
+        </div>
         </div>
 
         <div class="header-tools">
@@ -1620,9 +1801,12 @@
     <section id="screen_shops" style="display:none;">
       <div class="wrap">
         <div class="page-header-bar">
-          <div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button class="uni-back-btn" onclick="goBackUniversal()">←</button>
+            <div>
             <h2 id="shopsTitle">🏪 বিশ্বস্ত পার্টনার দোকান</h2>
             <p style="font-size:13px; color:var(--text-muted);" id="shopsSub">আপনার এলাকার দোকান বেছে নিয়ে তাদের লাইভ স্টক দেখুন</p>
+            </div>
           </div>
           <button class="btn btn-terra btn-sm" onclick="switchView('store_register')">+ <span id="joinShopLbl">দোকান যুক্ত করুন</span></button>
         </div>
@@ -1634,9 +1818,12 @@
     <section id="screen_compare" style="display:none;">
       <div class="wrap">
         <div class="page-header-bar">
-          <div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button class="uni-back-btn" onclick="goBackUniversal()">←</button>
+            <div>
             <h2 id="cmpTitle">⚖️ পাশাপাশি ফোন তুলনা</h2>
-            <p style="font-size:13px; color:var(--text-muted);" id="cmpSub">যেকোনো দুটি ফোনের স্পেসিফিকেশন ও লোকাল দোকানের দাম পাশাপাশি দেখুন</p>
+            <p style="font-size:13px; color:var(--text-muted);" id="cmpSub">যেকোনো ৪–৫টি ফোনের সম্পূর্ণ ফিচার ও লোকাল দোকানের দাম পাশাপাশি তুলনা করুন</p>
+            </div>
           </div>
         </div>
         <div id="compareBody"></div>
@@ -1647,7 +1834,7 @@
     <section id="screen_cart" style="display:none;">
       <div class="wrap narrow-screen">
         <div class="page-header-bar">
-          <h2 id="cartTitle">🛒 আপনার কার্ট</h2>
+          <div style="display:flex; align-items:center; gap:10px;"><button class="uni-back-btn" onclick="goBackUniversal()">←</button><h2 id="cartTitle">🛒 আপনার কার্ট</h2></div>
           <button class="loc-chip" onclick="openPincodeModal()" id="cartPinChip">📍 733129</button>
         </div>
         <div id="cartBody"></div>
@@ -1712,6 +1899,7 @@
         <header class="admin-topbar">
           <div style="display:flex; align-items:center; gap:10px;">
             <button class="adm-mobile-btn" onclick="toggleAdminSidebar()">☰</button>
+            <button class="uni-back-btn" onclick="goBackUniversal()" id="admBackBtn">← Back</button>
             <div>
               <div style="font-size:18px; font-weight:800;" id="admPageTitle">Overview</div>
               <div style="font-size:12px; color:var(--text-muted);">MobiBazar Marketplace Control</div>
@@ -1729,29 +1917,58 @@
   </section>
 
   <!-- ==================== MODALS ==================== -->
-  <div class="overlay" id="productModal" onclick="if(event.target===this) closeModal('productModal')"><div class="modal"><div class="modal-head"><h3 id="pmTitle">Product</h3><button class="close-btn" onclick="closeModal('productModal')">×</button></div><div class="modal-body" id="pmBody"></div></div></div>
-  <div class="overlay" id="pincodeModal" onclick="if(event.target===this) closeModal('pincodeModal')"><div class="modal" style="max-width:460px;"><div class="modal-head"><h3 id="pinModTitle">📍 এলাকা নির্বাচন</h3><button class="close-btn" onclick="closeModal('pincodeModal')">×</button></div><div class="modal-body" id="pinModBody"></div></div></div>
-  <div class="overlay" id="filterModal" onclick="if(event.target===this) closeModal('filterModal')"><div class="modal" style="max-width:480px;"><div class="modal-head"><h3 id="fltModTitle">🎛️ ফিল্টার ও সর্ট</h3><button class="close-btn" onclick="closeModal('filterModal')">×</button></div><div class="modal-body" id="fltModBody"></div></div></div>
-  <div class="overlay" id="checkoutModal" onclick="if(event.target===this) closeModal('checkoutModal')"><div class="modal"><div class="modal-head"><h3 id="coHeadTitle">✅ অর্ডার কনফার্ম</h3><button class="close-btn" onclick="closeModal('checkoutModal')">×</button></div><div class="modal-body" id="checkoutBody"></div></div></div>
-  <div class="overlay" id="trackModal" onclick="if(event.target===this) closeModal('trackModal')"><div class="modal"><div class="modal-head"><h3 id="trHeadTitle">📦 অর্ডার ট্র্যাকিং</h3><button class="close-btn" onclick="closeModal('trackModal')">×</button></div><div class="modal-body" id="trackBody"></div></div></div>
-  <div class="overlay" id="authModal" onclick="if(event.target===this) closeModal('authModal')"><div class="modal" style="max-width:460px;"><div class="modal-head"><h3 id="authHeadTitle">🔐 অ্যাকাউন্ট</h3><button class="close-btn" onclick="closeModal('authModal')">×</button></div><div class="modal-body" id="authBody"></div></div></div>
-  <div class="overlay" id="wishlistModal" onclick="if(event.target===this) closeModal('wishlistModal')"><div class="modal"><div class="modal-head"><h3 id="wishHeadTitle">❤️ সেভ করা পণ্য</h3><button class="close-btn" onclick="closeModal('wishlistModal')">×</button></div><div class="modal-body" id="wishBody"></div></div></div>
-  <div class="overlay" id="ordersModal" onclick="if(event.target===this) closeModal('ordersModal')"><div class="modal"><div class="modal-head"><h3 id="ordModTitle">📦 আমার অর্ডার</h3><button class="close-btn" onclick="closeModal('ordersModal')">×</button></div><div class="modal-body" id="ordModBody"></div></div></div>
-  <div class="overlay" id="editProfileModal" onclick="if(event.target===this) closeModal('editProfileModal')"><div class="modal" style="max-width:500px;"><div class="modal-head"><h3 id="epHeadTitle">👤 প্রোফাইল এডিট</h3><button class="close-btn" onclick="closeModal('editProfileModal')">×</button></div><div class="modal-body" id="epBody"></div></div></div>
-  <div class="overlay" id="partnerModal" onclick="if(event.target===this) closeModal('partnerModal')"><div class="modal"><div class="modal-head"><h3 id="ptHeadTitle">🏪 পার্টনার দোকান</h3><button class="close-btn" onclick="closeModal('partnerModal')">×</button></div><div class="modal-body" id="partnerBody"></div></div></div>
-  <div class="overlay" id="invoiceModal" onclick="if(event.target===this) closeModal('invoiceModal')"><div class="modal"><div class="modal-head"><h3 id="invHeadTitle">🧾 অর্ডার স্লিপ</h3><button class="close-btn" onclick="closeModal('invoiceModal')">×</button></div><div class="modal-body" id="invoiceBody"></div></div></div>
-  <div class="overlay" id="infoModal" onclick="if(event.target===this) closeModal('infoModal')"><div class="modal" style="max-width:520px;"><div class="modal-head"><h3 id="infoModTitle">ℹ️ সাহায্য ও তথ্য</h3><button class="close-btn" onclick="closeModal('infoModal')">×</button></div><div class="modal-body" id="infoModBody"></div></div></div>
+  <div class="overlay" id="productModal" onclick="if(event.target===this) closeModal('productModal')"><div class="modal"><div class="modal-head"><div class="modal-head-left"><button class="modal-back-btn" onclick="goBackUniversal()" title="Back">←</button><h3 id="pmTitle">Product</h3></div><button class="close-btn" onclick="closeModal('productModal')">×</button></div><div class="modal-body" id="pmBody"></div></div></div>
+  <div class="overlay" id="pincodeModal" onclick="if(event.target===this) closeModal('pincodeModal')"><div class="modal" style="max-width:460px;"><div class="modal-head"><div class="modal-head-left"><button class="modal-back-btn" onclick="goBackUniversal()" title="Back">←</button><h3 id="pinModTitle">📍 এলাকা নির্বাচন</h3></div><button class="close-btn" onclick="closeModal('pincodeModal')">×</button></div><div class="modal-body" id="pinModBody"></div></div></div>
+  <div class="overlay" id="filterModal" onclick="if(event.target===this) closeModal('filterModal')"><div class="modal" style="max-width:480px;"><div class="modal-head"><div class="modal-head-left"><button class="modal-back-btn" onclick="goBackUniversal()" title="Back">←</button><h3 id="fltModTitle">🎛️ ফিল্টার ও সর্ট</h3></div><button class="close-btn" onclick="closeModal('filterModal')">×</button></div><div class="modal-body" id="fltModBody"></div></div></div>
+  <div class="overlay" id="checkoutModal" onclick="if(event.target===this) closeModal('checkoutModal')"><div class="modal"><div class="modal-head"><div class="modal-head-left"><button class="modal-back-btn" onclick="goBackUniversal()" title="Back">←</button><h3 id="coHeadTitle">✅ অর্ডার কনফার্ম</h3></div><button class="close-btn" onclick="closeModal('checkoutModal')">×</button></div><div class="modal-body" id="checkoutBody"></div></div></div>
+  <div class="overlay" id="trackModal" onclick="if(event.target===this) closeModal('trackModal')"><div class="modal"><div class="modal-head"><div class="modal-head-left"><button class="modal-back-btn" onclick="goBackUniversal()" title="Back">←</button><h3 id="trHeadTitle">📦 অর্ডার ট্র্যাকিং</h3></div><button class="close-btn" onclick="closeModal('trackModal')">×</button></div><div class="modal-body" id="trackBody"></div></div></div>
+  <div class="overlay" id="authModal" onclick="if(event.target===this) closeModal('authModal')"><div class="modal" style="max-width:460px;"><div class="modal-head"><div class="modal-head-left"><button class="modal-back-btn" onclick="goBackUniversal()" title="Back">←</button><h3 id="authHeadTitle">🔐 অ্যাকাউন্ট</h3></div><button class="close-btn" onclick="closeModal('authModal')">×</button></div><div class="modal-body" id="authBody"></div></div></div>
+  <div class="overlay" id="wishlistModal" onclick="if(event.target===this) closeModal('wishlistModal')"><div class="modal"><div class="modal-head"><div class="modal-head-left"><button class="modal-back-btn" onclick="goBackUniversal()" title="Back">←</button><h3 id="wishHeadTitle">❤️ সেভ করা পণ্য</h3></div><button class="close-btn" onclick="closeModal('wishlistModal')">×</button></div><div class="modal-body" id="wishBody"></div></div></div>
+  <div class="overlay" id="ordersModal" onclick="if(event.target===this) closeModal('ordersModal')"><div class="modal"><div class="modal-head"><div class="modal-head-left"><button class="modal-back-btn" onclick="goBackUniversal()" title="Back">←</button><h3 id="ordModTitle">📦 আমার অর্ডার</h3></div><button class="close-btn" onclick="closeModal('ordersModal')">×</button></div><div class="modal-body" id="ordModBody"></div></div></div>
+  <div class="overlay" id="editProfileModal" onclick="if(event.target===this) closeModal('editProfileModal')"><div class="modal" style="max-width:500px;"><div class="modal-head"><div class="modal-head-left"><button class="modal-back-btn" onclick="goBackUniversal()" title="Back">←</button><h3 id="epHeadTitle">👤 প্রোফাইল এডিট</h3></div><button class="close-btn" onclick="closeModal('editProfileModal')">×</button></div><div class="modal-body" id="epBody"></div></div></div>
+  <div class="overlay" id="partnerModal" onclick="if(event.target===this) closeModal('partnerModal')"><div class="modal"><div class="modal-head"><div class="modal-head-left"><button class="modal-back-btn" onclick="goBackUniversal()" title="Back">←</button><h3 id="ptHeadTitle">🏪 পার্টনার দোকান</h3></div><button class="close-btn" onclick="closeModal('partnerModal')">×</button></div><div class="modal-body" id="partnerBody"></div></div></div>
+  <div class="overlay" id="invoiceModal" onclick="if(event.target===this) closeModal('invoiceModal')"><div class="modal"><div class="modal-head"><div class="modal-head-left"><button class="modal-back-btn" onclick="goBackUniversal()" title="Back">←</button><h3 id="invHeadTitle">🧾 অর্ডার স্লিপ</h3></div><button class="close-btn" onclick="closeModal('invoiceModal')">×</button></div><div class="modal-body" id="invoiceBody"></div></div></div>
+  <div class="overlay" id="infoModal" onclick="if(event.target===this) closeModal('infoModal')"><div class="modal" style="max-width:520px;"><div class="modal-head"><div class="modal-head-left"><button class="modal-back-btn" onclick="goBackUniversal()" title="Back">←</button><h3 id="infoModTitle">ℹ️ সাহায্য ও তথ্য</h3></div><button class="close-btn" onclick="closeModal('infoModal')">×</button></div><div class="modal-body" id="infoModBody"></div></div></div>
 
   
-  <div class="overlay" id="v15Modal" onclick="if(event.target===this) closeModal('v15Modal')"><div class="modal" style="max-width:640px;"><div class="modal-head"><h3 id="v15ModTitle">MobiBazar</h3><button class="close-btn" onclick="closeModal('v15Modal')">×</button></div><div class="modal-body" id="v15ModBody"></div></div></div>
+  <div class="overlay" id="v15Modal" onclick="if(event.target===this) closeModal('v15Modal')"><div class="modal" style="max-width:640px;"><div class="modal-head"><div class="modal-head-left"><button class="modal-back-btn" onclick="goBackUniversal()" title="Back">←</button><h3 id="v15ModTitle">MobiBazar</h3></div><button class="close-btn" onclick="closeModal('v15Modal')">×</button></div><div class="modal-body" id="v15ModBody"></div></div></div>
   <!-- FORGOT PASSWORD MODAL (CUSTOMER & STORE LOGIN) -->
   <div class="overlay" id="forgotModal" onclick="if(event.target===this) closeModal('forgotModal')">
     <div class="modal" style="max-width:450px;">
       <div class="modal-head">
-        <h3 id="fgHeadTitle">🔑 পাসওয়ার্ড রিসেট করুন</h3>
+        <div class="modal-head-left"><button class="modal-back-btn" onclick="goBackUniversal()" title="Back">←</button><h3 id="fgHeadTitle">🔑 পাসওয়ার্ড রিসেট করুন</h3></div>
         <button class="close-btn" onclick="closeModal('forgotModal')">×</button>
       </div>
       <div class="modal-body" id="fgBody"></div>
+    </div>
+  </div>
+
+  
+  <!-- v16 PRODUCT PHOTO GALLERY MODAL -->
+  <div class="overlay" id="galleryModal" onclick="if(event.target===this) closeModal('galleryModal')">
+    <div class="modal" style="max-width:660px;">
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <button class="modal-back-btn" onclick="goBackUniversal()" title="Back">←</button>
+          <h3 id="galModTitle">🖼️ প্রোডাক্ট ফটো গ্যালারি</h3>
+        </div>
+        <button class="close-btn" onclick="closeModal('galleryModal')">×</button>
+      </div>
+      <div class="modal-body" id="galModBody"></div>
+    </div>
+  </div>
+
+  <!-- v16 MASTER ADMIN DEEP EDITOR MODAL -->
+  <div class="overlay" id="adminEditModal" onclick="if(event.target===this) closeModal('adminEditModal')">
+    <div class="modal" style="max-width:740px;">
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <button class="modal-back-btn" onclick="goBackUniversal()" title="Back">←</button>
+          <h3 id="admEditTitle">✏️ Admin Editor</h3>
+        </div>
+        <button class="close-btn" onclick="closeModal('adminEditModal')">×</button>
+      </div>
+      <div class="modal-body" id="admEditBody"></div>
     </div>
   </div>
 
@@ -1843,6 +2060,54 @@
       'FREEDEL':  { code: 'FREEDEL',  minSub: 1000,  disc: 0,   freeDel: true,  bn: 'ফ্রি লোকাল ডেলিভারি', en: 'Free Local Delivery' },
       'BUNDLE50': { code: 'BUNDLE50', minSub: 2000,  disc: 50,  freeDel: false, bn: '২+ পণ্যে ₹৫০ ছাড়', en: '₹50 OFF on 2+ items', minItems: 2 }
     };
+
+    
+    const DEFAULT_RICH_SPECS = {
+      p1: { ram: '8 GB LPDDR4X', storage: '128 GB UFS 2.2', processor: 'MediaTek Dimensity 7025 Ultra', display: '6.67" FHD+ AMOLED 120Hz', camera: '50MP Sony LYT-600 OIS + 16MP', battery: '5110mAh • 45W Turbo', network: '5G Dual SIM • Wi-Fi 6', os: 'Android 14 • HyperOS', build: 'IP64 Splash • 190g • Gorilla Glass 5', sensors: 'In-Display Fingerprint • Dual Stereo' },
+      p2: { ram: '8 GB RAM', storage: '128 GB (Expandable 1TB)', processor: 'Samsung Exynos 1380 (5nm)', display: '6.6" FHD+ Super AMOLED 120Hz', camera: '50MP OIS + 8MP UW + 13MP Selfie', battery: '5000mAh • 25W Fast Charge', network: '5G Dual SIM • NFC • Knox', os: 'Android 14 • One UI 6.1 (4 Yr OS)', build: 'IP67 Waterproof • Glass Back • 209g', sensors: 'In-Display Fingerprint • Dolby Atmos' },
+      p3: { ram: '8 GB + 8GB Virtual', storage: '256 GB UFS 3.1', processor: 'MediaTek Dimensity 7050 5G', display: '6.67" FHD+ AMOLED 120Hz (2000 nits)', camera: '50MP Sony IMX890 OIS + 16MP', battery: '5000mAh • 67W SuperVOOC', network: '5G Dual SIM • Wi-Fi 6', os: 'Android 14 • Realme UI 5.0', build: 'IP54 • Horizon Glass • 195g', sensors: 'In-Display Fingerprint • Air Gestures' },
+      p4: { ram: '8 GB LPDDR4X', storage: '128 GB UFS 2.2', processor: 'MediaTek Dimensity 7200 (4nm)', display: '6.67" FHD+ AMOLED 120Hz (1800 nits)', camera: '50MP Sony IMX882 OIS + 16MP', battery: '5000mAh • 44W FlashCharge', network: '5G Dual SIM • Dual Stereo', os: 'Android 14 • Funtouch OS 14', build: 'IP54 • Slim 7.8mm • 185g', sensors: 'In-Display Fingerprint • Dual Speakers' },
+      p5: { ram: '8 GB LPDDR4X', storage: '128 GB (MicroSD up to 1TB)', processor: 'Snapdragon 695 5G (6nm)', display: '6.67" FHD+ AMOLED 120Hz (2100 nits)', camera: '50MP Sony LYT-600 OIS + 16MP', battery: '5500mAh • 80W SUPERVOOC', network: '5G Dual SIM • 3.5mm Audio Jack', os: 'Android 14 • OxygenOS 14', build: 'IP54 • Aqua Touch • 191g', sensors: 'In-Display Fingerprint • 300% Ultra Vol' },
+      p6: { ram: '8 GB LPDDR4X', storage: '128 GB UFS 2.2', processor: 'Snapdragon 6s Gen 3 5G', display: '6.67" 3D Curved pOLED 120Hz', camera: '50MP Sony LYT-600 OIS + 32MP Selfie', battery: '5000mAh • 33W TurboPower', network: '5G Dual SIM • 13 5G Bands', os: 'Android 14 • Hello UI (Clean)', build: 'IP52 • Vegan Leather • 172g Ultra-Light', sensors: 'In-Display Fingerprint • Dolby Atmos' },
+      p7: { ram: '—', storage: '—', processor: 'BES Audio DSP Chip', display: '32dB Active Noise Cancellation', camera: 'ENx Quad Mic Clear Calls', battery: '42H Total • ASAP Fast Charge', network: 'Bluetooth 5.3 • 50ms Low Latency', os: 'Android / iOS Universal', build: 'IPX5 Sweat & Splash Resistant', sensors: 'Touch Controls • Instant Wake & Pair' },
+      p8: { ram: '—', storage: '—', processor: 'Smart Power IC', display: 'Triple Port (2×USB-A + Type-C)', camera: '12-Layer Circuit Protection', battery: '20000mAh Li-Polymer • 18W', network: 'Low-Power Mode (Earbuds/Watch)', os: 'Universal USB-C / Micro-USB', build: 'Anti-Slip Sandstone Finish • 434g', sensors: 'LED Charge Indicator • BIS Certified' },
+      p9: { ram: '—', storage: '100+ Watch Faces', processor: 'Tru Sync BT Calling Chip', display: '1.85" AMOLED Always-On', camera: 'Bluetooth Calling + SpO2 + HR', battery: '7 Days Typical Backup', network: 'Bluetooth 5.3 • Quick Reply', os: 'NoiseFit App (Android & iOS)', build: 'IP68 Water Resistant • Metal Dial', sensors: 'Heart Rate, SpO2, Sleep, 100+ Sports' },
+      p10: { ram: '—', storage: '—', processor: 'Smart PD 3.0 / PPS IC', display: '25W Super Fast Charging', camera: 'USB Type-C Output Port', battery: 'Over-Voltage & Heat Guard', network: 'Universal Type-C PD Support', os: 'Samsung / All USB-C Phones', build: 'Fire-Retardant Polycarbonate • BIS', sensors: 'Auto Power Cut-Off Protection' }
+    };
+
+    const DEFAULT_BRANDING = {
+      siteTitle: 'MobiBazar',
+      hdrSubBn: 'উত্তর দিনাজপুর',
+      hdrSubEn: 'Uttar Dinajpur',
+      heroEyebrowBn: '● উত্তর দিনাজপুরের লোকাল মোবাইল মার্কেট',
+      heroEyebrowEn: '● Uttar Dinajpur Local Mobile Market',
+      heroHeadlineBn: 'কোন দোকানে <em>সবচেয়ে কম দাম</em>, দেখে তবেই কিনুন।',
+      heroHeadlineEn: 'Compare <em>local shop prices</em> calmly before you buy.',
+      heroDescBn: 'কোনো বিভ্রান্তিকর বিজ্ঞাপন নয়—সরাসরি রায়গঞ্জ, কালিয়াগঞ্জ ও হেমতাবাদের বিশ্বস্ত মোবাইল দোকানের আসল দাম তুলনা করুন।',
+      heroDescEn: 'No flashy clutter — just honest, verified prices from trusted shops across Raiganj, Kaliyaganj & Hemtabad.',
+      trust1Bn: 'আসল GST বিল', trust1En: 'Genuine GST Bill',
+      trust2Bn: 'IMEI যাচাই', trust2En: 'IMEI Verified',
+      trust3Bn: '২৪ ঘণ্টায় ডেলিভারি', trust3En: '24h Local Delivery'
+    };
+
+    function getActiveCoupons() {
+      if (!state.coupons || typeof state.coupons !== 'object') {
+        state.coupons = JSON.parse(JSON.stringify(COUPONS));
+      }
+      return state.coupons;
+    }
+
+    function getProductSpec(p, key) {
+      if (!p) return '—';
+      const sm = p.specsMap || {};
+      const def = DEFAULT_RICH_SPECS[p.id] || {};
+      if (sm[key]) return sm[key];
+      if (def[key]) return def[key];
+      if (key === 'display') return p.display || '—';
+      if (key === 'camera') return p.camera || '—';
+      if (key === 'battery') return p.battery || '—';
+      return '—';
+    }
 
     const DEFAULT_STATE = {
       lang: 'bn',
@@ -2161,7 +2426,11 @@
       }
 
       if (!foundSnapshots.length) {
-        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const fresh = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        fresh.coupons = JSON.parse(JSON.stringify(COUPONS));
+        fresh.branding = JSON.parse(JSON.stringify(DEFAULT_BRANDING));
+        (fresh.products || []).forEach(pr => { if (DEFAULT_RICH_SPECS[pr.id]) pr.specsMap = JSON.parse(JSON.stringify(DEFAULT_RICH_SPECS[pr.id])); });
+        return fresh;
       }
 
       // Base on the newest snapshot found, then merge any missing items from all older snapshots
@@ -2183,9 +2452,14 @@
       if (!Array.isArray(base.alerts)) base.alerts = [];
       if (!Array.isArray(base.returnRequests)) base.returnRequests = [];
       (base.shops || []).forEach(s => { if (s.isOpen === undefined) s.isOpen = true; if (!s.openHours) s.openHours = '10:00 AM – 9:00 PM'; if (!s.weeklyOff) s.weeklyOff = 'None'; });
-      if (!base.comparePair) base.comparePair = ['p1', 'p4'];
+      if (!Array.isArray(base.comparePair) || base.comparePair.length < 2) base.comparePair = ['p1', 'p4'];
       if (!base.zones) base.zones = JSON.parse(JSON.stringify(DEFAULT_STATE.zones));
       if (!base.settings) base.settings = JSON.parse(JSON.stringify(DEFAULT_STATE.settings));
+      if (!base.coupons) base.coupons = JSON.parse(JSON.stringify(COUPONS));
+      if (!base.branding) base.branding = JSON.parse(JSON.stringify(DEFAULT_BRANDING));
+      (base.products || []).forEach(pr => {
+        if (!pr.specsMap && DEFAULT_RICH_SPECS[pr.id]) pr.specsMap = JSON.parse(JSON.stringify(DEFAULT_RICH_SPECS[pr.id]));
+      });
 
       for (let i = 1; i < foundSnapshots.length; i++) {
         const old = foundSnapshots[i];
@@ -2293,6 +2567,8 @@
       const sharedPayload = {
         users: state.users,
         settings: state.settings,
+        branding: state.branding || DEFAULT_BRANDING,
+        coupons: state.coupons || COUPONS,
         zones: state.zones,
         shops: state.shops,
         products: state.products,
@@ -2385,6 +2661,8 @@
 
           state.users = [...localExtraUsers, ...cloudUsers];
           if (p.settings) state.settings = p.settings;
+          if (p.branding) state.branding = { ...DEFAULT_BRANDING, ...p.branding };
+          if (p.coupons) state.coupons = p.coupons;
           if (p.zones) state.zones = p.zones;
           state.shops = mergedShops;
           state.products = [...localExtraProds, ...cloudProds];
@@ -2481,8 +2759,101 @@
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => el.classList.remove('show'), 2500);
     }
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    const navHistory = [];
+    const openModalStack = [];
+
+    function pushNavState(entry) {
+      const last = navHistory[navHistory.length - 1];
+      if (last && last.view === entry.view && last.tab === entry.tab && last.shopId === entry.shopId && last.sellerTab === entry.sellerTab && last.adminTab === entry.adminTab) return;
+      navHistory.push(entry);
+      if (navHistory.length > 40) navHistory.shift();
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('open');
+      const idx = openModalStack.indexOf(id);
+      if (idx > -1) openModalStack.splice(idx, 1);
+      openModalStack.push(id);
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+      const idx = openModalStack.indexOf(id);
+      if (idx > -1) openModalStack.splice(idx, 1);
+    }
+
+    function updateUniversalBackBtn() {
+      const b = document.getElementById('appHdrBackBtn');
+      const lbl = document.getElementById('appBackLbl');
+      if (lbl) lbl.textContent = t('ফিরে যান', 'Back');
+      if (b) {
+        const show = currentView === 'store' && (activeTab !== 'home' || !!selectedShopId);
+        b.style.display = show ? 'inline-flex' : 'none';
+      }
+      const slLbl = document.getElementById('slBackLbl');
+      if (slLbl) slLbl.textContent = t('ফিরে যান', 'Back');
+    }
+
+    function goBackUniversal() {
+      // 1. If any modal is open, close the topmost modal cleanly
+      if (openModalStack.length > 0) {
+        const topId = openModalStack[openModalStack.length - 1];
+        closeModal(topId);
+        return;
+      }
+      // 2. If viewing a specific shop inside Shops tab, go back to All Shops list
+      if (currentView === 'store' && activeTab === 'shops' && selectedShopId) {
+        selectedShopId = null;
+        renderShops();
+        updateUniversalBackBtn();
+        return;
+      }
+      // 3. Pop from universal history stack
+      if (navHistory.length > 0) {
+        const prev = navHistory.pop();
+        if (prev.view === 'store') {
+          currentView = 'store';
+          ['authGatewayView','storeRegisterView','sellerView','appShell','adminView'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = (id === 'appShell') ? 'block' : 'none';
+          });
+          selectedShopId = prev.shopId || null;
+          switchTab(prev.tab || 'home', true);
+          return;
+        }
+        if (prev.view === 'seller' && getCurrentShop()) {
+          sellerTab = prev.sellerTab || 'overview';
+          switchView('seller', true);
+          return;
+        }
+        if (prev.view === 'admin' && state.auth.adminLoggedIn) {
+          currentAdminTab = prev.adminTab || 'overview';
+          switchView('admin', true);
+          return;
+        }
+        if (prev.view) {
+          switchView(prev.view, true);
+          return;
+        }
+      }
+      // 4. Smart fallbacks when stack is empty
+      if (currentView === 'store' && activeTab !== 'home') {
+        switchTab('home', true);
+      } else if (currentView === 'store_register') {
+        switchView('gateway', true);
+      } else if (currentView === 'seller') {
+        if (sellerTab !== 'overview') { sellerTab = 'overview'; renderSellerDashboard(); }
+        else { state.auth.guestMode = true; switchView('store', true); }
+      } else if (currentView === 'admin') {
+        if (currentAdminTab !== 'overview') { currentAdminTab = 'overview'; renderAdmin(); }
+        else { state.auth.guestMode = true; switchView('store', true); }
+      } else {
+        switchView('gateway', true);
+      }
+    }
     function openImageLightbox(src, caption) {
       document.getElementById('infoModTitle').textContent = caption || 'Photo Preview';
       document.getElementById('infoModBody').innerHTML = `<div style="text-align:center;"><img src="${src}" style="max-width:100%; max-height:62vh; border-radius:14px; object-fit:contain;" /></div>`;
@@ -2558,12 +2929,16 @@
       saveState(true); renderCurrentView();
     }
 
-    function switchTab(tab) {
+    function switchTab(tab, skipHistory = false) {
+      if (!skipHistory && currentView === 'store' && activeTab !== tab) {
+        pushNavState({ view: 'store', tab: activeTab, shopId: selectedShopId });
+      }
       activeTab = tab;
       ['home', 'shops', 'compare', 'cart', 'account'].forEach(k => {
         document.getElementById('screen_' + k).style.display = (k === tab) ? 'block' : 'none';
         document.getElementById('dock_' + k).classList.toggle('active', k === tab);
       });
+      updateUniversalBackBtn();
       if (tab === 'home') { renderRadar(); renderCatTabs(); renderCatalog(); }
       else if (tab === 'shops') renderShops();
       else if (tab === 'compare') renderCompare();
@@ -2578,16 +2953,18 @@
       const z = state.zones[state.pincode];
       const areaName = z ? t(z.areaBn, z.areaEn) : state.pincode;
 
-      document.getElementById('hdrSub').textContent = t('উত্তর দিনাজপুর', 'Uttar Dinajpur');
+      const br = state.branding || DEFAULT_BRANDING;
+      document.getElementById('hdrSub').textContent = t(br.hdrSubBn || 'উত্তর দিনাজপুর', br.hdrSubEn || 'Uttar Dinajpur');
       document.getElementById('hdrPinBtn').textContent = `📍 ${areaName}, ${state.pincode}`;
       document.getElementById('cartPinChip').textContent = `📍 ${areaName}, ${state.pincode}`;
       document.getElementById('langBtn').textContent = state.lang === 'bn' ? 'EN' : 'বাং';
       document.getElementById('searchInput').placeholder = t('ফোন, মডেল বা ব্র্যান্ড খুঁজুন...', 'Search phones, models or brands...');
 
-      document.getElementById('heroEyebrow').textContent = t('● উত্তর দিনাজপুরের লোকাল মোবাইল মার্কেট', '● Uttar Dinajpur Local Mobile Market');
-      document.getElementById('heroHeadline').innerHTML = t('কোন দোকানে <em>সবচেয়ে কম দাম</em>, দেখে তবেই কিনুন।', 'Compare <em>local shop prices</em> calmly before you buy.');
-      document.getElementById('heroDesc').textContent = t('কোনো বিভ্রান্তিকর বিজ্ঞাপন নয়—সরাসরি রায়গঞ্জ, কালিয়াগঞ্জ ও হেমতাবাদের বিশ্বস্ত মোবাইল দোকানের আসল দাম তুলনা করুন।', 'No flashy clutter — just honest, verified prices from trusted shops across Raiganj, Kaliyaganj & Hemtabad.');
-      document.getElementById('heroTrustLine').innerHTML = `<span>✓ ${t('আসল GST বিল', 'Genuine GST Bill')}</span><span>✓ ${t('IMEI যাচাই', 'IMEI Verified')}</span><span>✓ ${t('২৪ ঘণ্টায় ডেলিভারি', '24h Local Delivery')}</span>`;
+      document.getElementById('heroEyebrow').textContent = t(br.heroEyebrowBn, br.heroEyebrowEn);
+      document.getElementById('heroHeadline').innerHTML = t(br.heroHeadlineBn, br.heroHeadlineEn);
+      document.getElementById('heroDesc').textContent = t(br.heroDescBn, br.heroDescEn);
+      document.getElementById('heroTrustLine').innerHTML = `<span>✓ ${t(br.trust1Bn, br.trust1En)}</span><span>✓ ${t(br.trust2Bn, br.trust2En)}</span><span>✓ ${t(br.trust3Bn, br.trust3En)}</span>`;
+      updateUniversalBackBtn();
 
       document.getElementById('dkHome').textContent = t('হোম', 'Home');
       document.getElementById('dkShops').textContent = t('দোকান', 'Shops');
@@ -2599,7 +2976,7 @@
       document.getElementById('shopsSub').textContent = t('আপনার এলাকার দোকান বেছে নিয়ে তাদের লাইভ স্টক দেখুন', 'Pick a trusted local shop to explore their live catalog');
       document.getElementById('joinShopLbl').textContent = t('দোকান যুক্ত করুন', 'Register Shop');
       document.getElementById('cmpTitle').textContent = t('⚖️ পাশাপাশি ফোন তুলনা', '⚖️ Side-by-Side Comparison');
-      document.getElementById('cmpSub').textContent = t('যেকোনো দুটি ফোনের স্পেসিফিকেশন ও লোকাল দোকানের দাম পাশাপাশি দেখুন', 'Compare specs, warranty & lowest local shop prices side by side');
+      document.getElementById('cmpSub').textContent = t('একসাথে ৪–৫টি বা তার বেশি ফোনের সম্পূর্ণ ফিচার ও লোকাল দোকানের দাম তুলনা করুন', 'Compare 4–5+ phones side by side with full specs & lowest local shop prices');
       document.getElementById('cartTitle').textContent = t('🛒 আপনার কার্ট', '🛒 Your Cart');
       const setTxt = (id, bn, en) => { const e = document.getElementById(id); if (e) e.textContent = t(bn, en); };
       setTxt('qaRepT', 'মোবাইল রিপেয়ার', 'Mobile Repair');
@@ -2640,8 +3017,8 @@
           </div>
         </div>
         <div class="radar-product-row">
-          <div class="radar-thumb">${renderArt(prod.iconType, prod.color, 0.56)}</div>
-          <div style="min-width:0; flex:1;">
+          <div class="radar-thumb" style="cursor:zoom-in;" onclick="openProductGallery('${prod.id}')" title="${t('ছবি দেখুন', 'View Photos')}">${(prod.photos && prod.photos.length) ? `<img src="${prod.photos[0].dataUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:12px;" />` : renderArt(prod.iconType, prod.color, 0.56)}</div>
+          <div style="min-width:0; flex:1; cursor:pointer;" onclick="openProductModal('${prod.id}')">
             <div style="font-size:14.5px; font-weight:800; line-height:1.3;">${prod.name}</div>
             <div style="font-size:12px; color:var(--text-muted);">${prod.display} • ${prod.camera}</div>
           </div>
@@ -2747,23 +3124,27 @@
       const inCartQty = cartIdx > -1 ? state.cart[cartIdx].qty : 0;
       const rInfo = getProductRatingInfo(p);
       const bestGift = bestOffer && bestOffer.freeGift ? bestOffer.freeGift : '';
+      const photoCnt = (p.photos && p.photos.length) ? p.photos.length : 4;
       return `
-        <article class="p-card" onclick="openProductModal('${p.id}')">
-          <div class="p-stage">
+        <article class="p-card">
+          <div class="p-stage" onclick="openProductGallery('${p.id}')" title="${t('সব ছবি দেখতে ক্লিক করুন', 'Click to view product photos')}">
             <button class="p-share-btn" onclick="event.stopPropagation(); shareProductWhatsApp('${p.id}')" title="${t('WhatsApp-এ শেয়ার', 'Share on WhatsApp')}">📤</button>
             <button class="p-wish-btn ${wished ? 'active' : ''}" onclick="event.stopPropagation(); toggleWishlist('${p.id}')" title="Save">${wished ? '❤️' : '🤍'}</button>
             ${(p.photos && p.photos.length) ? `<img src="${p.photos[0].dataUrl}" alt="${p.name}" style="width:128px;height:146px;object-fit:cover;border-radius:12px;" />` : renderArt(p.iconType, p.color, 1)}
+            <span class="p-img-pill">🖼️ ${photoCnt} ${t('ছবি', 'Photos')}</span>
           </div>
-          <div class="p-meta-line"><span class="p-brand">${p.brand}</span><span class="p-rating">★ ${rInfo.avg}${rInfo.count ? ` (${rInfo.count})` : ''}</span></div>
-          <div class="p-title">${p.name}</div>
-          <div class="p-specs">${p.display} • ${p.battery}</div>
-          <div class="p-price-panel">
-            <div class="p-price-top">
-              <div><span class="p-price">${avail ? fmtINR(p.minPrice) : t('স্টক নেই', 'Out')}</span>${avail ? `<span class="p-mrp">${fmtINR(p.mrp)}</span>` : ''}</div>
-              ${avail ? `<button class="p-shop-compare-link" onclick="event.stopPropagation(); openProductModal('${p.id}')">${p.activeOffers.length} ${t('দোকান • তুলনা ›', 'shops • Compare ›')}</button>` : ''}
+          <div class="p-detail-zone" onclick="openProductModal('${p.id}')" title="${t('বিস্তারিত দেখতে ক্লিক করুন', 'Click to view full details')}">
+            <div class="p-meta-line"><span class="p-brand">${p.brand}</span><span class="p-rating">★ ${rInfo.avg}${rInfo.count ? ` (${rInfo.count})` : ''}</span></div>
+            <div class="p-title">${p.name}</div>
+            <div class="p-specs">${p.display} • ${p.battery}</div>
+            <div class="p-price-panel">
+              <div class="p-price-top">
+                <div><span class="p-price">${avail ? fmtINR(p.minPrice) : t('স্টক নেই', 'Out')}</span>${avail ? `<span class="p-mrp">${fmtINR(p.mrp)}</span>` : ''}</div>
+                ${avail ? `<button class="p-shop-compare-link" onclick="event.stopPropagation(); openProductModal('${p.id}')">${p.activeOffers.length} ${t('দোকান • বিস্তারিত ›', 'shops • Details ›')}</button>` : ''}
+              </div>
+              <div class="p-shop-note">${avail ? `🏪 ${t('সেরা দাম:', 'Best:')} ${p.bestShop}` : t('স্টক নেই — অ্যালার্ট দিন', 'Out of stock')}</div>
+              ${bestGift ? `<div class="gift-pill">🎁 ${bestGift}</div>` : ''}
             </div>
-            <div class="p-shop-note">${avail ? `🏪 ${t('সেরা দাম:', 'Best:')} ${p.bestShop}` : t('স্টক নেই — অ্যালার্ট দিন', 'Out of stock')}</div>
-            ${bestGift ? `<div class="gift-pill">🎁 ${bestGift}</div>` : ''}
           </div>
           <div class="p-actions">
             ${avail
@@ -2772,9 +3153,105 @@
                     ? `<div class="p-card-stepper" onclick="event.stopPropagation()"><button onclick="quickStepCard(${cartIdx}, -1)">−</button><span>${inCartQty}</span><button onclick="quickStepCard(${cartIdx}, 1)">+</button></div>`
                     : `<button class="p-cart-btn" onclick="event.stopPropagation(); quickAddCard('${p.id}','${bestOffer.shopId}')">🛒 ${t('কার্ট', 'Cart')}</button>`}`
               : `<button class="p-cart-btn" style="flex:1;" onclick="event.stopPropagation(); openPriceAlertModal('${p.id}')">🔔 ${t('স্টক অ্যালার্ট', 'Notify Me')}</button>`}
-            <button class="p-cmp-btn ${inCmp ? 'active' : ''}" onclick="event.stopPropagation(); addToCompare('${p.id}')" title="${t('তুলনা', 'Compare')}">⚖️</button>
+            <button class="p-cmp-btn ${inCmp ? 'active' : ''}" onclick="event.stopPropagation(); addToCompare('${p.id}')" title="${t('তুলনায় যোগ করুন', 'Add to Compare')}">⚖️</button>
           </div>
         </article>`;
+    }
+
+    /* ---------- v16 INTERACTIVE MULTI-PHOTO PRODUCT GALLERY ---------- */
+    let galActivePid = null, galActiveIdx = 0;
+    function getProductGallerySlides(p) {
+      if (p.photos && p.photos.length) {
+        return p.photos.map((ph, idx) => ({
+          type: 'img',
+          src: ph.dataUrl,
+          label: ph.label || `${p.name} — ${t('ছবি', 'Photo')} ${idx + 1}`
+        }));
+      }
+      const cols = getProductColors(p);
+      const c1 = cols[0] ? cols[0].hex : (p.color || '#184745');
+      const c2 = cols[1] ? cols[1].hex : '#374151';
+      const c3 = cols[2] ? cols[2].hex : '#B85124';
+      return [
+        { type: 'svg', label: t('১. ফ্রন্ট ও ডিসপ্লে ভিউ', '1. Front & Display View'), html: renderArt(p.iconType, c1, 1.9) },
+        { type: 'svg', label: t('২. বিকল্প কালার ভিউ', '2. Alternate Color View'), html: renderArt(p.iconType, c2, 1.9) },
+        { type: 'svg', label: t('৩. প্রিমিয়াম এডিশন ভিউ', '3. Signature Edition View'), html: renderArt(p.iconType, c3, 1.9) },
+        {
+          type: 'card',
+          label: t('৪. বক্স ও মূল স্পেসিফিকেশন কার্ড', '4. Box & Key Specs Card'),
+          html: `<div style="background:linear-gradient(145deg,#184745,#102C2B); color:#FAF8F5; border-radius:20px; padding:22px; width:100%; max-width:340px; text-align:left; box-shadow:var(--shadow-md);">
+            <div style="font-size:11px; color:#F4A27E; font-weight:800; letter-spacing:0.8px;">${p.brand.toUpperCase()} • SEALED RETAIL BOX</div>
+            <div style="font-size:17px; font-weight:800; margin:6px 0 12px;">${p.name}</div>
+            <div style="font-size:12.5px; display:flex; flex-direction:column; gap:6px; color:#D8ECE9;">
+              <div>🖥️ <strong>Display:</strong> ${getProductSpec(p,'display')}</div>
+              <div>📷 <strong>Camera:</strong> ${getProductSpec(p,'camera')}</div>
+              <div>⚡ <strong>Processor:</strong> ${getProductSpec(p,'processor')}</div>
+              <div>🔋 <strong>Battery:</strong> ${getProductSpec(p,'battery')}</div>
+              <div>🛡️ <strong>Warranty:</strong> ${p.warranty} • Genuine GST Bill</div>
+            </div>
+          </div>`
+        }
+      ];
+    }
+
+    function openProductGallery(pid, startIdx = 0) {
+      const p = state.products.find(x => x.id === pid);
+      if (!p) return;
+      galActivePid = pid;
+      const slides = getProductGallerySlides(p);
+      galActiveIdx = Math.max(0, Math.min(startIdx, slides.length - 1));
+      renderProductGalleryBody();
+      openModal('galleryModal');
+    }
+
+    function stepProductGallery(delta) {
+      const p = state.products.find(x => x.id === galActivePid);
+      if (!p) return;
+      const slides = getProductGallerySlides(p);
+      galActiveIdx = (galActiveIdx + delta + slides.length) % slides.length;
+      renderProductGalleryBody();
+    }
+
+    function selectGallerySlide(idx) {
+      galActiveIdx = idx;
+      renderProductGalleryBody();
+    }
+
+    function renderProductGalleryBody() {
+      const p = state.products.find(x => x.id === galActivePid);
+      if (!p) return;
+      const slides = getProductGallerySlides(p);
+      const cur = slides[galActiveIdx] || slides[0];
+      const offers = getActiveOffers(p);
+      const minPr = offers.length ? offers[0].price : p.mrp;
+
+      document.getElementById('galModTitle').textContent = `🖼️ ${p.name}`;
+      document.getElementById('galModBody').innerHTML = `
+        <div class="gal-main-stage">
+          <span class="gal-counter-pill">${galActiveIdx + 1} / ${slides.length}</span>
+          ${slides.length > 1 ? `<button class="gal-nav-btn prev" onclick="stepProductGallery(-1)" aria-label="Previous">‹</button><button class="gal-nav-btn next" onclick="stepProductGallery(1)" aria-label="Next">›</button>` : ''}
+          ${cur.type === 'img' ? `<img src="${cur.src}" alt="${cur.label}" />` : cur.html}
+          <span class="gal-caption-bar">${cur.label}</span>
+        </div>
+        <div class="gal-thumbs no-scrollbar">
+          ${slides.map((sl, i) => `
+            <div class="gal-thumb ${i === galActiveIdx ? 'active' : ''}" onclick="selectGallerySlide(${i})" title="${sl.label}">
+              ${sl.type === 'img' ? `<img src="${sl.src}" alt="${sl.label}" />` : `<span style="font-size:11px; font-weight:800; color:var(--petrol-800); text-align:center; padding:4px;">#${i+1}</span>`}
+            </div>
+          `).join('')}
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px; padding-top:12px; border-top:1px solid var(--border);">
+          <div>
+            <div style="font-size:12px; color:var(--text-muted);">${t('লোকাল সেরা দাম', 'Lowest Local Price')}</div>
+            <strong style="font-size:18px; color:var(--petrol-800);">${fmtINR(minPr)}</strong>
+            <span style="font-size:12px; color:var(--text-muted); text-decoration:line-through; margin-left:5px;">${fmtINR(p.mrp)}</span>
+          </div>
+          <div style="display:flex; gap:7px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="closeModal('galleryModal'); openProductModal('${p.id}')">📋 ${t('সম্পূর্ণ বিবরণ ও দাম দেখুন', 'View Full Details')}</button>
+            <button class="btn btn-soft btn-sm" onclick="closeModal('galleryModal'); addToCompare('${p.id}'); switchTab('compare')">⚖️ ${t('তুলনা করুন', 'Compare')}</button>
+          </div>
+        </div>
+      `;
     }
     function quickAddCard(pid, sid) {
       const p = state.products.find(x => x.id === pid), s = state.shops.find(x => x.id === sid);
@@ -2808,78 +3285,203 @@
       else if (activeTab === 'shops') renderShops();
     }
 
-    /* ---------- UNIQUE FEATURE 2: SIDE-BY-SIDE COMPARE TAB ---------- */
+    /* ---------- UNIQUE FEATURE 2: MULTI-PHONE COMPARE STUDIO (UP TO 6 PHONES + ADD BUTTON) ---------- */
+    let cmpDiffOnly = false;
+    const MAX_COMPARE_ITEMS = 6;
+
+    function ensureCompareList() {
+      if (!Array.isArray(state.comparePair) || !state.comparePair.length) {
+        state.comparePair = state.products.slice(0, 2).map(p => p.id);
+      }
+      state.comparePair = state.comparePair.filter(id => state.products.some(p => p.id === id));
+      while (state.comparePair.length < 2 && state.products.length > state.comparePair.length) {
+        const next = state.products.find(p => !state.comparePair.includes(p.id));
+        if (next) state.comparePair.push(next.id); else break;
+      }
+      return state.comparePair;
+    }
+
     function addToCompare(pid) {
-      if (!state.comparePair) state.comparePair = ['p1', 'p4'];
+      ensureCompareList();
       if (state.comparePair.includes(pid)) {
         switchTab('compare');
         return;
       }
-      state.comparePair = [state.comparePair[1] || 'p1', pid];
+      if (state.comparePair.length >= MAX_COMPARE_ITEMS) {
+        showToast(t(`একসাথে সর্বোচ্চ ${MAX_COMPARE_ITEMS}টি পণ্য তুলনা করা যাবে — আগে একটি সরান`, `Max ${MAX_COMPARE_ITEMS} products in compare`));
+        switchTab('compare');
+        return;
+      }
+      state.comparePair.push(pid);
       saveState();
-      showToast(t('⚖️ তুলনা তালিকায় যুক্ত হয়েছে', '⚖️ Added to Compare'));
+      showToast(t(`⚖️ তুলনায় যুক্ত হয়েছে (${state.comparePair.length}টি পণ্য)`, `⚖️ Added to Compare (${state.comparePair.length} items)`));
       if (activeTab === 'home') renderCatalog();
       else if (activeTab === 'compare') renderCompare();
     }
 
+    function addCompareSlot() {
+      ensureCompareList();
+      if (state.comparePair.length >= MAX_COMPARE_ITEMS) {
+        showToast(t(`সর্বোচ্চ ${MAX_COMPARE_ITEMS}টি পণ্য তুলনা করা যাবে`, `Maximum ${MAX_COMPARE_ITEMS} items allowed`));
+        return;
+      }
+      const next = state.products.find(p => !state.comparePair.includes(p.id)) || state.products[0];
+      if (!next) return;
+      state.comparePair.push(next.id);
+      saveState();
+      renderCompare();
+      showToast(t(`➕ ${next.name} তুলনায় যুক্ত হয়েছে`, `➕ Added ${next.name}`));
+    }
+
+    function removeCompareSlot(idx) {
+      ensureCompareList();
+      if (state.comparePair.length <= 2) {
+        showToast(t('কমপক্ষে ২টি পণ্য তুলনার জন্য রাখতে হবে', 'Keep at least 2 products to compare'));
+        return;
+      }
+      state.comparePair.splice(idx, 1);
+      saveState();
+      renderCompare();
+    }
+
+    function updateCompareSlot(idx, newPid) {
+      ensureCompareList();
+      state.comparePair[idx] = newPid;
+      saveState();
+      renderCompare();
+    }
+
+    function compareTopPhonesPreset() {
+      const phones = state.products.filter(p => p.category === 'smartphones').slice(0, 5);
+      if (phones.length >= 2) {
+        state.comparePair = phones.map(p => p.id);
+        saveState();
+        renderCompare();
+        showToast(t(`⚖️ শীর্ষ ${phones.length}টি স্মার্টফোন তুলনায় যুক্ত হয়েছে!`, `⚖️ Comparing top ${phones.length} smartphones!`));
+      }
+    }
+
     function renderCompare() {
-      const p1 = state.products.find(x => x.id === state.comparePair[0]) || state.products[0];
-      const p2 = state.products.find(x => x.id === state.comparePair[1]) || state.products[1];
-      const o1 = getActiveOffers(p1), o2 = getActiveOffers(p2);
-      const pr1 = o1.length ? o1[0].price : p1.mrp, pr2 = o2.length ? o2[0].price : p2.mrp;
+      const ids = ensureCompareList();
+      const items = ids.map(id => {
+        const p = state.products.find(x => x.id === id) || state.products[0];
+        const offers = getActiveOffers(p);
+        const bestPrice = offers.length ? offers[0].price : p.mrp;
+        const rInfo = getProductRatingInfo(p);
+        return { p, offers, bestPrice, rInfo };
+      });
+      const minPriceAll = Math.min(...items.map(x => x.bestPrice));
+      const maxRatingAll = Math.max(...items.map(x => Number(x.rInfo.avg || 0)));
+
+      const specRows = [
+        { key: 'ram',       bn: '💾 RAM (মেমরি)',           en: '💾 RAM' },
+        { key: 'storage',   bn: '💿 স্টোরেজ (ROM)',         en: '💿 Internal Storage' },
+        { key: 'processor', bn: '⚡ প্রসেসর / চিপসেট',      en: '⚡ Processor / Chipset' },
+        { key: 'display',   bn: '🖥️ ডিসপ্লে ও রিফ্রেশ রেট', en: '🖥️ Display' },
+        { key: 'camera',    bn: '📷 ক্যামেরা (Rear + Front)', en: '📷 Camera' },
+        { key: 'battery',   bn: '🔋 ব্যাটারি ও চার্জিং',    en: '🔋 Battery & Charging' },
+        { key: 'network',   bn: '📶 নেটওয়ার্ক / 5G ও SIM',   en: '📶 Network / 5G & SIM' },
+        { key: 'os',        bn: '🤖 OS / সফটওয়্যার',         en: '🤖 OS / Software' },
+        { key: 'build',     bn: '🛡️ বিল্ড, ওজন ও IP রেটিং', en: '🛡️ Build & IP Rating' },
+        { key: 'sensors',   bn: '🔊 ফিঙ্গারপ্রিন্ট ও স্পিকার', en: '🔊 Fingerprint & Audio' }
+      ];
 
       document.getElementById('compareBody').innerHTML = `
         <div class="compare-box">
-          <div class="cmp-select-grid">
-            <div class="form-group" style="margin:0;">
-              <label>${t('প্রথম পণ্য', 'Product 1')}</label>
-              <select onchange="state.comparePair[0]=this.value; saveState(); renderCompare()">
-                ${state.products.map(p => `<option value="${p.id}" ${p.id === p1.id ? 'selected' : ''}>${p.name}</option>`).join('')}
-              </select>
+          <div class="cmp-toolbar">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="tag tag-petrol">⚖️ ${items.length} / ${MAX_COMPARE_ITEMS} ${t('টি পণ্য তুলনা হচ্ছে', 'Products Comparing')}</span>
+              <button class="btn btn-soft btn-xs" onclick="compareTopPhonesPreset()">📱 ${t('সব ৫টি স্মার্টফোন তুলনা করুন', 'Compare 5 Phones')}</button>
+              <button class="btn ${cmpDiffOnly ? 'btn-primary' : 'btn-outline'} btn-xs" onclick="cmpDiffOnly=!cmpDiffOnly; renderCompare()">${cmpDiffOnly ? '✓ ' : ''}${t('শুধু পার্থক্য দেখুন', 'Differences Only')}</button>
             </div>
-            <div class="form-group" style="margin:0;">
-              <label>${t('দ্বিতীয় পণ্য', 'Product 2')}</label>
-              <select onchange="state.comparePair[1]=this.value; saveState(); renderCompare()">
-                ${state.products.map(p => `<option value="${p.id}" ${p.id === p2.id ? 'selected' : ''}>${p.name}</option>`).join('')}
-              </select>
-            </div>
+            ${items.length < MAX_COMPARE_ITEMS ? `<button class="btn btn-terra btn-sm" onclick="addCompareSlot()">➕ ${t('আরো পণ্য যোগ করুন', 'Add Product')}</button>` : ''}
           </div>
 
-          <div style="overflow-x:auto;">
-            <table class="cmp-table">
+          <div class="cmp-slots-bar no-scrollbar">
+            ${items.map((it, idx) => `
+              <div class="cmp-slot-pill">
+                <div style="font-size:11px; font-weight:800; color:var(--text-muted);">${t(`পণ্য ${idx + 1}`, `Product ${idx + 1}`)}</div>
+                ${items.length > 2 ? `<button class="cmp-remove-col" onclick="removeCompareSlot(${idx})" title="${t('সরান', 'Remove')}">×</button>` : ''}
+                <select onchange="updateCompareSlot(${idx}, this.value)">
+                  ${state.products.map(pr => `<option value="${pr.id}" ${pr.id === it.p.id ? 'selected' : ''}>${pr.name} (${fmtINR(getActiveOffers(pr)[0]?.price || pr.mrp)})</option>`).join('')}
+                </select>
+              </div>
+            `).join('')}
+            ${items.length < MAX_COMPARE_ITEMS ? `
+              <button class="cmp-add-slot-btn" onclick="addCompareSlot()">
+                <span class="cmp-add-plus">+</span>
+                <span>${t('পণ্য যোগ করুন', 'Add Product')}</span>
+              </button>
+            ` : ''}
+          </div>
+
+          <div style="overflow-x:auto; border:1px solid var(--border); border-radius:16px;">
+            <table class="cmp-table-multi">
               <tr>
-                <th>${t('মডেল', 'Model')}</th>
-                <td><div style="margin-bottom:8px;">${renderArt(p1.iconType, p1.color, 0.72)}</div><strong>${p1.name}</strong></td>
-                <td><div style="margin-bottom:8px;">${renderArt(p2.iconType, p2.color, 0.72)}</div><strong>${p2.name}</strong></td>
+                <th>${t('মডেল ও ছবি', 'Model & Photos')}</th>
+                ${items.map(it => `
+                  <td>
+                    <div class="cmp-prod-img-btn" onclick="openProductGallery('${it.p.id}')" title="${t('ছবি দেখতে ক্লিক করুন', 'Click for Photos')}">
+                      ${(it.p.photos && it.p.photos.length) ? `<img src="${it.p.photos[0].dataUrl}" style="width:68px;height:80px;object-fit:cover;border-radius:10px;" />` : renderArt(it.p.iconType, it.p.color, 0.68)}
+                      <span style="font-size:10px; font-weight:800; color:var(--petrol-800);">🖼️ ${t('ছবি দেখুন', 'Photos')}</span>
+                    </div>
+                    <div><span class="cmp-prod-name-link" onclick="openProductModal('${it.p.id}')">${it.p.name}</span></div>
+                    <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${it.p.brand} • <span style="color:var(--terra-700); cursor:pointer; font-weight:700;" onclick="openProductModal('${it.p.id}')">${t('বিস্তারিত ›', 'Full Details ›')}</span></div>
+                  </td>
+                `).join('')}
               </tr>
               <tr>
-                <th>${t('লোকাল সেরা দাম', 'Lowest Local Price')}</th>
-                <td><strong style="font-size:17px; color:var(--petrol-800);">${fmtINR(pr1)}</strong> ${pr1 <= pr2 ? `<span class="tag tag-sage">✓ ${t('কম দাম', 'Cheaper')}</span>` : ''}</td>
-                <td><strong style="font-size:17px; color:var(--petrol-800);">${fmtINR(pr2)}</strong> ${pr2 < pr1 ? `<span class="tag tag-sage">✓ ${t('কম দাম', 'Cheaper')}</span>` : ''}</td>
+                <th>💰 ${t('লোকাল সেরা দাম', 'Lowest Local Price')}</th>
+                ${items.map(it => {
+                  const save = Math.max(0, it.p.mrp - it.bestPrice);
+                  return `<td>
+                    <strong style="font-size:17px; color:var(--petrol-800);">${fmtINR(it.bestPrice)}</strong>
+                    ${it.bestPrice === minPriceAll ? `<span class="tag tag-sage" style="margin-left:4px; font-size:10px;">✓ ${t('সবচেয়ে কম', 'Lowest')}</span>` : ''}
+                    <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;"><span style="text-decoration:line-through;">${fmtINR(it.p.mrp)}</span> ${save > 0 ? `• <span style="color:var(--sage-700); font-weight:700;">Save ${fmtINR(save)}</span>` : ''}</div>
+                  </td>`;
+                }).join('')}
               </tr>
               <tr>
-                <th>${t('সেরা দোকান', 'Best Local Shop')}</th>
-                <td>${o1.length ? `🏪 ${o1[0].shop.name} (${o1.length} ${t('দোকান', 'shops')})` : '—'}</td>
-                <td>${o2.length ? `🏪 ${o2[0].shop.name} (${o2.length} ${t('দোকান', 'shops')})` : '—'}</td>
+                <th>🏪 ${t('সেরা দোকান ও ফ্রি গিফট', 'Best Shop & Free Gift')}</th>
+                ${items.map(it => `
+                  <td>
+                    ${it.offers.length
+                      ? `<strong>🏪 ${it.offers[0].shop.name}</strong><div style="font-size:11.5px; color:var(--text-muted);">${it.offers.length} ${t('টি দোকানে স্টক আছে', 'local shops')}</div>${it.offers[0].freeGift ? `<div class="gift-pill">🎁 ${it.offers[0].freeGift}</div>` : ''}`
+                      : `<span class="tag tag-rose">${t('স্টক নেই', 'Out of stock')}</span>`}
+                  </td>
+                `).join('')}
               </tr>
-              <tr><th>${t('ডিসপ্লে / মূল ফিচার', 'Display / Feature')}</th><td>${p1.display}</td><td>${p2.display}</td></tr>
-              <tr><th>${t('ক্যামেরা / বিশেষত্ব', 'Camera / Key Spec')}</th><td>${p1.camera}</td><td>${p2.camera}</td></tr>
-              <tr><th>${t('ব্যাটারি / চার্জিং', 'Battery / Power')}</th><td>${p1.battery}</td><td>${p2.battery}</td></tr>
-              <tr><th>${t('রেটিং ও ওয়ারেন্টি', 'Rating & Warranty')}</th><td>★ ${p1.rating} • ${p1.warranty}</td><td>★ ${p2.rating} • ${p2.warranty}</td></tr>
               <tr>
-                <th>${t('অর্ডার ও অফার', 'Order & Offers')}</th>
-                <td>
-                  <div style="display:flex; flex-direction:column; gap:6px;">
-                    ${o1.length ? `<button class="btn btn-terra btn-xs" style="width:100%;" onclick="buyNowDirect('${p1.id}','${o1[0].shopId}')">⚡ ${t('অর্ডার করুন', 'Order Now')}</button>` : ''}
-                    <button class="btn btn-soft btn-xs" style="width:100%;" onclick="openProductModal('${p1.id}')">${t('দোকান তুলনা', 'All Shops')}</button>
-                  </div>
-                </td>
-                <td>
-                  <div style="display:flex; flex-direction:column; gap:6px;">
-                    ${o2.length ? `<button class="btn btn-terra btn-xs" style="width:100%;" onclick="buyNowDirect('${p2.id}','${o2[0].shopId}')">⚡ ${t('অর্ডার করুন', 'Order Now')}</button>` : ''}
-                    <button class="btn btn-soft btn-xs" style="width:100%;" onclick="openProductModal('${p2.id}')">${t('দোকান তুলনা', 'All Shops')}</button>
-                  </div>
-                </td>
+                <th>💳 ${t('সহজ EMI (শুরু)', 'No-Cost EMI From')}</th>
+                ${items.map(it => `<td>${it.bestPrice >= 3000 ? `<strong>${fmtINR(Math.ceil(it.bestPrice / 12))}/mo</strong><div style="font-size:11px; color:var(--sage-700);">Bajaj / Card EMI</div>` : '—'}</td>`).join('')}
+              </tr>
+              ${specRows.map(sr => {
+                const vals = items.map(it => getProductSpec(it.p, sr.key));
+                const allSame = vals.every(v => v === vals[0]);
+                if (cmpDiffOnly && allSame) return '';
+                return `<tr class="${!allSame ? 'cmp-diff-row' : ''}">
+                  <th>${t(sr.bn, sr.en)}</th>
+                  ${vals.map(v => `<td>${v}</td>`).join('')}
+                </tr>`;
+              }).join('')}
+              <tr>
+                <th>⭐ ${t('রেটিং ও ওয়ারেন্টি', 'Rating & Warranty')}</th>
+                ${items.map(it => `<td>
+                  <strong>★ ${it.rInfo.avg}</strong> ${Number(it.rInfo.avg) === maxRatingAll ? `<span class="tag tag-amber" style="font-size:10px;">★ Top</span>` : ''}
+                  <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">🛡️ ${it.p.warranty}</div>
+                </td>`).join('')}
+              </tr>
+              <tr>
+                <th>⚡ ${t('অর্ডার ও বিস্তারিত', 'Order & Actions')}</th>
+                ${items.map(it => `
+                  <td>
+                    <div style="display:flex; flex-direction:column; gap:6px;">
+                      ${it.offers.length ? `<button class="btn btn-terra btn-xs" style="width:100%;" onclick="buyNowDirect('${it.p.id}','${it.offers[0].shopId}')">⚡ ${t('অর্ডার করুন', 'Order Now')}</button>` : ''}
+                      <button class="btn btn-primary btn-xs" style="width:100%;" onclick="openProductModal('${it.p.id}')">📋 ${t('সব দোকান ও বিস্তারিত', 'Details & Shops')}</button>
+                      <button class="btn btn-outline btn-xs" style="width:100%;" onclick="openProductGallery('${it.p.id}')">🖼️ ${t('সব ছবি দেখুন', 'View Photos')}</button>
+                    </div>
+                  </td>
+                `).join('')}
               </tr>
             </table>
           </div>
@@ -2902,7 +3504,7 @@
         box.innerHTML = `
           <div class="surface-card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-              <button class="btn btn-soft btn-xs" onclick="selectedShopId=null; renderShops()">← ${t('সব দোকান', 'All Shops')}</button>
+              <button class="btn btn-soft btn-xs" onclick="goBackUniversal()">← ${t('সব দোকান', 'All Shops')}</button>
               <span class="shop-status-pill ${s.isOpen !== false ? 'open' : 'closed'}">${s.isOpen !== false ? '🟢 ' + t('এখন খোলা আছে', 'Open Now') : '🔴 ' + t('সাময়িক বন্ধ', 'Closed Now')}</span>
             </div>
             <h3 style="font-size:18px; font-weight:800;">🏪 ${s.name}</h3>
@@ -2930,7 +3532,7 @@
             <span class="tag tag-petrol">${cnt} ${t('টি পণ্য', 'Items')}</span>
             ${s.emiAvailable !== false ? `<span class="tag tag-terra">💳 Shop EMI</span>` : ''}
           </div>
-          <div style="display:flex; gap:7px;"><button class="btn btn-soft btn-sm" style="flex:1;" onclick="selectedShopId='${s.id}'; renderShops()">${t('স্টক দেখুন →', 'Browse →')}</button><a href="${getShopMapLink(s)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" title="Directions">🗺️</a></div>
+          <div style="display:flex; gap:7px;"><button class="btn btn-soft btn-sm" style="flex:1;" onclick="selectedShopId='${s.id}'; renderShops(); updateUniversalBackBtn()">${t('স্টক দেখুন →', 'Browse →')}</button><a href="${getShopMapLink(s)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" title="Directions">🗺️</a></div>
         </div>`;
       }).join('')}</div>`;
     }
@@ -2981,9 +3583,9 @@
 
       document.getElementById('pmTitle').textContent = p.name;
       document.getElementById('pmBody').innerHTML = `
-        ${(p.photos && p.photos.length) ? `<div class="pmodal-gallery-strip no-scrollbar">${p.photos.map(ph => `<div class="pmodal-photo-thumb" onclick="openImageLightbox('${ph.dataUrl}','${p.name} — ${ph.label || ''}')"><img src="${ph.dataUrl}" alt="${ph.label || p.name}" /></div>`).join('')}</div>` : ''}
+        ${(p.photos && p.photos.length) ? `<div class="pmodal-gallery-strip no-scrollbar">${p.photos.map(ph => `<div class="pmodal-photo-thumb" onclick="openProductGallery('${p.id}', ${p.photos.indexOf(ph)})"><img src="${ph.dataUrl}" alt="${ph.label || p.name}" /></div>`).join('')}</div>` : ''}
         <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--bg-canvas); padding:16px; border-radius:16px; margin-bottom:14px;">
-          <div style="flex-shrink:0;">${(p.photos && p.photos.length) ? `<img src="${p.photos[0].dataUrl}" style="width:88px;height:106px;object-fit:cover;border-radius:12px;" />` : renderArt(p.iconType, selColor ? selColor.hex : p.color, 0.92)}</div>
+          <div style="flex-shrink:0; cursor:zoom-in; text-align:center;" onclick="openProductGallery('${p.id}', 0)" title="${t('সব ছবি দেখুন', 'Open Photo Gallery')}">${(p.photos && p.photos.length) ? `<img src="${p.photos[0].dataUrl}" style="width:88px;height:106px;object-fit:cover;border-radius:12px;" />` : renderArt(p.iconType, selColor ? selColor.hex : p.color, 0.92)}<div style="font-size:10.5px; font-weight:800; color:var(--petrol-800); margin-top:4px;">🖼️ ${t('সব ছবি দেখুন', 'View Photos')}</div></div>
           <div style="flex:1; min-width:200px;">
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
               <span class="tag tag-petrol">${p.brand} • ★ ${rInfo.avg} (${rInfo.count || 1})</span>
@@ -3088,8 +3690,9 @@
     function computeTotals(sub, baseFee) {
       let disc = 0, fee = baseFee, active = null;
       const items = state.cart.reduce((a, c) => a + c.qty, 0);
-      if (appliedCoupon && COUPONS[appliedCoupon]) {
-        const cp = COUPONS[appliedCoupon];
+      const cps = getActiveCoupons();
+      if (appliedCoupon && cps[appliedCoupon]) {
+        const cp = cps[appliedCoupon];
         if (sub >= cp.minSub && (!cp.minItems || items >= cp.minItems)) {
           active = cp; disc = cp.disc; if (cp.freeDel) fee = 0;
         }
@@ -3135,7 +3738,7 @@
         <div class="surface-card">
           <div style="font-size:13.5px; font-weight:800; margin-bottom:9px;">🏷️ ${t('ডিসকাউন্ট কুপন (ঐচ্ছিক)', 'Optional Coupon')}</div>
           <div style="display:flex; gap:7px; flex-wrap:wrap;">
-            ${Object.values(COUPONS).map(cp => `
+            ${Object.values(getActiveCoupons()).map(cp => `
               <button class="btn ${appliedCoupon === cp.code ? 'btn-primary' : 'btn-outline'} btn-xs" onclick="toggleCoupon('${cp.code}')">${cp.code} • ${t(cp.bn, cp.en)}</button>
             `).join('')}
           </div>
@@ -3156,7 +3759,7 @@
     function stepCart(i, d) { state.cart[i].qty += d; if (state.cart[i].qty <= 0) state.cart.splice(i, 1); saveState(); updateCartBadge(); renderCart(); }
     function toggleCoupon(code) {
       if (appliedCoupon === code) { appliedCoupon = null; renderCart(); return; }
-      const cp = COUPONS[code], sub = state.cart.reduce((s, c) => s + c.price * c.qty, 0), cnt = state.cart.reduce((s, c) => s + c.qty, 0);
+      const cp = getActiveCoupons()[code], sub = state.cart.reduce((s, c) => s + c.price * c.qty, 0), cnt = state.cart.reduce((s, c) => s + c.qty, 0);
       if (sub < cp.minSub) { showToast(t(`ন্যূনতম ${fmtINR(cp.minSub)} অর্ডার প্রয়োজন`, `Min order ${fmtINR(cp.minSub)} required`)); return; }
       if (cp.minItems && cnt < cp.minItems) { showToast(t('কমপক্ষে ২টি পণ্য প্রয়োজন', 'Add 2+ items')); return; }
       appliedCoupon = code; renderCart(); showToast(`✓ ${code} applied`);
@@ -3251,6 +3854,9 @@
       const u = getUser();
       const myOrders = u ? state.orders.filter(o => o.userId === u.id || o.customer.phone === u.phone) : [];
       document.getElementById('accountBody').innerHTML = `
+        <div class="page-header-bar" style="padding-top:6px;">
+          <div style="display:flex; align-items:center; gap:10px;"><button class="uni-back-btn" onclick="goBackUniversal()">←</button><h2 style="font-size:20px;">👤 ${t('আমার প্রোফাইল ও সেটিংস', 'My Profile & Settings')}</h2></div>
+        </div>
         <div class="surface-card" style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
           <div style="display:flex; align-items:center; gap:14px;">
             <div style="width:52px; height:52px; border-radius:50%; background:var(--petrol-800); color:#FAF8F5; display:flex; align-items:center; justify-content:center; font-size:21px; font-weight:800;">
@@ -3315,7 +3921,7 @@
         </div>
 
         ${u ? `<button class="btn btn-danger-soft" style="width:100%;" onclick="logoutCustomer()">🚪 ${t('লগ আউট করুন', 'Sign Out')}</button>` : ''}
-        <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:14px;">MobiBazar Live v15 • Uttar Dinajpur</div>
+        <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:14px;">MobiBazar Live v16 • Uttar Dinajpur</div>
       `;
     }
 
@@ -3646,9 +4252,12 @@
       } else authFail(t('ভুল Admin User ID বা Password।', 'Invalid Admin credentials.'));
     }
 
-    function switchView(v) {
+    function switchView(v, skipHistory = false) {
       if (v === 'admin' && !state.auth.adminLoggedIn) { openAuthModal('admin'); return; }
       if (v === 'seller' && !getCurrentShop()) { gwAuthTab = 'seller'; v = 'gateway'; }
+      if (!skipHistory && currentView && currentView !== v) {
+        pushNavState({ view: currentView, tab: activeTab, shopId: selectedShopId, sellerTab, adminTab: currentAdminTab });
+      }
       currentView = v;
       const map = {
         gateway: 'authGatewayView',
@@ -5025,21 +5634,38 @@
       saveState(); renderSellerDashboard(); showToast(t('সরানো হয়েছে', 'Removed'));
     }
 
-    /* ---------- PRO ADMIN PANEL (8 MODULES) ---------- */
+    /* ---------- MASTER ADMIN CONTROL CENTER (FULL EDIT/DELETE FOR EVERYTHING) ---------- */
+    let admEngageTab = 'reviews';
+    let admDraftProdPhotos = [];
+
+    function openAdminEditor(title, bodyHtml) {
+      document.getElementById('admEditTitle').textContent = title;
+      document.getElementById('admEditBody').innerHTML = bodyHtml;
+      openModal('adminEditModal');
+    }
+
     function toggleAdminSidebar() { document.getElementById('adminSidebar').classList.toggle('open'); }
-    function setAdminTab(tab) { currentAdminTab = tab; document.getElementById('adminSidebar').classList.remove('open'); renderAdmin(); }
+    function setAdminTab(tab) {
+      if (currentAdminTab !== tab) pushNavState({ view: 'admin', adminTab: currentAdminTab });
+      currentAdminTab = tab;
+      document.getElementById('adminSidebar').classList.remove('open');
+      renderAdmin();
+    }
+
     function renderAdmin() {
       const sess = document.getElementById('admSessionInfo');
       if (sess) sess.textContent = `Admin ID: ${state.auth.adminUserId}`;
+      const engageCnt = (state.reviews||[]).length + (state.qna||[]).filter(x=>!x.answer).length + (state.quotes||[]).filter(x=>x.status==='Open').length + (state.repairRequests||[]).filter(x=>x.status==='Open').length + (state.returnRequests||[]).filter(x=>x.status==='Open').length;
       const nav = [
-        { id: 'overview', ico: '📊', bn: 'ওভারভিউ', en: 'Overview' },
-        { id: 'orders', ico: '📦', bn: 'অর্ডার ও স্লিপ', en: 'Orders', c: state.orders.filter(o=>o.status==='Order Received').length },
-        { id: 'inventory', ico: '📱', bn: 'প্রোডাক্ট ও দাম', en: 'Inventory' },
-        { id: 'shops', ico: '🏪', bn: 'পার্টনার দোকান', en: 'Shops', c: state.partnerRequests.length },
-        { id: 'customers', ico: '👥', bn: 'কাস্টমার', en: 'Customers', c: state.users.length },
-        { id: 'settlements', ico: '💰', bn: 'সেটেলমেন্ট', en: 'Payouts' },
-        { id: 'zones', ico: '🚚', bn: 'ডেলিভারি জোন', en: 'Zones' },
-        { id: 'settings', ico: '⚙️', bn: 'সেটিংস ও সিকিউরিটি', en: 'Security', c: (state.passwordResetRequests||[]).filter(x=>!x.used && x.expiresAt > Date.now()).length }
+        { id: 'overview',    ico: '📊', bn: 'ওভারভিউ',              en: 'Overview' },
+        { id: 'orders',      ico: '📦', bn: 'অর্ডার ও ফুল এডিট',   en: 'Orders', c: state.orders.filter(o=>o.status==='Order Received').length },
+        { id: 'inventory',   ico: '📱', bn: 'প্রোডাক্ট ও ফিচার এডিট', en: 'Products', c: state.products.length },
+        { id: 'shops',       ico: '🏪', bn: 'পার্টনার দোকান',        en: 'Shops', c: state.partnerRequests.length },
+        { id: 'customers',   ico: '👥', bn: 'কাস্টমার',              en: 'Customers', c: state.users.length },
+        { id: 'engagement',  ico: '🌟', bn: 'রিভিউ, Q&A, দরদাম, রিপেয়ার', en: 'Hub & Requests', c: engageCnt },
+        { id: 'settlements', ico: '💰', bn: 'সেটেলমেন্ট ও কমিশন',    en: 'Payouts' },
+        { id: 'zones',       ico: '🚚', bn: 'জোন ও কুপন',           en: 'Zones & Coupons' },
+        { id: 'settings',    ico: '⚙️', bn: 'ব্র্যান্ডিং, সিকিউরিটি ও ব্যাকআপ', en: 'Master Settings', c: (state.passwordResetRequests||[]).filter(x=>!x.used && x.expiresAt > Date.now()).length }
       ];
       document.getElementById('adminNavMenu').innerHTML = nav.map(n => `<button class="adm-nav-item ${currentAdminTab===n.id?'active':''}" onclick="setAdminTab('${n.id}')"><span>${n.ico} ${t(n.bn,n.en)}</span>${n.c?`<span class="adm-nav-count">${n.c}</span>`:''}</button>`).join('');
       const act = nav.find(n => n.id === currentAdminTab) || nav[0];
@@ -5047,51 +5673,130 @@
 
       const box = document.getElementById('adminContent');
       const valid = state.orders.filter(o => o.status !== 'Cancelled');
-      const gmv = valid.reduce((s, o) => s + o.subtotal, 0), comm = valid.reduce((s, o) => s + (o.commission || 0), 0);
+      const gmv = valid.reduce((s, o) => s + Number(o.subtotal || 0), 0);
+      const comm = valid.reduce((s, o) => s + Number(o.commission || 0), 0);
 
       if (currentAdminTab === 'overview') {
         const wk = [{d:'Thu',v:21000},{d:'Fri',v:32000},{d:'Sat',v:44000},{d:'Sun',v:38000},{d:'Mon',v:29000},{d:'Tue',v:34000},{d:'Today',v:Math.max(22000,gmv)}];
         const mx = Math.max(...wk.map(x=>x.v));
         box.innerHTML = `
           <div class="kpi-grid">
-            <div class="kpi-card"><div class="kpi-label">GMV</div><div class="kpi-val">${fmtINR(gmv)}</div></div>
-            <div class="kpi-card"><div class="kpi-label">Commission</div><div class="kpi-val" style="color:var(--sage-700);">${fmtINR(comm)}</div></div>
-            <div class="kpi-card"><div class="kpi-label">Orders</div><div class="kpi-val">${state.orders.length}</div></div>
-            <div class="kpi-card"><div class="kpi-label">Shops / Users</div><div class="kpi-val">${state.shops.filter(s=>s.active).length} / ${state.users.length}</div></div>
+            <div class="kpi-card" style="cursor:pointer;" onclick="setAdminTab('orders')"><div class="kpi-label">GMV (Valid Orders)</div><div class="kpi-val">${fmtINR(gmv)}</div></div>
+            <div class="kpi-card" style="cursor:pointer;" onclick="setAdminTab('settlements')"><div class="kpi-label">Commission</div><div class="kpi-val" style="color:var(--sage-700);">${fmtINR(comm)}</div></div>
+            <div class="kpi-card" style="cursor:pointer;" onclick="setAdminTab('orders')"><div class="kpi-label">Total Orders</div><div class="kpi-val">${state.orders.length}</div></div>
+            <div class="kpi-card" style="cursor:pointer;" onclick="setAdminTab('inventory')"><div class="kpi-label">Products / Shops</div><div class="kpi-val">${state.products.length} / ${state.shops.filter(s=>s.active).length}</div></div>
+            <div class="kpi-card" style="cursor:pointer;" onclick="setAdminTab('customers')"><div class="kpi-label">Customers</div><div class="kpi-val">${state.users.length}</div></div>
+            <div class="kpi-card" style="cursor:pointer;" onclick="setAdminTab('engagement')"><div class="kpi-label">Reviews / Quotes / Repairs</div><div class="kpi-val">${(state.reviews||[]).length} / ${(state.quotes||[]).length} / ${(state.repairRequests||[]).length}</div></div>
           </div>
-          <div class="adm-card"><div class="adm-card-head"><h3>7-Day Sales Overview</h3></div>
+          <div class="adm-card"><div class="adm-card-head"><h3>7-Day Sales Overview</h3><button class="btn btn-soft btn-xs" onclick="setAdminTab('settings')">⚙️ Edit Homepage & Site Texts</button></div>
             <div class="chart-bars">${wk.map(w=>`<div class="chart-col"><span style="font-size:10px;color:var(--text-muted);">₹${Math.round(w.v/1000)}k</span><div class="chart-bar" style="height:${Math.round((w.v/mx)*115)}px;"></div><span style="font-size:11px;font-weight:700;">${w.d}</span></div>`).join('')}</div>
           </div>`;
+
       } else if (currentAdminTab === 'orders') {
-        box.innerHTML = `<div class="adm-card"><div class="table-wrap"><table>
-          <thead><tr><th>ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Slip</th></tr></thead>
-          <tbody>${state.orders.map(o=>`<tr><td><strong>${o.id}</strong></td><td>${o.customer.name}<div style="font-size:11px;color:var(--text-muted);">${o.customer.phone}</div></td><td style="font-size:12px;">${o.items.map(i=>`${i.productName} (${i.shopName})`).join('<br/>')}</td><td><strong>${fmtINR(o.total)}</strong></td><td><select class="inline-input" style="width:auto;" onchange="updOrd('${o.id}',this.value)">${ORDER_STATUSES.map(st=>`<option value="${st.key}" ${o.status===st.key?'selected':''}>${t(st.bn,st.en)}</option>`).join('')}</select></td><td><button class="btn btn-outline btn-xs" onclick="openInvoiceModal('${o.id}')">🧾</button></td></tr>`).join('')}</tbody>
-        </table></div></div>`;
+        const filteredOrders = state.orders.filter(o => {
+          if (admOrderFilter !== 'ALL' && o.status !== admOrderFilter) return false;
+          if (admOrderSearch) {
+            const q = admOrderSearch.toLowerCase();
+            return (o.id||'').toLowerCase().includes(q) || (o.customer?.name||'').toLowerCase().includes(q) || (o.customer?.phone||'').includes(q);
+          }
+          return true;
+        });
+        box.innerHTML = `<div class="adm-card">
+          <div class="adm-card-head"><h3>📦 All Orders (${filteredOrders.length}) — Full Edit & Control</h3></div>
+          <div class="adm-search-bar">
+            <input placeholder="Search Order ID, Customer, Phone..." value="${admOrderSearch}" oninput="admOrderSearch=this.value; renderAdmin()" style="flex:1; min-width:200px;" />
+            <select onchange="admOrderFilter=this.value; renderAdmin()">
+              <option value="ALL">All Statuses</option>
+              ${ORDER_STATUSES.map(st=>`<option value="${st.key}" ${admOrderFilter===st.key?'selected':''}>${st.en}</option>`).join('')}
+            </select>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>ID & Date</th><th>Customer</th><th>Items</th><th>Total & IMEI</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>${filteredOrders.map(o=>`<tr>
+              <td><strong>${o.id}</strong><div style="font-size:11px;color:var(--text-muted);">${o.createdAt}</div></td>
+              <td><strong>${o.customer.name}</strong><div style="font-size:11px;color:var(--text-muted);">${o.customer.phone} • ${o.customer.pincode}</div></td>
+              <td style="font-size:12px;">${o.items.map(i=>`${i.productName} (${i.shopName}) ×${i.qty}`).join('<br/>')}</td>
+              <td><strong>${fmtINR(o.total)}</strong><div style="font-size:11px;color:var(--sage-700);">${o.payment} ${o.imeiNumber ? `• 🛡️ ${o.imeiNumber}` : ''}</div></td>
+              <td><select class="inline-input" style="width:auto;" onchange="updOrd('${o.id}',this.value)">${ORDER_STATUSES.map(st=>`<option value="${st.key}" ${o.status===st.key?'selected':''}>${t(st.bn,st.en)}</option>`).join('')}</select></td>
+              <td style="white-space:nowrap;">
+                <button class="btn btn-soft btn-xs" onclick="adminOpenOrderEditor('${o.id}')" title="Full Edit">✏️</button>
+                <button class="btn btn-outline btn-xs" onclick="openInvoiceModal('${o.id}')" title="Invoice">🧾</button>
+                <button class="btn btn-danger-soft btn-xs" onclick="adminDeleteOrder('${o.id}')" title="Delete">🗑️</button>
+              </td>
+            </tr>`).join('')}</tbody>
+          </table></div>
+        </div>`;
+
       } else if (currentAdminTab === 'inventory') {
+        const prods = state.products.filter(p => !admInvSearch || p.name.toLowerCase().includes(admInvSearch.toLowerCase()) || p.brand.toLowerCase().includes(admInvSearch.toLowerCase()));
         box.innerHTML = `
-          <div class="adm-card"><div class="adm-card-head"><h3>+ Add Product</h3></div>
-            <form onsubmit="addProd(event)" class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));">
-              <div class="form-group"><label>Name</label><input id="npN" required /></div>
-              <div class="form-group"><label>Brand</label><input id="npB" required /></div>
+          <div class="adm-card"><div class="adm-card-head"><h3>+ Quick Publish New Product</h3></div>
+            <form onsubmit="addProd(event)" class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr));">
+              <div class="form-group"><label>Product Name *</label><input id="npN" required placeholder="Model Name" /></div>
+              <div class="form-group"><label>Brand *</label><input id="npB" required placeholder="Samsung/Xiaomi" /></div>
               <div class="form-group"><label>Category</label><select id="npC"><option value="smartphones">Smartphones</option><option value="audio">Audio</option><option value="gadgets">Watches</option><option value="accessories">Accessories</option></select></div>
-              <div class="form-group"><label>MRP</label><input type="number" id="npM" required value="19999" /></div>
-              <div class="form-group"><label>Price</label><input type="number" id="npP" required value="16999" /></div>
+              <div class="form-group"><label>MRP (₹)</label><input type="number" id="npM" required value="19999" /></div>
+              <div class="form-group"><label>Shop Price (₹)</label><input type="number" id="npP" required value="16999" /></div>
               <div class="form-group"><label>Shop</label><select id="npS">${state.shops.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select></div>
               <div class="form-group" style="justify-content:flex-end;"><button type="submit" class="btn btn-primary btn-sm">+ Publish</button></div>
             </form>
           </div>
-          <div class="adm-card"><div class="table-wrap"><table>
-            <thead><tr><th>Product</th><th>Shop</th><th>Price</th><th>Stock</th><th>Save</th></tr></thead>
-            <tbody>${state.products.flatMap(p=>p.offers.map((o,oi)=>{
-              const s = state.shops.find(x=>x.id===o.shopId);
-              return `<tr><td><strong>${p.name}</strong></td><td>${s?s.name:o.shopId}</td><td><input type="number" class="inline-input" id="pr_${p.id}_${oi}" value="${o.price}" /></td><td><input type="number" class="inline-input" style="width:64px;" id="st_${p.id}_${oi}" value="${o.stock}" /></td><td><button class="btn btn-soft btn-xs" onclick="saveOff('${p.id}',${oi})">Save</button></td></tr>`;
-            })).join('')}</tbody>
-          </table></div></div>`;
+
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3>📱 All Products (${prods.length}) — Edit Specs, Photos, Variants, Offers & Gifts</h3>
+            </div>
+            <div class="adm-search-bar">
+              <input placeholder="Search product or brand..." value="${admInvSearch}" oninput="admInvSearch=this.value; renderAdmin()" style="flex:1; min-width:200px;" />
+            </div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Product & Specs</th><th>MRP & Rating</th><th>Shop Offers (Live Quick Edit)</th><th>Full Control</th></tr></thead>
+              <tbody>${prods.map(p => `<tr>
+                <td style="min-width:210px;">
+                  <strong>${p.name}</strong>
+                  <div style="font-size:11.5px; color:var(--text-muted);">${p.brand} • ${p.category} • ${(p.photos||[]).length} real photos</div>
+                  <div style="font-size:11px; color:var(--petrol-800);">${p.display} • ${p.camera}</div>
+                </td>
+                <td><strong>${fmtINR(p.mrp)}</strong><div style="font-size:11.5px; color:var(--amber-700);">★ ${p.rating} • ${p.warranty}</div></td>
+                <td>
+                  ${p.offers.map((o, oi) => {
+                    const s = state.shops.find(x => x.id === o.shopId);
+                    return `<div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap; margin-bottom:5px; padding-bottom:5px; border-bottom:1px dashed var(--border);">
+                      <span style="font-size:11.5px; font-weight:700; min-width:120px;">🏪 ${s ? s.name : o.shopId}</span>
+                      <input type="number" class="inline-input" style="width:78px;" id="pr_${p.id}_${oi}" value="${o.price}" title="Price" />
+                      <input type="number" class="inline-input" style="width:52px;" id="st_${p.id}_${oi}" value="${o.stock}" title="Stock" />
+                      <input type="text" class="inline-input" style="width:125px; font-weight:600;" id="gf_${p.id}_${oi}" value="${o.freeGift || ''}" placeholder="Free gift" title="Free Gift" />
+                      <button class="btn btn-soft btn-xs" onclick="saveOff('${p.id}',${oi})">💾</button>
+                    </div>`;
+                  }).join('')}
+                </td>
+                <td style="white-space:nowrap;">
+                  <button class="btn btn-primary btn-xs" onclick="adminOpenProductEditor('${p.id}')">✏️ Full Edit</button>
+                  <button class="btn btn-danger-soft btn-xs" onclick="adminDeleteProduct('${p.id}')" style="margin-top:4px;">🗑️</button>
+                </td>
+              </tr>`).join('')}</tbody>
+            </table></div>
+          </div>`;
+
       } else if (currentAdminTab === 'shops') {
         box.innerHTML = `
-          <div class="adm-card"><div class="adm-card-head"><h3>Partner Shops</h3></div><div class="table-wrap"><table>
-            <thead><tr><th>Shop</th><th>Area</th><th>Status</th><th>Action</th></tr></thead>
-            <tbody>${state.shops.map(s=>`<tr><td><strong>${s.name}</strong></td><td>${s.area}</td><td><span class="tag ${s.active?'tag-sage':'tag-rose'}">${s.active?'Active':'Paused'}</span></td><td><button class="btn btn-outline btn-xs" onclick="togShop('${s.id}')">${s.active?'Pause':'Activate'}</button></td></tr>`).join('')}</tbody>
+          <div class="adm-card"><div class="adm-card-head"><h3>🏪 Partner Shops (${state.shops.length}) — Full Control</h3></div><div class="table-wrap"><table>
+            <thead><tr><th>Shop & Owner</th><th>Contact & Area</th><th>Status & Hours</th><th>Comm %</th><th>Actions</th></tr></thead>
+            <tbody>${state.shops.map(s=>`<tr>
+              <td><strong>${s.name}</strong><div style="font-size:11.5px; color:var(--text-muted);">${s.owner || ''} • ★ ${s.rating || 4.5}</div></td>
+              <td style="font-size:12px;">📞 ${s.phone || '—'} ${s.email ? `<br/>✉️ ${s.email}` : ''}<div style="font-size:11px; color:var(--text-muted);">📍 ${s.area} (${s.pincode||''})</div></td>
+              <td>
+                <span class="tag ${s.active?'tag-sage':'tag-rose'}">${s.active?'Active':'Paused'}</span>
+                <span class="shop-status-pill ${s.isOpen!==false?'open':'closed'}">${s.isOpen!==false?'🟢 Open':'🔴 Closed'}</span>
+                <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${s.openHours||'10 AM – 9 PM'} (Off: ${s.weeklyOff||'None'})</div>
+              </td>
+              <td><strong>${s.commissionRate || 1.5}%</strong></td>
+              <td style="white-space:nowrap;">
+                <button class="btn btn-primary btn-xs" onclick="adminOpenShopEditor('${s.id}')">✏️ Edit</button>
+                <button class="btn btn-outline btn-xs" onclick="togShop('${s.id}')">${s.active?'Pause':'Activate'}</button>
+                <button class="btn btn-danger-soft btn-xs" onclick="adminDeleteShop('${s.id}')">🗑️</button>
+              </td>
+            </tr>`).join('')}</tbody>
           </table></div></div>
           <div class="adm-card"><div class="adm-card-head"><h3>Pending Store Listing Requests (${state.partnerRequests.length})</h3><button class="btn btn-outline btn-xs" onclick="pullFromCloud(true)">🔄 Refresh Cloud</button></div>
             ${state.partnerRequests.length ? `<div class="table-wrap"><table><thead><tr><th>Store & Docs</th><th>Owner & Phone</th><th>Area & GPS</th><th>Action</th></tr></thead><tbody>${state.partnerRequests.map(r=>`<tr>
@@ -5104,7 +5809,7 @@
                   ${r.govtDoc && r.govtDoc.dataUrl ? `<button class="btn btn-outline btn-xs" onclick="viewReqAsset('${r.id}','doc')">🪪 Doc</button>` : ''}
                 </div>
               </td>
-              <td>${r.owner}<div style="font-size:11.5px;color:var(--sage-700);font-weight:700;">📞 ${r.phone}</div></td>
+              <td>${r.owner}<div style="font-size:11.5px;color:var(--sage-700);font-weight:700;">📞 ${r.phone}</div>${r.email ? `<div style="font-size:11px;color:var(--text-muted);">✉️ ${r.email}</div>` : ''}</td>
               <td>
                 ${r.area} ${r.pincode ? `(${r.pincode})` : ''}
                 ${r.gps && r.gps.lat ? `<div><a href="https://maps.google.com/?q=${r.gps.lat},${r.gps.lng}" target="_blank" rel="noopener" style="font-size:11px; color:var(--terra-700); font-weight:800; text-decoration:underline;">📍 View GPS Pin</a></div>` : ''}
@@ -5112,26 +5817,147 @@
               <td style="white-space:nowrap;"><button class="btn btn-primary btn-xs" onclick="appReq('${r.id}')">✓ Approve</button> <button class="btn btn-danger-soft btn-xs" onclick="rejReq('${r.id}')">✕</button></td>
             </tr>`).join('')}</tbody></table></div>` : '<p style="font-size:13px;color:var(--text-muted);">No pending store listing requests.</p>'}
           </div>`;
+
       } else if (currentAdminTab === 'customers') {
-        box.innerHTML = `<div class="adm-card"><div class="table-wrap"><table>
-          <thead><tr><th>Name</th><th>Phone</th><th>Pincode</th><th>Coins</th></tr></thead>
-          <tbody>${state.users.map(u=>`<tr><td><strong>${u.name}</strong></td><td>${u.phone}</td><td>${u.pincode||'—'}</td><td>⚡ ${u.coins||50}</td></tr>`).join('')}</tbody>
-        </table></div></div>`;
+        const custs = state.users.filter(u => !admCustSearch || u.name.toLowerCase().includes(admCustSearch.toLowerCase()) || (u.phone||'').includes(admCustSearch) || (u.email||'').toLowerCase().includes(admCustSearch.toLowerCase()));
+        box.innerHTML = `<div class="adm-card">
+          <div class="adm-card-head"><h3>👥 Customers (${custs.length}) — Full Edit & Control</h3></div>
+          <div class="adm-search-bar"><input placeholder="Search name, phone or email..." value="${admCustSearch}" oninput="admCustSearch=this.value; renderAdmin()" style="flex:1; min-width:200px;" /></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Name</th><th>Phone & Email</th><th>Address & Pincode</th><th>Coins</th><th>Actions</th></tr></thead>
+            <tbody>${custs.map(u=>`<tr>
+              <td><strong>${u.name}</strong>${u.linkedShopId ? ` <span class="tag tag-sage" style="font-size:10px;">🏪 Store</span>` : ''}<div style="font-size:11px;color:var(--text-muted);">${u.createdAt||''}</div></td>
+              <td style="font-size:12px;">📞 ${u.phone}<div style="font-size:11px;color:var(--text-muted);">✉️ ${u.email||'—'}</div></td>
+              <td style="font-size:12px;">${u.address||'—'} (${u.pincode||'—'})</td>
+              <td>⚡ ${u.coins||0}</td>
+              <td style="white-space:nowrap;">
+                <button class="btn btn-primary btn-xs" onclick="adminOpenCustomerEditor('${u.id}')">✏️ Edit</button>
+                <button class="btn btn-danger-soft btn-xs" onclick="adminDeleteCustomer('${u.id}')">🗑️</button>
+              </td>
+            </tr>`).join('')}</tbody>
+          </table></div>
+        </div>`;
+
+      } else if (currentAdminTab === 'engagement') {
+        const subTabs = [
+          { id: 'reviews', label: `⭐ Reviews (${(state.reviews||[]).length})` },
+          { id: 'qna',     label: `💬 Q&A (${(state.qna||[]).length})` },
+          { id: 'quotes',  label: `🤝 Dor-Dam (${(state.quotes||[]).length})` },
+          { id: 'locks',   label: `🔒 Price Locks (${(state.priceLocks||[]).length})` },
+          { id: 'repairs', label: `🛠️ Repairs (${(state.repairRequests||[]).length})` },
+          { id: 'returns', label: `🔄 Returns (${(state.returnRequests||[]).length})` },
+          { id: 'alerts',  label: `🔔 Alerts (${(state.alerts||[]).length})` }
+        ];
+        let body = '';
+        if (admEngageTab === 'reviews') {
+          const list = state.reviews || [];
+          body = list.length ? `<div class="table-wrap"><table><thead><tr><th>Product & Shop</th><th>Reviewer</th><th>Rating & Comment</th><th>Verified</th><th>Action</th></tr></thead><tbody>${list.map(r => {
+            const p = state.products.find(x => x.id === r.productId);
+            const s = state.shops.find(x => x.id === r.shopId);
+            return `<tr><td><strong>${p?p.name:r.productId}</strong><div style="font-size:11px;color:var(--text-muted);">🏪 ${s?s.name:r.shopId}</div></td><td>${r.userName}<div style="font-size:11px;color:var(--text-muted);">${r.date||''}</div></td><td>📱★${r.prodRating} 🏪★${r.shopRating}<div style="font-size:12px;">${r.comment}</div></td><td><button class="btn ${r.verified?'btn-soft':'btn-outline'} btn-xs" onclick="adminToggleReviewVerified('${r.id}')">${r.verified?'✓ Verified':'Unverified'}</button></td><td><button class="btn btn-danger-soft btn-xs" onclick="adminDeleteItem('reviews','${r.id}')">🗑️</button></td></tr>`;
+          }).join('')}</tbody></table></div>` : '<p style="color:var(--text-muted);">No reviews yet.</p>';
+        } else if (admEngageTab === 'qna') {
+          const list = state.qna || [];
+          body = list.length ? `<div class="table-wrap"><table><thead><tr><th>Product</th><th>Question</th><th>Answer (Edit/Reply)</th><th>Action</th></tr></thead><tbody>${list.map(q => {
+            const p = state.products.find(x => x.id === q.productId);
+            return `<tr><td><strong>${p?p.name:q.productId}</strong></td><td style="font-size:12.5px;">${q.question}<div style="font-size:11px;color:var(--text-muted);">— ${q.userName}</div></td><td><div style="display:flex;gap:5px;"><input id="aqna_${q.id}" value="${(q.answer||'').replace(/"/g,'&quot;')}" placeholder="Write Admin reply..." style="flex:1;min-width:170px;padding:6px 8px;border-radius:8px;border:1.5px solid var(--border-md);" /><button class="btn btn-soft btn-xs" onclick="adminSaveQnaAnswer('${q.id}')">💾</button></div></td><td><button class="btn btn-danger-soft btn-xs" onclick="adminDeleteItem('qna','${q.id}')">🗑️</button></td></tr>`;
+          }).join('')}</tbody></table></div>` : '<p style="color:var(--text-muted);">No Q&A items yet.</p>';
+        } else if (admEngageTab === 'quotes') {
+          const list = state.quotes || [];
+          body = list.length ? `<div class="table-wrap"><table><thead><tr><th>Product & Buyer</th><th>Target Budget</th><th>Shop Offers</th><th>Status</th><th>Delete</th></tr></thead><tbody>${list.map(q => `<tr><td><strong>${q.productName}</strong><div style="font-size:11px;color:var(--text-muted);">👤 ${q.userName} (${q.phone})</div></td><td><strong>${fmtINR(q.targetPrice)}</strong></td><td style="font-size:12px;">${(q.offers||[]).map(of=>`🏪 ${of.shopName}: <strong>${fmtINR(of.price)}</strong> ${of.gift?`(+${of.gift})`:''}`).join('<br/>') || 'No offers yet'}</td><td><select class="inline-input" style="width:auto;" onchange="adminSetField('quotes','${q.id}','status',this.value)"><option value="Open" ${q.status==='Open'?'selected':''}>Open</option><option value="Closed" ${q.status==='Closed'?'selected':''}>Closed</option></select></td><td><button class="btn btn-danger-soft btn-xs" onclick="adminDeleteItem('quotes','${q.id}')">🗑️</button></td></tr>`).join('')}</tbody></table></div>` : '<p style="color:var(--text-muted);">No Dor-Dam quotes yet.</p>';
+        } else if (admEngageTab === 'locks') {
+          const list = state.priceLocks || [];
+          body = list.length ? `<div class="table-wrap"><table><thead><tr><th>Token</th><th>Product & Shop</th><th>Buyer & Price</th><th>Status</th><th>Delete</th></tr></thead><tbody>${list.map(l => `<tr><td><strong>${l.code}</strong></td><td>${l.productName}<div style="font-size:11px;color:var(--text-muted);">🏪 ${l.shopName}</div></td><td>${l.userName} (${l.phone})<div style="font-weight:800;">${fmtINR(l.lockedPrice)}</div></td><td><select class="inline-input" style="width:auto;" onchange="adminSetField('priceLocks','${l.id}','status',this.value)"><option value="Active" ${l.status==='Active'?'selected':''}>Active</option><option value="Sold" ${l.status==='Sold'?'selected':''}>Sold</option><option value="Expired" ${l.status==='Expired'?'selected':''}>Expired</option></select></td><td><button class="btn btn-danger-soft btn-xs" onclick="adminDeleteItem('priceLocks','${l.id}')">🗑️</button></td></tr>`).join('')}</tbody></table></div>` : '<p style="color:var(--text-muted);">No price locks yet.</p>';
+        } else if (admEngageTab === 'repairs') {
+          const list = state.repairRequests || [];
+          body = list.length ? `<div class="table-wrap"><table><thead><tr><th>Device & Issue</th><th>Customer</th><th>Quotes</th><th>Status</th><th>Delete</th></tr></thead><tbody>${list.map(r => `<tr><td><strong>${r.brand} ${r.model}</strong><div style="font-size:11.5px;color:var(--terra-700);">${r.issue}</div>${r.photo?`<button class="btn btn-outline btn-xs" style="margin-top:4px;" onclick="openImageLightbox('${r.photo}','Repair Photo')">🖼️ Photo</button>`:''}</td><td>${r.userName} (${r.phone})</td><td style="font-size:12px;">${(r.quotes||[]).map(q=>`🏪 ${q.shopName}: ${fmtINR(q.cost)} (${q.partType})`).join('<br/>')||'Pending'}</td><td><select class="inline-input" style="width:auto;" onchange="adminSetField('repairRequests','${r.id}','status',this.value)"><option value="Open" ${r.status==='Open'?'selected':''}>Open</option><option value="Completed" ${r.status==='Completed'?'selected':''}>Completed</option><option value="Closed" ${r.status==='Closed'?'selected':''}>Closed</option></select></td><td><button class="btn btn-danger-soft btn-xs" onclick="adminDeleteItem('repairRequests','${r.id}')">🗑️</button></td></tr>`).join('')}</tbody></table></div>` : '<p style="color:var(--text-muted);">No repair requests yet.</p>';
+        } else if (admEngageTab === 'returns') {
+          const list = state.returnRequests || [];
+          body = list.length ? `<div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer & Reason</th><th>Proof</th><th>Status</th><th>Delete</th></tr></thead><tbody>${list.map(rt => `<tr><td><strong>${rt.orderId}</strong></td><td>${rt.userName} (${rt.phone})<div style="font-size:12px;color:var(--rose-700);">${rt.reason}</div></td><td>${rt.photo?`<button class="btn btn-outline btn-xs" onclick="openImageLightbox('${rt.photo}','Return Proof — ${rt.orderId}')">🖼️ View</button>`:'—'}</td><td><select class="inline-input" style="width:auto;" onchange="adminSetField('returnRequests','${rt.id}','status',this.value)">${['Open','Approved','Resolved','Rejected'].map(st=>`<option value="${st}" ${rt.status===st?'selected':''}>${st}</option>`).join('')}</select></td><td><button class="btn btn-danger-soft btn-xs" onclick="adminDeleteItem('returnRequests','${rt.id}')">🗑️</button></td></tr>`).join('')}</tbody></table></div>` : '<p style="color:var(--text-muted);">No return requests yet.</p>';
+        } else if (admEngageTab === 'alerts') {
+          const list = state.alerts || [];
+          body = list.length ? `<div class="table-wrap"><table><thead><tr><th>Product</th><th>Phone</th><th>Target Price</th><th>Status</th><th>Delete</th></tr></thead><tbody>${list.map(a => `<tr><td><strong>${a.productName}</strong></td><td>${a.phone}</td><td>${fmtINR(a.targetPrice)}</td><td><span class="tag ${a.triggered?'tag-sage':'tag-amber'}">${a.triggered?'Triggered':'Watching'}</span></td><td><button class="btn btn-danger-soft btn-xs" onclick="adminDeleteItem('alerts','${a.id}')">🗑️</button></td></tr>`).join('')}</tbody></table></div>` : '<p style="color:var(--text-muted);">No alerts set.</p>';
+        }
+        box.innerHTML = `<div class="adm-card">
+          <div class="adm-card-head"><h3>🌟 All Community & Hyperlocal Data — View, Edit & Moderate</h3></div>
+          <div class="adm-subtabs no-scrollbar">${subTabs.map(st => `<button class="adm-subtab ${admEngageTab===st.id?'active':''}" onclick="admEngageTab='${st.id}'; renderAdmin()">${st.label}</button>`).join('')}</div>
+          ${body}
+        </div>`;
+
       } else if (currentAdminTab === 'settlements') {
         box.innerHTML = `<div class="adm-card"><div class="table-wrap"><table>
-          <thead><tr><th>Shop</th><th>Sales</th><th>Comm</th><th>Net Payable</th><th>Status</th></tr></thead>
+          <thead><tr><th>Shop</th><th>Comm %</th><th>Sales</th><th>Comm</th><th>Net Payable</th><th>Status</th></tr></thead>
           <tbody>${state.shops.map(s=>{
             let sl=0, cm=0; valid.forEach(o=>o.items.forEach(i=>{ if(i.shopId===s.id){ const v=i.price*i.qty; sl+=v; cm+=Math.round(v*((i.commRate||s.commissionRate)/100)); } }));
-            return `<tr><td><strong>${s.name}</strong></td><td>${fmtINR(sl)}</td><td style="color:var(--sage-700);">− ${fmtINR(cm)}</td><td><strong>${fmtINR(sl-cm)}</strong></td><td><button class="btn ${s.settled?'btn-soft':'btn-terra'} btn-xs" onclick="togSettle('${s.id}')">${s.settled?'Settled':'Mark Settled'}</button></td></tr>`;
+            return `<tr><td><strong>${s.name}</strong></td><td><input type="number" step="0.1" class="inline-input" style="width:66px;" value="${s.commissionRate||1.5}" onchange="adminSetShopComm('${s.id}',this.value)" /></td><td>${fmtINR(sl)}</td><td style="color:var(--sage-700);">− ${fmtINR(cm)}</td><td><strong>${fmtINR(sl-cm)}</strong></td><td><button class="btn ${s.settled?'btn-soft':'btn-terra'} btn-xs" onclick="togSettle('${s.id}')">${s.settled?'Settled':'Mark Settled'}</button></td></tr>`;
           }).join('')}</tbody>
         </table></div></div>`;
+
       } else if (currentAdminTab === 'zones') {
-        box.innerHTML = `<div class="adm-card"><div class="table-wrap"><table>
-          <thead><tr><th>Pincode</th><th>Area</th><th>Fee (₹)</th><th>Status</th><th>Save</th></tr></thead>
-          <tbody>${Object.entries(state.zones).map(([pin,z])=>`<tr><td><strong>${pin}</strong></td><td>${t(z.areaBn,z.areaEn)}</td><td><input type="number" class="inline-input" id="zf_${pin}" value="${z.fee}" /></td><td><span class="tag ${z.active?'tag-sage':'tag-rose'}">${z.active?'Active':'Off'}</span></td><td><button class="btn btn-soft btn-xs" onclick="saveZ('${pin}')">Save</button> <button class="btn btn-outline btn-xs" onclick="togZ('${pin}')">${z.active?'Off':'On'}</button></td></tr>`).join('')}</tbody>
-        </table></div></div>`;
+        const cps = getActiveCoupons();
+        box.innerHTML = `
+          <div class="adm-card">
+            <div class="adm-card-head"><h3>🚚 Delivery Pincode Zones — Edit & Add New</h3></div>
+            <form onsubmit="adminAddZone(event)" class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); margin-bottom:14px;">
+              <div class="form-group"><label>Pincode *</label><input id="nzPin" required pattern="[0-9]{6}" placeholder="733135" /></div>
+              <div class="form-group"><label>Area (BN) *</label><input id="nzBn" required placeholder="বাংলা নাম" /></div>
+              <div class="form-group"><label>Area (EN) *</label><input id="nzEn" required placeholder="Area Name" /></div>
+              <div class="form-group"><label>Fee (₹) *</label><input type="number" id="nzFee" required value="50" /></div>
+              <div class="form-group"><label>ETA (EN)</label><input id="nzEta" value="Within 24 hrs" /></div>
+              <div class="form-group" style="justify-content:flex-end;"><button type="submit" class="btn btn-primary btn-sm">+ Add Zone</button></div>
+            </form>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Pincode</th><th>Area (BN / EN)</th><th>Fee (₹)</th><th>ETA (EN)</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>${Object.entries(state.zones).map(([pin,z])=>`<tr>
+                <td><strong>${pin}</strong></td>
+                <td><input class="inline-input" style="width:105px;" id="zbn_${pin}" value="${z.areaBn}" /> <input class="inline-input" style="width:105px;" id="zen_${pin}" value="${z.areaEn}" /></td>
+                <td><input type="number" class="inline-input" style="width:68px;" id="zf_${pin}" value="${z.fee}" /></td>
+                <td><input class="inline-input" style="width:130px;" id="ze_${pin}" value="${z.etaEn||''}" /></td>
+                <td><span class="tag ${z.active?'tag-sage':'tag-rose'}">${z.active?'Active':'Off'}</span></td>
+                <td style="white-space:nowrap;"><button class="btn btn-soft btn-xs" onclick="saveZ('${pin}')">💾</button> <button class="btn btn-outline btn-xs" onclick="togZ('${pin}')">${z.active?'Off':'On'}</button> <button class="btn btn-danger-soft btn-xs" onclick="adminDeleteZone('${pin}')">🗑️</button></td>
+              </tr>`).join('')}</tbody>
+            </table></div>
+          </div>
+
+          <div class="adm-card">
+            <div class="adm-card-head"><h3>🏷️ Discount Coupons Manager (${Object.keys(cps).length})</h3></div>
+            <form onsubmit="adminSaveCoupon(event)" class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); margin-bottom:14px;">
+              <div class="form-group"><label>Code *</label><input id="ncCode" required placeholder="SAVE200" /></div>
+              <div class="form-group"><label>Min Subtotal (₹)</label><input type="number" id="ncMin" required value="5000" /></div>
+              <div class="form-group"><label>Discount (₹)</label><input type="number" id="ncDisc" required value="200" /></div>
+              <div class="form-group"><label>Free Delivery?</label><select id="ncFd"><option value="0">No</option><option value="1">Yes</option></select></div>
+              <div class="form-group"><label>Label (BN)</label><input id="ncBn" required placeholder="₹২০০ ছাড়" /></div>
+              <div class="form-group"><label>Label (EN)</label><input id="ncEn" required placeholder="₹200 OFF" /></div>
+              <div class="form-group" style="justify-content:flex-end;"><button type="submit" class="btn btn-terra btn-sm">+ Save Coupon</button></div>
+            </form>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Code</th><th>Min Order</th><th>Discount</th><th>Free Del</th><th>Label</th><th>Delete</th></tr></thead>
+              <tbody>${Object.values(cps).map(c=>`<tr><td><strong>${c.code}</strong></td><td>${fmtINR(c.minSub)}</td><td>${fmtINR(c.disc)}</td><td>${c.freeDel?'✓ Yes':'No'}</td><td>${c.bn} / ${c.en}</td><td><button class="btn btn-danger-soft btn-xs" onclick="adminDeleteCoupon('${c.code}')">🗑️</button></td></tr>`).join('')}</tbody>
+            </table></div>
+          </div>`;
+
       } else if (currentAdminTab === 'settings') {
-        box.innerHTML = `<div class="adm-grid-2">
+        const br = state.branding || DEFAULT_BRANDING;
+        box.innerHTML = `
+        <div class="adm-card">
+          <div class="adm-card-head"><h3>🎨 Homepage Branding, Texts & Store Config (Live Editable)</h3></div>
+          <form onsubmit="adminSaveBrandingAndCfg(event)" class="form-grid">
+            <div class="form-group"><label>Header Subtitle (BN)</label><input id="brSubBn" value="${br.hdrSubBn}" /></div>
+            <div class="form-group"><label>Header Subtitle (EN)</label><input id="brSubEn" value="${br.hdrSubEn}" /></div>
+            <div class="form-group"><label>Hero Eyebrow (BN)</label><input id="brEyeBn" value="${br.heroEyebrowBn}" /></div>
+            <div class="form-group"><label>Hero Eyebrow (EN)</label><input id="brEyeEn" value="${br.heroEyebrowEn}" /></div>
+            <div class="form-group full"><label>Hero Headline (BN — supports &lt;em&gt;)</label><input id="brHeadBn" value="${br.heroHeadlineBn.replace(/"/g,'&quot;')}" /></div>
+            <div class="form-group full"><label>Hero Headline (EN — supports &lt;em&gt;)</label><input id="brHeadEn" value="${br.heroHeadlineEn.replace(/"/g,'&quot;')}" /></div>
+            <div class="form-group full"><label>Hero Description (BN)</label><input id="brDescBn" value="${br.heroDescBn.replace(/"/g,'&quot;')}" /></div>
+            <div class="form-group full"><label>Hero Description (EN)</label><input id="brDescEn" value="${br.heroDescEn.replace(/"/g,'&quot;')}" /></div>
+            <div class="form-group"><label>WhatsApp (with 91)</label><input id="sWa" value="${state.settings.whatsappPhone}" required /></div>
+            <div class="form-group"><label>Support Hours</label><input id="sHrs" value="${state.settings.supportHours || '10:00 AM – 8:00 PM'}" /></div>
+            <div class="form-group"><label>Default Shop Commission (%)</label><input type="number" step="0.1" id="sComm" value="${state.settings.defaultCommRate || 1.5}" /></div>
+            <div class="form-group" style="justify-content:flex-end;"><button type="submit" class="btn btn-primary" style="width:100%;">💾 Save Branding & Config</button></div>
+          </form>
+        </div>
+
+        <div class="adm-grid-2">
           <div class="adm-card" style="margin:0;"><div class="adm-card-head"><h3>🔐 Admin Credentials</h3></div><div class="auth-error" id="secErr"></div>
             <form onsubmit="updCreds(event)" class="form-grid">
               <div class="form-group full"><label>Current Password</label><input type="password" id="cPw" required /></div>
@@ -5140,27 +5966,24 @@
               <div class="form-group full"><button type="submit" class="btn btn-terra" style="width:100%;">Update Credentials</button></div>
             </form>
           </div>
-          <div class="adm-card" style="margin:0;"><div class="adm-card-head"><h3>⚙️ Store Config</h3></div>
-            <form onsubmit="saveCfg(event)" class="form-grid">
-              <div class="form-group full"><label>WhatsApp (with 91)</label><input id="sWa" value="${state.settings.whatsappPhone}" required /></div>
-              <div class="form-group full"><button type="submit" class="btn btn-primary" style="width:100%;">Save Config</button></div>
-            </form>
+          <div class="adm-card" style="margin:0;"><div class="adm-card-head"><h3>💾 Full Database Backup & Restore</h3></div>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Export the entire marketplace database as JSON or restore from a previous backup file.</p>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button class="btn btn-primary btn-sm" onclick="adminExportFullJSON()">📥 Download Full JSON Backup</button>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">📤 Import JSON Backup<input type="file" accept=".json" style="display:none;" onchange="adminImportFullJSON(event)" /></label>
+            </div>
           </div>
         </div>
+
         <div class="adm-card" style="margin-top:16px;">
           <div class="adm-card-head">
             <h3>🔑 Password Reset OTP Requests (${(state.passwordResetRequests||[]).filter(x=>!x.used && x.expiresAt > Date.now()).length})</h3>
             <button class="btn btn-outline btn-xs" onclick="pullFromCloud(true)">🔄 Refresh</button>
           </div>
-          <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-            কোনো কাস্টমার বা দোকানদার পাসওয়ার্ড ভুলে গেলে এখান থেকে তাদের রেজিস্টার্ড WhatsApp নম্বরে ৬ ডিজিটের গোপন OTP পাঠিয়ে দিন।
-          </p>
           ${(state.passwordResetRequests||[]).filter(x=>!x.used && x.expiresAt > Date.now()).length ? `<div class="table-wrap"><table>
             <thead><tr><th>Account</th><th>Role & Registered Mobile</th><th>6-Digit OTP</th><th>Action</th></tr></thead>
             <tbody>${(state.passwordResetRequests||[]).filter(x=>!x.used && x.expiresAt > Date.now()).map(req => {
-              const waTxt = encodeURIComponent(`MobiBazar Security OTP: ${req.otpCode}
-Account: ${req.accountName}
-Valid for 15 minutes. Do not share this code with anyone.`);
+              const waTxt = encodeURIComponent(`MobiBazar Security OTP: ${req.otpCode}\nAccount: ${req.accountName}\nValid for 15 minutes.`);
               return `<tr>
                 <td><strong>${req.accountName}</strong><div style="font-size:11px; color:var(--text-muted);">${req.createdAt}</div></td>
                 <td><span class="tag ${req.role==='seller'?'tag-terra':'tag-petrol'}">${req.role==='seller'?'Store':'Customer'}</span> <strong>${req.phone}</strong></td>
@@ -5173,6 +5996,7 @@ Valid for 15 minutes. Do not share this code with anyone.`);
             }).join('')}</tbody>
           </table></div>` : '<p style="font-size:12.5px; color:var(--text-muted);">No active password reset OTP requests.</p>'}
         </div>
+
         <div class="adm-card" style="margin-top:16px;">
           <div class="adm-card-head">
             <h3>☁️ Live Multi-Device Cloud Sync (Permanent config.js)</h3>
@@ -5180,9 +6004,6 @@ Valid for 15 minutes. Do not share this code with anyone.`);
               ${cloudStatus.state === 'connected' ? `● Connected (${getCloudConfig().source})` : cloudStatus.state === 'error' ? `⚠️ Error (${cloudStatus.msg})` : 'Local Mode'}
             </span>
           </div>
-          <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
-            <strong>Permanent Setup:</strong> URL ও Legacy <code>anon public</code> Key দিয়ে <strong>Download config.js</strong> ক্লিক করে GitHub-এ <strong>একবার</strong> <code>config.js</code> আপলোড করে রাখুন। এরপর ভবিষ্যতে যতবার নতুন <code>index.html</code> আপলোড করবেন, আর কখনোই URL বা Anon Key দিতে হবে না!
-          </p>
           <form onsubmit="saveCloudConfig(event)" class="form-grid">
             <div class="form-group"><label>Supabase Project URL</label><input id="clUrl" value="${getCloudConfig().url}" placeholder="https://onehpwetkckccbqoakyy.supabase.co" /></div>
             <div class="form-group"><label>Supabase Legacy Anon Public Key</label><input id="clKey" value="${getCloudConfig().anonKey}" placeholder="eyJhbGciOi..." /></div>
@@ -5196,13 +6017,373 @@ Valid for 15 minutes. Do not share this code with anyone.`);
       }
     }
 
+    /* --- DEEP ADMIN EDITORS (PRODUCT, SHOP, CUSTOMER, ORDER, ZONES, COUPONS, ENGAGEMENT) --- */
+    function adminOpenProductEditor(pid) {
+      const p = state.products.find(x => x.id === pid); if (!p) return;
+      admDraftProdPhotos = JSON.parse(JSON.stringify(p.photos || []));
+      const sm = p.specsMap || DEFAULT_RICH_SPECS[p.id] || {};
+      const varStr = (p.variants || []).map(v => `${v.label}:${v.delta||0}`).join(', ');
+      const colStr = (p.colors || []).map(c => `${c.name}:${c.hex||'#184745'}`).join(', ');
+      openAdminEditor(`✏️ Full Edit Product — ${p.name}`, `
+        <form onsubmit="adminSaveFullProduct(event,'${p.id}')" class="form-grid">
+          <div class="form-group full"><label>Product Name *</label><input id="apName" required value="${p.name.replace(/"/g,'&quot;')}" /></div>
+          <div class="form-group"><label>Brand *</label><input id="apBrand" required value="${p.brand}" /></div>
+          <div class="form-group"><label>Category</label><select id="apCat">${['smartphones','audio','gadgets','accessories'].map(c=>`<option value="${c}" ${p.category===c?'selected':''}>${c}</option>`).join('')}</select></div>
+          <div class="form-group"><label>MRP (₹)</label><input type="number" id="apMrp" required value="${p.mrp}" /></div>
+          <div class="form-group"><label>Rating (1–5)</label><input type="number" step="0.1" min="1" max="5" id="apRat" value="${p.rating||4.7}" /></div>
+          <div class="form-group"><label>Warranty</label><input id="apWar" value="${p.warranty||''}" /></div>
+          <div class="form-group"><label>Commission Rate (%)</label><input type="number" step="0.1" id="apComm" value="${p.commRate||1.5}" /></div>
+          <div class="form-group"><label>Accent Color</label><input type="color" id="apColor" value="${p.color||'#184745'}" style="height:42px; padding:4px;" /></div>
+          <div class="form-group"><label>Icon Type</label><select id="apIcon">${['phone','earbuds','powerbank','watch','charger'].map(ic=>`<option value="${ic}" ${p.iconType===ic?'selected':''}>${ic}</option>`).join('')}</select></div>
+
+          <div class="form-group full" style="margin:6px 0 0; font-weight:800; color:var(--petrol-800); font-size:13px;">📋 All Comparison & Detail Specs</div>
+          <div class="form-group"><label>RAM</label><input id="apSp_ram" value="${(sm.ram||'').replace(/"/g,'&quot;')}" /></div>
+          <div class="form-group"><label>Storage (ROM)</label><input id="apSp_storage" value="${(sm.storage||'').replace(/"/g,'&quot;')}" /></div>
+          <div class="form-group"><label>Processor / Chipset</label><input id="apSp_processor" value="${(sm.processor||'').replace(/"/g,'&quot;')}" /></div>
+          <div class="form-group"><label>Display</label><input id="apSp_display" value="${(sm.display||p.display||'').replace(/"/g,'&quot;')}" /></div>
+          <div class="form-group"><label>Camera</label><input id="apSp_camera" value="${(sm.camera||p.camera||'').replace(/"/g,'&quot;')}" /></div>
+          <div class="form-group"><label>Battery & Charging</label><input id="apSp_battery" value="${(sm.battery||p.battery||'').replace(/"/g,'&quot;')}" /></div>
+          <div class="form-group"><label>Network / 5G & SIM</label><input id="apSp_network" value="${(sm.network||'').replace(/"/g,'&quot;')}" /></div>
+          <div class="form-group"><label>OS / Software</label><input id="apSp_os" value="${(sm.os||'').replace(/"/g,'&quot;')}" /></div>
+          <div class="form-group"><label>Build / IP Rating</label><input id="apSp_build" value="${(sm.build||'').replace(/"/g,'&quot;')}" /></div>
+          <div class="form-group"><label>Sensors / Audio</label><input id="apSp_sensors" value="${(sm.sensors||'').replace(/"/g,'&quot;')}" /></div>
+
+          <div class="form-group full"><label>Variants (Format: 6GB/128GB:-1200, 8GB/128GB:0, 8GB/256GB:2000)</label><input id="apVars" value="${varStr}" placeholder="8GB/128GB:0, 8GB/256GB:2000" /></div>
+          <div class="form-group full"><label>Colors (Format: Teal:#184745, Grey:#5A656B)</label><input id="apCols" value="${colStr}" placeholder="Midnight Teal:#184745, Black:#1F2937" /></div>
+
+          <div class="form-group full">
+            <label>🖼️ Product Real Photos (${admDraftProdPhotos.length}) — Add or Remove</label>
+            <input type="file" accept="image/*" multiple onchange="adminAddProductPhotos(event)" />
+            <div class="adm-photo-strip" id="admProdPhotoStrip"></div>
+          </div>
+
+          <div class="form-group full" style="background:var(--bg-canvas); border:1px solid var(--border); border-radius:14px; padding:12px;">
+            <div style="font-weight:800; font-size:13px; margin-bottom:8px;">🏪 Add Another Shop Offer to This Product</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <select id="apAddShop" style="flex:1; min-width:130px; padding:7px; border-radius:9px; border:1px solid var(--border-md);">${state.shops.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select>
+              <input type="number" id="apAddPrice" placeholder="Price ₹" style="width:92px; padding:7px; border-radius:9px; border:1px solid var(--border-md);" />
+              <input type="number" id="apAddStock" value="5" placeholder="Stock" style="width:65px; padding:7px; border-radius:9px; border:1px solid var(--border-md);" />
+              <input type="text" id="apAddGift" placeholder="Free Gift" style="flex:1; min-width:110px; padding:7px; border-radius:9px; border:1px solid var(--border-md);" />
+              <button type="button" class="btn btn-soft btn-xs" onclick="adminAttachOfferToProd('${p.id}')">+ Add Offer</button>
+            </div>
+          </div>
+
+          <div class="form-group full"><button type="submit" class="btn btn-terra btn-lg" style="width:100%;">💾 Save All Product Changes</button></div>
+        </form>
+      `);
+      renderAdmProdPhotoStrip();
+    }
+
+    function renderAdmProdPhotoStrip() {
+      const el = document.getElementById('admProdPhotoStrip');
+      if (!el) return;
+      el.innerHTML = admDraftProdPhotos.map((ph, idx) => `
+        <div class="adm-photo-item">
+          <img src="${ph.dataUrl}" />
+          <button type="button" class="adm-photo-del" onclick="admDraftProdPhotos.splice(${idx},1); renderAdmProdPhotoStrip()">×</button>
+        </div>
+      `).join('');
+    }
+    async function adminAddProductPhotos(e) {
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        const c = await compressImageFile(f, 720, 0.65);
+        admDraftProdPhotos.push({ label: f.name.replace(/\.[^.]+$/,''), dataUrl: c });
+      }
+      renderAdmProdPhotoStrip();
+      showToast(`✓ ${files.length} photo(s) added`);
+    }
+    function adminAttachOfferToProd(pid) {
+      const p = state.products.find(x => x.id === pid); if (!p) return;
+      const sid = document.getElementById('apAddShop').value;
+      const price = Number(document.getElementById('apAddPrice').value || p.mrp);
+      const stock = Number(document.getElementById('apAddStock').value || 5);
+      const freeGift = (document.getElementById('apAddGift').value || '').trim();
+      const ex = p.offers.find(o => o.shopId === sid);
+      if (ex) { ex.price = price; ex.stock = stock; ex.freeGift = freeGift; }
+      else p.offers.push({ shopId: sid, price, stock, freeGift });
+      evaluatePriceStockAlerts(pid, price, stock);
+      saveState(); showToast('✓ Shop offer attached!'); renderAdmin();
+    }
+    async function adminSaveFullProduct(e, pid) {
+      e.preventDefault();
+      const p = state.products.find(x => x.id === pid); if (!p) return;
+      p.name = document.getElementById('apName').value.trim();
+      p.brand = document.getElementById('apBrand').value.trim();
+      p.category = document.getElementById('apCat').value;
+      p.mrp = Number(document.getElementById('apMrp').value);
+      p.rating = Number(document.getElementById('apRat').value || 4.7);
+      p.warranty = document.getElementById('apWar').value.trim();
+      p.commRate = Number(document.getElementById('apComm').value || 1.5);
+      p.color = document.getElementById('apColor').value;
+      p.iconType = document.getElementById('apIcon').value;
+      const specKeys = ['ram','storage','processor','display','camera','battery','network','os','build','sensors'];
+      p.specsMap = p.specsMap || {};
+      specKeys.forEach(k => { const v = (document.getElementById('apSp_' + k)?.value || '').trim(); if (v) p.specsMap[k] = v; });
+      if (p.specsMap.display) p.display = p.specsMap.display;
+      if (p.specsMap.camera) p.camera = p.specsMap.camera;
+      if (p.specsMap.battery) p.battery = p.specsMap.battery;
+      const rawV = document.getElementById('apVars').value.trim();
+      if (rawV) {
+        p.variants = rawV.split(',').map(s => { const [l, d] = s.split(':'); return { label: (l||'').trim(), delta: Number(d||0) }; }).filter(x => x.label);
+      }
+      const rawC = document.getElementById('apCols').value.trim();
+      if (rawC) {
+        p.colors = rawC.split(',').map(s => { const [n, hx] = s.split(':'); return { name: (n||'').trim(), hex: (hx||'#184745').trim() }; }).filter(x => x.name);
+      }
+      p.photos = admDraftProdPhotos;
+      await saveState(); closeModal('adminEditModal'); renderAdmin();
+      showToast('✓ Product fully updated & synced!');
+    }
+    async function adminDeleteProduct(pid) {
+      if (!confirm('Delete this product completely?')) return;
+      state.products = state.products.filter(x => x.id !== pid);
+      state.comparePair = (state.comparePair || []).filter(id => id !== pid);
+      await saveState(); renderAdmin(); showToast('🗑️ Product deleted');
+    }
+
+    function adminOpenShopEditor(sid) {
+      const s = state.shops.find(x => x.id === sid); if (!s) return;
+      openAdminEditor(`🏪 Full Edit Shop — ${s.name}`, `
+        <form onsubmit="adminSaveFullShop(event,'${s.id}')" class="form-grid">
+          <div class="form-group"><label>Shop Name *</label><input id="asName" required value="${s.name.replace(/"/g,'&quot;')}" /></div>
+          <div class="form-group"><label>Owner Name</label><input id="asOwner" value="${(s.owner||'').replace(/"/g,'&quot;')}" /></div>
+          <div class="form-group"><label>Phone</label><input id="asPhone" value="${s.phone||''}" /></div>
+          <div class="form-group"><label>Email</label><input type="email" id="asEmail" value="${s.email||''}" /></div>
+          <div class="form-group"><label>Area / Address</label><input id="asArea" value="${(s.area||'').replace(/"/g,'&quot;')}" /></div>
+          <div class="form-group"><label>Pincode</label><input id="asPin" value="${s.pincode||''}" /></div>
+          <div class="form-group"><label>Open Hours</label><input id="asHours" value="${s.openHours||'10:00 AM – 9:00 PM'}" /></div>
+          <div class="form-group"><label>Weekly Off</label><select id="asOff">${['None','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].map(d=>`<option value="${d}" ${(s.weeklyOff||'None')===d?'selected':''}>${d}</option>`).join('')}</select></div>
+          <div class="form-group"><label>Live Status</label><select id="asOpen"><option value="1" ${s.isOpen!==false?'selected':''}>🟢 Open Now</option><option value="0" ${s.isOpen===false?'selected':''}>🔴 Closed</option></select></div>
+          <div class="form-group"><label>Shop EMI Available</label><select id="asEmi"><option value="1" ${s.emiAvailable!==false?'selected':''}>Yes</option><option value="0" ${s.emiAvailable===false?'selected':''}>No</option></select></div>
+          <div class="form-group"><label>Commission Rate (%)</label><input type="number" step="0.1" id="asComm" value="${s.commissionRate||1.5}" /></div>
+          <div class="form-group"><label>Shop Rating</label><input type="number" step="0.1" min="1" max="5" id="asRat" value="${s.rating||4.6}" /></div>
+          <div class="form-group full"><label>Reset Store Password (leave blank to keep unchanged)</label><input type="text" id="asNewPw" placeholder="New password (6+ chars)" /></div>
+          <div class="form-group full"><button type="submit" class="btn btn-primary btn-lg" style="width:100%;">💾 Save Shop Changes</button></div>
+        </form>
+      `);
+    }
+    async function adminSaveFullShop(e, sid) {
+      e.preventDefault();
+      const s = state.shops.find(x => x.id === sid); if (!s) return;
+      s.name = document.getElementById('asName').value.trim();
+      s.owner = document.getElementById('asOwner').value.trim();
+      s.phone = normPhone(document.getElementById('asPhone').value.trim());
+      s.email = normEmail(document.getElementById('asEmail').value);
+      s.area = document.getElementById('asArea').value.trim();
+      s.pincode = document.getElementById('asPin').value.trim();
+      s.openHours = document.getElementById('asHours').value.trim();
+      s.weeklyOff = document.getElementById('asOff').value;
+      s.isOpen = document.getElementById('asOpen').value === '1';
+      s.emiAvailable = document.getElementById('asEmi').value === '1';
+      s.commissionRate = Number(document.getElementById('asComm').value || 1.5);
+      s.rating = Number(document.getElementById('asRat').value || 4.6);
+      const npw = document.getElementById('asNewPw').value.trim();
+      if (npw.length >= 6) s.passwordHash = hashPassword(npw);
+      await saveState(); closeModal('adminEditModal'); renderAdmin();
+      showToast('✓ Shop details updated!');
+    }
+    async function adminDeleteShop(sid) {
+      if (!confirm('Delete this partner shop?')) return;
+      state.shops = state.shops.filter(x => x.id !== sid);
+      await saveState(); renderAdmin(); showToast('🗑️ Shop deleted');
+    }
+    async function adminSetShopComm(sid, val) {
+      const s = state.shops.find(x => x.id === sid);
+      if (s) { s.commissionRate = Number(val || 1.5); await saveState(); renderAdmin(); showToast('✓ Commission updated'); }
+    }
+
+    function adminOpenCustomerEditor(uid) {
+      const u = state.users.find(x => x.id === uid); if (!u) return;
+      openAdminEditor(`👤 Full Edit Customer — ${u.name}`, `
+        <form onsubmit="adminSaveFullCustomer(event,'${u.id}')" class="form-grid">
+          <div class="form-group"><label>Name *</label><input id="acName" required value="${u.name.replace(/"/g,'&quot;')}" /></div>
+          <div class="form-group"><label>Mobile *</label><input id="acPhone" required value="${u.phone}" /></div>
+          <div class="form-group"><label>Email</label><input type="email" id="acEmail" value="${u.email||''}" /></div>
+          <div class="form-group"><label>Pincode</label><input id="acPin" value="${u.pincode||''}" /></div>
+          <div class="form-group full"><label>Address</label><input id="acAddr" value="${(u.address||'').replace(/"/g,'&quot;')}" /></div>
+          <div class="form-group"><label>MobiCoins</label><input type="number" id="acCoins" value="${u.coins||0}" /></div>
+          <div class="form-group"><label>Reset Password (optional)</label><input type="text" id="acPw" placeholder="Leave blank to keep" /></div>
+          <div class="form-group full"><button type="submit" class="btn btn-primary btn-lg" style="width:100%;">💾 Save Customer</button></div>
+        </form>
+      `);
+    }
+    async function adminSaveFullCustomer(e, uid) {
+      e.preventDefault();
+      const u = state.users.find(x => x.id === uid); if (!u) return;
+      u.name = document.getElementById('acName').value.trim();
+      u.phone = normPhone(document.getElementById('acPhone').value.trim());
+      u.email = normEmail(document.getElementById('acEmail').value);
+      u.pincode = document.getElementById('acPin').value.trim();
+      u.address = document.getElementById('acAddr').value.trim();
+      u.coins = Number(document.getElementById('acCoins').value || 0);
+      const npw = document.getElementById('acPw').value.trim();
+      if (npw.length >= 6) u.passwordHash = hashPassword(npw);
+      await saveState(); closeModal('adminEditModal'); renderAdmin(); showToast('✓ Customer updated!');
+    }
+    async function adminDeleteCustomer(uid) {
+      if (!confirm('Delete this customer account?')) return;
+      state.users = state.users.filter(x => x.id !== uid);
+      await saveState(); renderAdmin(); showToast('🗑️ Customer deleted');
+    }
+
+    function adminOpenOrderEditor(oid) {
+      const o = state.orders.find(x => x.id === oid); if (!o) return;
+      openAdminEditor(`📦 Full Edit Order — ${o.id}`, `
+        <form onsubmit="adminSaveFullOrder(event,'${o.id}')" class="form-grid">
+          <div class="form-group"><label>Customer Name</label><input id="aoName" value="${(o.customer.name||'').replace(/"/g,'&quot;')}" /></div>
+          <div class="form-group"><label>Customer Phone</label><input id="aoPhone" value="${o.customer.phone||''}" /></div>
+          <div class="form-group full"><label>Delivery Address</label><input id="aoAddr" value="${(o.customer.address||'').replace(/"/g,'&quot;')}" /></div>
+          <div class="form-group"><label>Pincode</label><input id="aoPin" value="${o.customer.pincode||''}" /></div>
+          <div class="form-group"><label>Payment</label><select id="aoPay"><option value="COD" ${o.payment==='COD'?'selected':''}>COD</option><option value="UPI on Delivery" ${o.payment==='UPI on Delivery'?'selected':''}>UPI on Delivery</option><option value="Paid Online" ${o.payment==='Paid Online'?'selected':''}>Paid Online</option></select></div>
+          <div class="form-group"><label>Status</label><select id="aoStat">${ORDER_STATUSES.map(st=>`<option value="${st.key}" ${o.status===st.key?'selected':''}>${st.en}</option>`).join('')}</select></div>
+          <div class="form-group"><label>Total (₹)</label><input type="number" id="aoTot" value="${o.total||0}" /></div>
+          <div class="form-group"><label>Delivery Fee (₹)</label><input type="number" id="aoDel" value="${o.deliveryFee||0}" /></div>
+          <div class="form-group"><label>Commission (₹)</label><input type="number" id="aoComm" value="${o.commission||0}" /></div>
+          <div class="form-group"><label>IMEI / Serial</label><input id="aoImei" value="${o.imeiNumber||''}" /></div>
+          <div class="form-group"><label>Warranty Months</label><input type="number" id="aoWar" value="${o.warrantyMonths||12}" /></div>
+          <div class="form-group full"><button type="submit" class="btn btn-terra btn-lg" style="width:100%;">💾 Save Order Changes</button></div>
+        </form>
+      `);
+    }
+    async function adminSaveFullOrder(e, oid) {
+      e.preventDefault();
+      const o = state.orders.find(x => x.id === oid); if (!o) return;
+      o.customer.name = document.getElementById('aoName').value.trim();
+      o.customer.phone = normPhone(document.getElementById('aoPhone').value.trim());
+      o.customer.address = document.getElementById('aoAddr').value.trim();
+      o.customer.pincode = document.getElementById('aoPin').value.trim();
+      o.payment = document.getElementById('aoPay').value;
+      o.status = document.getElementById('aoStat').value;
+      o.total = Number(document.getElementById('aoTot').value || 0);
+      o.deliveryFee = Number(document.getElementById('aoDel').value || 0);
+      o.commission = Number(document.getElementById('aoComm').value || 0);
+      o.imeiNumber = document.getElementById('aoImei').value.trim();
+      o.warrantyMonths = Number(document.getElementById('aoWar').value || 12);
+      await saveState(); closeModal('adminEditModal'); renderAdmin(); showToast('✓ Order updated!');
+    }
+    async function adminDeleteOrder(oid) {
+      if (!confirm('Delete this order permanently?')) return;
+      state.orders = state.orders.filter(x => x.id !== oid);
+      await saveState(); renderAdmin(); showToast('🗑️ Order deleted');
+    }
+
+    async function adminToggleReviewVerified(rid) {
+      const r = (state.reviews||[]).find(x => x.id === rid);
+      if (r) { r.verified = !r.verified; await saveState(); renderAdmin(); }
+    }
+    async function adminSaveQnaAnswer(qid) {
+      const q = (state.qna||[]).find(x => x.id === qid);
+      if (q) { q.answer = (document.getElementById('aqna_' + qid)?.value || '').trim(); q.answeredBy = 'MobiBazar Verified Admin'; await saveState(); renderAdmin(); showToast('✓ Q&A answer saved'); }
+    }
+    async function adminSetField(arrName, id, field, val) {
+      const item = (state[arrName] || []).find(x => x.id === id);
+      if (item) { item[field] = val; await saveState(); renderAdmin(); showToast('✓ Updated'); }
+    }
+    async function adminDeleteItem(arrName, id) {
+      state[arrName] = (state[arrName] || []).filter(x => x.id !== id);
+      await saveState(); renderAdmin(); showToast('🗑️ Deleted');
+    }
+
+    async function adminAddZone(e) {
+      e.preventDefault();
+      const pin = document.getElementById('nzPin').value.trim();
+      state.zones[pin] = {
+        areaBn: document.getElementById('nzBn').value.trim(),
+        areaEn: document.getElementById('nzEn').value.trim(),
+        fee: Number(document.getElementById('nzFee').value || 50),
+        etaBn: document.getElementById('nzEta').value.trim() || '২৪ ঘণ্টার মধ্যে',
+        etaEn: document.getElementById('nzEta').value.trim() || 'Within 24 hrs',
+        active: true
+      };
+      await saveState(); renderAdmin(); showToast(`✓ Zone ${pin} added!`);
+    }
+    async function adminDeleteZone(pin) {
+      if (!confirm(`Delete pincode ${pin}?`)) return;
+      delete state.zones[pin]; await saveState(); renderAdmin(); showToast('🗑️ Zone deleted');
+    }
+    async function adminSaveCoupon(e) {
+      e.preventDefault();
+      const cps = getActiveCoupons();
+      const code = document.getElementById('ncCode').value.trim().toUpperCase();
+      cps[code] = {
+        code,
+        minSub: Number(document.getElementById('ncMin').value || 0),
+        disc: Number(document.getElementById('ncDisc').value || 0),
+        freeDel: document.getElementById('ncFd').value === '1',
+        bn: document.getElementById('ncBn').value.trim(),
+        en: document.getElementById('ncEn').value.trim()
+      };
+      await saveState(); renderAdmin(); showToast(`✓ Coupon ${code} saved!`);
+    }
+    async function adminDeleteCoupon(code) {
+      const cps = getActiveCoupons();
+      delete cps[code]; await saveState(); renderAdmin(); showToast('🗑️ Coupon removed');
+    }
+
+    async function adminSaveBrandingAndCfg(e) {
+      e.preventDefault();
+      state.branding = {
+        ...(state.branding || DEFAULT_BRANDING),
+        hdrSubBn: document.getElementById('brSubBn').value.trim(),
+        hdrSubEn: document.getElementById('brSubEn').value.trim(),
+        heroEyebrowBn: document.getElementById('brEyeBn').value.trim(),
+        heroEyebrowEn: document.getElementById('brEyeEn').value.trim(),
+        heroHeadlineBn: document.getElementById('brHeadBn').value.trim(),
+        heroHeadlineEn: document.getElementById('brHeadEn').value.trim(),
+        heroDescBn: document.getElementById('brDescBn').value.trim(),
+        heroDescEn: document.getElementById('brDescEn').value.trim()
+      };
+      state.settings.whatsappPhone = document.getElementById('sWa').value.trim();
+      state.settings.supportHours = document.getElementById('sHrs').value.trim();
+      state.settings.defaultCommRate = Number(document.getElementById('sComm').value || 1.5);
+      await saveState(); showToast('✓ Branding & Store Config saved live!');
+    }
+
+    function adminExportFullJSON() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = `MobiBazar_Backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      showToast('📥 Full JSON backup downloaded!');
+    }
+    function adminImportFullJSON(e) {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = async (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || !Array.isArray(parsed.products)) throw new Error('Invalid backup');
+          state = parsed;
+          await saveState();
+          renderAdmin();
+          showToast('✓ Full backup restored & synced!');
+        } catch (err) {
+          showToast('❌ Invalid JSON backup file');
+        }
+      };
+      r.readAsText(f);
+    }
+
     function updOrd(id, st) { const o = state.orders.find(x=>x.id===id); if (o) { o.status = st; saveState(); showToast(`${id} → ${st}`); } }
-    function saveOff(pid, oi) { const p = state.products.find(x=>x.id===pid); if (p && p.offers[oi]) { const np = Number(document.getElementById(`pr_${pid}_${oi}`).value); const ns = Number(document.getElementById(`st_${pid}_${oi}`).value); p.offers[oi].price = np; p.offers[oi].stock = ns; evaluatePriceStockAlerts(pid, np, ns); saveState(); showToast('Saved!'); } }
+    function saveOff(pid, oi) {
+      const p = state.products.find(x=>x.id===pid);
+      if (p && p.offers[oi]) {
+        const np = Number(document.getElementById(`pr_${pid}_${oi}`).value);
+        const ns = Number(document.getElementById(`st_${pid}_${oi}`).value);
+        const gfEl = document.getElementById(`gf_${pid}_${oi}`);
+        p.offers[oi].price = np; p.offers[oi].stock = ns;
+        if (gfEl) p.offers[oi].freeGift = gfEl.value.trim();
+        evaluatePriceStockAlerts(pid, np, ns);
+        saveState(); showToast('✓ Offer saved!');
+      }
+    }
     function addProd(e) {
       e.preventDefault(); const c = document.getElementById('npC').value;
       const ic = { smartphones:'phone', audio:'earbuds', gadgets:'watch', accessories:'charger' };
-      state.products.unshift({ id:'p'+Date.now(), name:document.getElementById('npN').value.trim(), brand:document.getElementById('npB').value.trim(), category:c, mrp:Number(document.getElementById('npM').value), rating:4.7, display:'Verified Model', camera:'Genuine Sealed Box', battery:'Fast Charging', warranty:'1 Year Brand', color:'#184745', iconType:ic[c]||'phone', commRate:1.5, offers:[{ shopId:document.getElementById('npS').value, price:Number(document.getElementById('npP').value), stock:5 }] });
-      saveState(); renderAdmin(); showToast('Product published!');
+      const pid = 'p' + Date.now();
+      state.products.unshift({ id:pid, name:document.getElementById('npN').value.trim(), brand:document.getElementById('npB').value.trim(), category:c, mrp:Number(document.getElementById('npM').value), rating:4.7, display:'Verified Model', camera:'Genuine Sealed Box', battery:'Fast Charging', warranty:'1 Year Brand', color:'#184745', iconType:ic[c]||'phone', commRate:1.5, specsMap:{ ram:'8 GB', storage:'128 GB', processor:'5G Chipset', display:'FHD+ 120Hz', camera:'50MP OIS', battery:'5000mAh', network:'5G Dual SIM', os:'Android 15', build:'Splash Resistant', sensors:'Fingerprint' }, offers:[{ shopId:document.getElementById('npS').value, price:Number(document.getElementById('npP').value), stock:5, freeGift:'' }] });
+      saveState(); renderAdmin(); showToast('Product published! Click Full Edit to add photos & specs.');
     }
     function togShop(id) { const s = state.shops.find(x=>x.id===id); if (s) { s.active = !s.active; saveState(); renderAdmin(); } }
     function viewReqAsset(id, kind) {
@@ -5224,43 +6405,32 @@ Valid for 15 minutes. Do not share this code with anyone.`);
       if (i === -1) return;
       const r = state.partnerRequests[i];
       state.shops.push({
-        id: 's' + Date.now(),
-        name: r.shopName,
-        owner: r.owner,
-        area: r.area,
-        pincode: r.pincode || '733134',
-        docType: r.docType || '',
-        docNum: r.docNum || '',
-        shopPhoto: r.shopPhoto || null,
-        govtDoc: r.govtDoc || null,
-        gps: r.gps || null,
-        focus: r.focus || 'Smartphones & Accessories',
-        phone: r.phone,
-        email: r.email || '',
-        passwordHash: r.passwordHash || hashPassword('shop123'),
-        rating: 4.5,
-        active: true,
-        isOpen: true,
-        openHours: '10:00 AM – 9:00 PM',
-        weeklyOff: 'None',
-        emiAvailable: true,
-        commissionRate: state.settings.defaultCommRate || 1.5,
-        settled: false
+        id: 's' + Date.now(), name: r.shopName, owner: r.owner, area: r.area, pincode: r.pincode || '733134',
+        docType: r.docType || '', docNum: r.docNum || '', shopPhoto: r.shopPhoto || null, govtDoc: r.govtDoc || null, gps: r.gps || null,
+        focus: r.focus || 'Smartphones & Accessories', phone: r.phone, email: r.email || '',
+        passwordHash: r.passwordHash || hashPassword('shop123'), rating: 4.5, active: true, isOpen: true,
+        openHours: '10:00 AM – 9:00 PM', weeklyOff: 'None', emiAvailable: true,
+        commissionRate: state.settings.defaultCommRate || 1.5, settled: false
       });
       const createdShop = state.shops[state.shops.length - 1];
       const existingCust = (state.users || []).find(u => normPhone(u.phone) === normPhone(createdShop.phone) || (createdShop.email && normEmail(u.email) === normEmail(createdShop.email)));
       if (existingCust) existingCust.linkedShopId = createdShop.id;
       state.partnerRequests.splice(i, 1);
       saveState(); renderAdmin();
-      showToast(t(`✓ ${r.shopName} অ্যাপ্রুভ হয়েছে! এখন স্টোর লগইন করে পণ্য লিস্ট করতে পারবে।`, `✓ ${r.shopName} approved & live!`));
+      showToast(t(`✓ ${r.shopName} অ্যাপ্রুভ হয়েছে!`, `✓ ${r.shopName} approved & live!`));
     }
-    function rejReq(id) {
-      state.partnerRequests = state.partnerRequests.filter(r => r.id !== id);
-      saveState(); renderAdmin();
-      showToast(t('আবেদন বাতিল করা হয়েছে', 'Request rejected'));
-    }
+    function rejReq(id) { state.partnerRequests = state.partnerRequests.filter(r => r.id !== id); saveState(); renderAdmin(); showToast('Request rejected'); }
     function togSettle(id) { const s = state.shops.find(x=>x.id===id); if (s) { s.settled = !s.settled; saveState(); renderAdmin(); } }
-    function saveZ(pin) { if (state.zones[pin]) { state.zones[pin].fee = Number(document.getElementById('zf_'+pin).value); saveState(); showToast('Fee saved!'); } }
+    function saveZ(pin) {
+      if (state.zones[pin]) {
+        state.zones[pin].fee = Number(document.getElementById('zf_'+pin).value);
+        const bn = document.getElementById('zbn_'+pin), en = document.getElementById('zen_'+pin), et = document.getElementById('ze_'+pin);
+        if (bn) state.zones[pin].areaBn = bn.value.trim();
+        if (en) state.zones[pin].areaEn = en.value.trim();
+        if (et) state.zones[pin].etaEn = et.value.trim();
+        saveState(); showToast('✓ Zone saved!');
+      }
+    }
     function togZ(pin) { if (state.zones[pin]) { state.zones[pin].active = !state.zones[pin].active; saveState(); renderAdmin(); } }
     function updCreds(e) {
       e.preventDefault();
@@ -5281,6 +6451,7 @@ Valid for 15 minutes. Do not share this code with anyone.`);
       </div><div style="text-align:right;margin-top:12px;"><button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Print</button></div>`;
       openModal('invoiceModal');
     }
+
     function exportOrdersCSV() {
       const rows = [['ID','Date','Customer','Phone','Total','Status'].join(','), ...state.orders.map(o=>[o.id,`"${o.createdAt}"`,`"${o.customer.name}"`,o.customer.phone,o.total,o.status].join(','))];
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'})); a.download = 'MobiBazar_Orders.csv'; a.click();
