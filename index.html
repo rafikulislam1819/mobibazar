@@ -4213,7 +4213,7 @@
         </div>
 
         ${u ? `<button class="btn btn-danger-soft" style="width:100%;" onclick="logoutCustomer()">🚪 ${t('লগ আউট করুন', 'Sign Out')}</button>` : ''}
-        <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:14px;">MobiBazar Live v17 • Uttar Dinajpur</div>
+        <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:14px;">MobiBazar Live v18 • Uttar Dinajpur</div>
       `;
     }
 
@@ -4738,7 +4738,7 @@
               </div>
             </div>
             <div class="forgot-link-row">
-              <button type="button" class="forgot-btn" onclick="openForgotModal('customer')">🔑 ${t('পাসওয়ার্ড ভুলে গেছেন? (OTP ভেরিফিকেশন)', 'Forgot Password? (OTP Verified)')}</button>
+              <button type="button" class="forgot-btn" onclick="openForgotModal('customer')">🔑 ${t('পাসওয়ার্ড ভুলে গেছেন? (রিসেট লিংক / OTP)', 'Forgot Password? (Reset Link / OTP)')}</button>
             </div>
             <button type="submit" class="btn-auth-cta petrol">${t('সাইন ইন করে প্রবেশ করুন', 'Sign In to MobiBazar')} <span>→</span></button>
           </form>
@@ -4818,7 +4818,7 @@
               </div>
             </div>
             <div class="forgot-link-row">
-              <button type="button" class="forgot-btn" onclick="openForgotModal('seller')">🔑 ${t('স্টোর পাসওয়ার্ড ভুলে গেছেন? (OTP ভেরিফিকেশন)', 'Forgot Store Password? (OTP Verified)')}</button>
+              <button type="button" class="forgot-btn" onclick="openForgotModal('seller')">🔑 ${t('স্টোর পাসওয়ার্ড ভুলে গেছেন? (রিসেট লিংক / OTP)', 'Forgot Store Password? (Reset Link / OTP)')}</button>
             </div>
             <button type="submit" class="btn-auth-cta petrol">🏪 ${t('স্টোর ড্যাশবোর্ডে প্রবেশ করুন', 'Open Store Dashboard')} <span>→</span></button>
           </form>
@@ -4848,15 +4848,15 @@
     function renderForgotModal() {
       const isSeller = forgotFlow.role === 'seller';
       document.getElementById('fgHeadTitle').textContent = isSeller
-        ? t('🔐 ভেরিফায়েড স্টোর পাসওয়ার্ড রিকভারি', '🔐 Verified Store Password Recovery')
-        : t('🔐 ভেরিফায়েড কাস্টমার পাসওয়ার্ড রিকভারি', '🔐 Verified Password Recovery');
+        ? t('🔐 স্টোর পাসওয়ার্ড রিসেট', '🔐 Store Password Reset')
+        : t('🔐 কাস্টমার পাসওয়ার্ড রিসেট', '🔐 Customer Password Reset');
 
       const box = document.getElementById('fgBody');
 
       if (forgotFlow.step === 'identify') {
         box.innerHTML = `
           <div class="security-notice-box">
-            🛡️ <strong>${t('সিকিউরিটি সুরক্ষা:', 'Account Protection:')}</strong> ${t('শুধু মোবাইল নম্বর দিলেই পাসওয়ার্ড বদলানো যাবে না। প্রথমে আপনার অ্যাকাউন্ট যাচাই করে ইমেইল OTP অথবা Admin-ভেরিফায়েড WhatsApp OTP দিয়ে পাসওয়ার্ড রিসেট করতে হবে।', 'Passwords cannot be changed with just a phone number. You must verify via Registered Email OTP or Admin-issued WhatsApp OTP.')}
+            🛡️ <strong>${t('নিরাপদ পাসওয়ার্ড রিকভারি:', 'Secure Password Recovery:')}</strong> ${t('প্রথমে আপনার অ্যাকাউন্ট যাচাই করুন—তারপর রেজিস্টার্ড ইমেইলে সরাসরি <strong>পাসওয়ার্ড রিসেট লিংক</strong> অথবা Admin-ভেরিফায়েড WhatsApp OTP দিয়ে নতুন পাসওয়ার্ড সেট করতে পারবেন।', 'Verify your account first — then reset via a direct <strong>Email Reset Link</strong> or Admin-verified WhatsApp OTP.')}
           </div>
           <div class="auth-error" id="fgErr"></div>
           <form onsubmit="fgStep1Lookup(event)" autocomplete="off">
@@ -4875,24 +4875,24 @@
         const hasCloud = !!(getCloudConfig().url && getCloudConfig().anonKey);
         box.innerHTML = `
           <div class="security-notice-box">
-            ✓ <strong>${forgotFlow.accountName}</strong> (${forgotFlow.phone}) পাওয়া গেছে। ${t('পাসওয়ার্ড রিসেট করার জন্য একটি ভেরিফিকেশন মাধ্যম বেছে নিন:', 'Choose a secure verification method:')}
+            ✓ <strong>${forgotFlow.accountName}</strong> (${forgotFlow.phone}) পাওয়া গেছে। ${t('পাসওয়ার্ড রিসেট করার মাধ্যম বেছে নিন:', 'Choose how you want to reset your password:')}
           </div>
           <div class="auth-error" id="fgErr"></div>
 
           ${hasEmail && hasCloud ? `
             <div class="otp-method-card" onclick="fgSendRealEmailOtp()">
-              <div style="font-size:24px;">📧</div>
+              <div style="font-size:24px;">🔗</div>
               <div style="flex:1;">
-                <div style="font-size:14px; font-weight:800; color:var(--text-main);">${t('রেজিস্টার্ড ইমেইলে ৬ ডিজিটের OTP পাঠান', 'Send 6-Digit OTP to Registered Email')}</div>
-                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${t('ইমেইল:', 'Email:')} <strong>${forgotFlow.maskedEmail}</strong> — ${t('সরাসরি আপনার ইমেইল ইনবক্সে OTP যাবে।', 'Real OTP sent directly to your registered email via Supabase.')}</div>
+                <div style="font-size:14px; font-weight:800; color:var(--text-main);">${t('রেজিস্টার্ড ইমেইলে পাসওয়ার্ড রিসেট লিংক পাঠান (ফ্রি)', 'Send Password Reset Link to Email (Free)')}</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${t('ইমেইল:', 'Email:')} <strong>${forgotFlow.maskedEmail}</strong> — ${t('ইমেইলের লিংকে ক্লিক করলেই সরাসরি নতুন পাসওয়ার্ড ও কনফার্ম পাসওয়ার্ড পেজ খুলে যাবে।', 'Click the link in your email to directly open the New Password & Confirm Password screen.')}</div>
               </div>
             </div>
           ` : `
             <div class="otp-method-card" style="opacity:0.65; cursor:not-allowed;">
-              <div style="font-size:24px;">📧</div>
+              <div style="font-size:24px;">🔗</div>
               <div style="flex:1;">
-                <div style="font-size:13.5px; font-weight:800;">${t('ইমেইল OTP (পাওয়া যাচ্ছে না)', 'Email OTP (Unavailable)')}</div>
-                <div style="font-size:11.5px; color:var(--text-muted);">${!hasEmail ? t('এই অ্যাকাউন্টে এখনো কোনো ইমেইল যুক্ত নেই। নিচের Admin-Verified WhatsApp OTP ব্যবহার করুন।', 'No registered email on this account. Use Admin-Verified WhatsApp OTP below.') : t('ক্লাউড (config.js) কানেক্ট করা নেই।', 'Cloud sync not configured.')}</div>
+                <div style="font-size:13.5px; font-weight:800;">${t('ইমেইল রিসেট লিংক (পাওয়া যাচ্ছে না)', 'Email Reset Link (Unavailable)')}</div>
+                <div style="font-size:11.5px; color:var(--text-muted);">${!hasEmail ? t('এই অ্যাকাউন্টে এখনো কোনো ইমেইল যুক্ত নেই। নিচের Admin WhatsApp OTP ব্যবহার করুন।', 'No registered email on this account. Use Admin WhatsApp OTP below.') : t('ক্লাউড (config.js) কানেক্ট করা নেই।', 'Cloud sync not configured.')}</div>
               </div>
             </div>
           `}
@@ -4901,53 +4901,39 @@
             <div style="font-size:24px;">💬</div>
             <div style="flex:1;">
               <div style="font-size:14px; font-weight:800; color:var(--text-main);">${t('Admin-ভেরিফায়েড WhatsApp OTP রিকোয়েস্ট', 'Admin-Verified WhatsApp OTP')}</div>
-              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${t('পরিচয় যাচাই করে রিকোয়েস্ট পাঠান — MobiBazar Admin আপনার রেজিস্টার্ড WhatsApp নম্বরে ৬ ডিজিটের গোপন OTP পাঠিয়ে দেবেন।', 'Verify your identity & receive a one-time 6-digit OTP on your registered WhatsApp from MobiBazar Admin.')}</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${t('পরিচয় যাচাই করে রিকোয়েস্ট পাঠান — MobiBazar Admin আপনার রেজিস্টার্ড WhatsApp নম্বরে ৬ ডিজিটের গোপন OTP পাঠিয়ে দেবেন।', 'Verify your identity & receive a one-time 6-digit OTP on WhatsApp from MobiBazar Admin.')}</div>
             </div>
           </div>
 
           <button type="button" class="btn btn-outline btn-sm" style="width:100%; margin-top:6px;" onclick="forgotFlow.step='identify'; renderForgotModal()">← ${t('ফিরে যান', 'Back')}</button>
         `;
-      } else if (forgotFlow.step === 'verify_email_otp') {
+      } else if (forgotFlow.step === 'email_link_sent') {
         box.innerHTML = `
-          <div class="security-notice-box">
-            📧 <strong>${forgotFlow.maskedEmail}</strong> ইমেইলে ভেরিফিকেশন পাঠানো হয়েছে।<br/>
-            • ${t('ইমেইলে <strong>৬ ডিজিটের OTP কোড</strong> এলে নিচে বসিয়ে নতুন পাসওয়ার্ড দিন।', 'If you received a <strong>6-digit OTP code</strong>, enter it below.')}<br/>
-            • ${t('অথবা ইমেইলে <strong>ভেরিফিকেশন লিংক</strong> এলে সেটিতে ক্লিক করলেই সরাসরি নতুন পাসওয়ার্ড সেট করার পেজ খুলে যাবে।', 'Or simply click the <strong>verification link</strong> in your email to open the password reset box automatically.')}
+          <div style="text-align:center; padding:8px 4px 12px;">
+            <div style="width:62px; height:62px; border-radius:50%; background:var(--bg-mint); color:var(--sage-700); font-size:30px; display:flex; align-items:center; justify-content:center; margin:0 auto 12px; border:2px solid var(--sage-700);">📧</div>
+            <h4 style="font-size:17px; font-weight:800; color:var(--text-main); margin-bottom:6px;">${t('পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে!', 'Password Reset Link Sent!')}</h4>
+            <p style="font-size:13px; color:var(--text-body); margin-bottom:12px;">
+              <strong>${forgotFlow.maskedEmail}</strong> ${t('ইমেইলে একটি ভেরিফিকেশন লিংক পাঠানো হয়েছে।', 'has been sent a secure password reset link.')}
+            </p>
+          </div>
+          <div class="security-notice-box" style="line-height:1.65;">
+            <strong>${t('কীভাবে পাসওয়ার্ড পরিবর্তন করবেন:', 'How to change your password:')}</strong><br/>
+            1. ${t('আপনার ইমেইলের <strong>Inbox</strong> (অথবা <strong>Spam</strong> ফোল্ডার) খুলুন।', 'Open your email <strong>Inbox</strong> (or <strong>Spam</strong> folder).')}<br/>
+            2. ${t('ইমেইলে আসা <strong>Confirm / Reset Link</strong>-এ ক্লিক করুন।', 'Click the <strong>Confirm / Reset Link</strong> inside the email.')}<br/>
+            3. ${t('লিংকে ক্লিক করলেই অটোমেটিক <strong>নতুন পাসওয়ার্ড ও কনফার্ম পাসওয়ার্ড</strong> পেজ খুলে যাবে—সেখান থেকে পাসওয়ার্ড সেভ করে নিন।', 'You will be automatically redirected to the <strong>New Password & Confirm Password</strong> screen.')}
           </div>
           <div class="auth-error" id="fgErr"></div>
-          <form onsubmit="fgVerifyEmailOtpAndReset(event)" autocomplete="off">
-            <div class="form-group">
-              <label>${t('ইমেইলে আসা ৬ ডিজিটের OTP কোড *', '6-Digit Email OTP Code *')}</label>
-              <input id="fgEmailOtp" class="otp-code-input" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code" placeholder="000000" />
-            </div>
-            <div class="form-group">
-              <label>${t('নতুন পাসওয়ার্ড (৬+ অক্ষর) *', 'New Password (6+ chars) *')}</label>
-              <div class="inp-icon-wrap has-eye">
-                <span class="inp-lead-ico">🔒</span>
-                <input type="password" id="fgNewPw" required minlength="6" autocomplete="new-password" oninput="updatePwStrength('fgNewPw','fgPwStr')" />
-                <button type="button" class="pw-eye" onclick="togglePw('fgNewPw')">👁️</button>
-              </div>
-              <div class="pw-strength-wrap" id="fgPwStr"></div>
-            </div>
-            <div class="form-group">
-              <label>${t('নতুন পাসওয়ার্ড নিশ্চিত করুন *', 'Confirm New Password *')}</label>
-              <div class="inp-icon-wrap has-eye">
-                <span class="inp-lead-ico">🛡️</span>
-                <input type="password" id="fgConfPw" required minlength="6" autocomplete="new-password" />
-                <button type="button" class="pw-eye" onclick="togglePw('fgConfPw')">👁️</button>
-              </div>
-            </div>
-            <button type="submit" class="btn-auth-cta terra">✓ ${t('OTP যাচাই ও পাসওয়ার্ড পরিবর্তন করুন', 'Verify OTP & Update Password')}</button>
-          </form>
-          <div style="display:flex; justify-content:space-between; margin-top:10px; gap:8px;">
-            <button type="button" class="btn btn-outline btn-xs" onclick="fgSendRealEmailOtp()">↻ ${t('আবার ইমেইল পাঠান', 'Resend Email')}</button>
-            <button type="button" class="btn btn-soft btn-xs" onclick="forgotFlow.step='choose_method'; renderForgotModal()">💬 ${t('WhatsApp OTP নিন', 'Use WhatsApp OTP')}</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="fgSendRealEmailOtp()">↻ ${t('আবার লিংক পাঠান', 'Resend Link')}</button>
+            <button type="button" class="btn btn-soft btn-sm" style="flex:1;" onclick="fgOpenAdminOtpRequest()">💬 ${t('WhatsApp OTP নিন', 'Use WhatsApp OTP')}</button>
           </div>
+          <button type="button" class="btn btn-outline btn-xs" style="width:100%; margin-top:10px;" onclick="closeModal('forgotModal')">✕ ${t('বন্ধ করুন', 'Close')}</button>
         `;
       } else if (forgotFlow.step === 'set_link_verified_pw') {
         box.innerHTML = `
           <div class="security-notice-box" style="background:var(--sage-100); border-color:var(--sage-700);">
-            ✅ <strong>${forgotFlow.accountName}</strong> (${forgotFlow.maskedEmail}) — ${t('আপনার ইমেইল লিংক সফলভাবে ভেরিফাই হয়েছে! এখন নিচে আপনার নতুন পাসওয়ার্ড সেট করুন।', 'Email link verified successfully! Set your new password below.')}
+            ✅ <strong>${forgotFlow.accountName}</strong> <span class="tag ${isSeller?'tag-terra':'tag-petrol'}" style="font-size:10px; margin-left:4px;">${isSeller ? t('স্টোর', 'Store') : t('কাস্টমার', 'Customer')}</span><br/>
+            <span style="font-size:12px;">${forgotFlow.maskedEmail} — ${t('আপনার ইমেইল লিংক ভেরিফাই হয়েছে! এখন নতুন পাসওয়ার্ড ও কনফার্ম পাসওয়ার্ড দিয়ে সেভ করুন।', 'Email link verified! Enter your New Password & Confirm Password below.')}</span>
           </div>
           <div class="auth-error" id="fgErr"></div>
           <form onsubmit="fgSaveLinkVerifiedPassword(event)" autocomplete="off">
@@ -4955,16 +4941,16 @@
               <label>${t('নতুন পাসওয়ার্ড (৬+ অক্ষর) *', 'New Password (6+ chars) *')}</label>
               <div class="inp-icon-wrap has-eye">
                 <span class="inp-lead-ico">🔒</span>
-                <input type="password" id="fgNewPw" required minlength="6" autocomplete="new-password" oninput="updatePwStrength('fgNewPw','fgPwStr')" />
+                <input type="password" id="fgNewPw" required minlength="6" autocomplete="new-password" oninput="updatePwStrength('fgNewPw','fgPwStr')" placeholder="${t('নতুন পাসওয়ার্ড লিখুন', 'Enter new password')}" />
                 <button type="button" class="pw-eye" onclick="togglePw('fgNewPw')">👁️</button>
               </div>
               <div class="pw-strength-wrap" id="fgPwStr"></div>
             </div>
             <div class="form-group">
-              <label>${t('নতুন পাসওয়ার্ড নিশ্চিত করুন *', 'Confirm New Password *')}</label>
+              <label>${t('কনফার্ম পাসওয়ার্ড *', 'Confirm Password *')}</label>
               <div class="inp-icon-wrap has-eye">
                 <span class="inp-lead-ico">🛡️</span>
-                <input type="password" id="fgConfPw" required minlength="6" autocomplete="new-password" />
+                <input type="password" id="fgConfPw" required minlength="6" autocomplete="new-password" placeholder="${t('আবার নতুন পাসওয়ার্ড লিখুন', 'Re-enter new password')}" />
                 <button type="button" class="pw-eye" onclick="togglePw('fgConfPw')">👁️</button>
               </div>
             </div>
@@ -5010,7 +4996,7 @@
               <div class="pw-strength-wrap" id="fgPwStr"></div>
             </div>
             <div class="form-group">
-              <label>${t('নতুন পাসওয়ার্ড নিশ্চিত করুন *', 'Confirm New Password *')}</label>
+              <label>${t('কনফার্ম পাসওয়ার্ড *', 'Confirm Password *')}</label>
               <div class="inp-icon-wrap has-eye">
                 <span class="inp-lead-ico">🛡️</span>
                 <input type="password" id="fgConfPw" required minlength="6" autocomplete="new-password" />
@@ -5068,10 +5054,10 @@
     async function fgSendRealEmailOtp() {
       const cfg = getCloudConfig();
       if (!cfg.url || !cfg.anonKey || !forgotFlow.email) {
-        authFail(t('ইমেইল OTP পাঠানোর জন্য রেজিস্টার্ড ইমেইল ও ক্লাউড সিঙ্ক প্রয়োজন।', 'Registered email & cloud config required for Email OTP.'), 'fgErr');
+        authFail(t('ইমেইল রিসেট লিংক পাঠানোর জন্য রেজিস্টার্ড ইমেইল ও ক্লাউড সিঙ্ক প্রয়োজন।', 'Registered email & cloud config required for Email Reset Link.'), 'fgErr');
         return;
       }
-      showToast(t('📧 আপনার ইমেইলে ভেরিফিকেশন পাঠানো হচ্ছে...', '📧 Sending verification email...'));
+      showToast(t('📧 আপনার ইমেইলে পাসওয়ার্ড রিসেট লিংক পাঠানো হচ্ছে...', '📧 Sending password reset link...'));
       const redirectUrl = getLiveRedirectBaseUrl();
       try {
         localStorage.setItem(PENDING_EMAIL_RESET_KEY, JSON.stringify({
@@ -5102,53 +5088,14 @@
         if (!res.ok) {
           const errData = await res.json().catch(() => ({}));
           const detail = errData.msg || errData.error_description || `HTTP ${res.status}`;
-          authFail(t(`ইমেইল পাঠানো যায়নি (${detail})। অনুগ্রহ করে নিচের Admin-Verified WhatsApp OTP ব্যবহার করুন।`, `Email OTP failed (${detail}). Please use Admin-Verified WhatsApp OTP instead.`), 'fgErr');
+          authFail(t(`ইমেইল লিংক পাঠানো যায়নি (${detail})। অনুগ্রহ করে নিচের Admin-Verified WhatsApp OTP ব্যবহার করুন।`, `Reset link failed (${detail}). Please use Admin-Verified WhatsApp OTP instead.`), 'fgErr');
           return;
         }
-        forgotFlow.step = 'verify_email_otp';
+        forgotFlow.step = 'email_link_sent';
         renderForgotModal();
-        showToast(t(`✓ ${forgotFlow.maskedEmail}-এ ভেরিফিকেশন পাঠানো হয়েছে!`, `✓ Verification email sent to ${forgotFlow.maskedEmail}!`));
+        showToast(t(`✓ ${forgotFlow.maskedEmail}-এ পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে!`, `✓ Password reset link sent to ${forgotFlow.maskedEmail}!`));
       } catch (err) {
-        authFail(t('নেটওয়ার্ক ত্রুটির কারণে ইমেইল পাঠানো যায়নি।', 'Network error sending Email OTP.'), 'fgErr');
-      }
-    }
-
-    async function fgVerifyEmailOtpAndReset(e) {
-      e.preventDefault();
-      const otp = document.getElementById('fgEmailOtp').value.trim();
-      const npw = document.getElementById('fgNewPw').value;
-      if (npw !== document.getElementById('fgConfPw').value) {
-        authFail(t('দুটি পাসওয়ার্ড মেলেনি।', 'Passwords do not match.'), 'fgErr');
-        return;
-      }
-      const cfg = getCloudConfig();
-      try {
-        // Try 'email', then 'signup', then 'magiclink' so both new & existing Supabase Auth emails verify cleanly
-        let verified = false;
-        for (const tp of ['email', 'signup', 'magiclink']) {
-          const res = await fetch(cfg.url.replace(/\/$/, '') + '/auth/v1/verify', {
-            method: 'POST',
-            headers: {
-              'apikey': cfg.anonKey,
-              'Authorization': 'Bearer ' + cfg.anonKey,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ email: forgotFlow.email, token: otp, type: tp })
-          });
-          if (res.ok) { verified = true; break; }
-        }
-        if (!verified) {
-          authFail(t('❌ ভুল বা মেয়াদোত্তীর্ণ ইমেইল OTP কোড! ইমেইলে ৬ ডিজিটের কোড না এসে লিংক এলে সেই লিংকে ক্লিক করুন অথবা WhatsApp OTP নিন।', '❌ Invalid or expired OTP code. If you received a link instead, click it directly or use WhatsApp OTP.'), 'fgErr');
-          return;
-        }
-        await pullFromCloud(false);
-        applyVerifiedPasswordChange(forgotFlow.role, forgotFlow.phone, npw);
-        try { localStorage.removeItem(PENDING_EMAIL_RESET_KEY); } catch (e2) {}
-        await saveState();
-        closeModal('forgotModal');
-        showToast(t('✓ ইমেইল OTP যাচাই সম্পন্ন ও পাসওয়ার্ড আপডেট হয়েছে!', '✓ Email OTP verified & password updated!'));
-      } catch (err) {
-        authFail(t('OTP যাচাই করা যায়নি, আবার চেষ্টা করুন।', 'Could not verify OTP. Try again.'), 'fgErr');
+        authFail(t('নেটওয়ার্ক ত্রুটির কারণে ইমেইল পাঠানো যায়নি।', 'Network error sending reset link.'), 'fgErr');
       }
     }
 
@@ -5164,13 +5111,20 @@
       try { localStorage.removeItem(PENDING_EMAIL_RESET_KEY); } catch (e2) {}
       await saveState();
       closeModal('forgotModal');
-      showToast(t('✓ নতুন পাসওয়ার্ড সফলভাবে সেভ হয়েছে! এখন লগইন করুন।', '✓ Password updated! You can now sign in.'));
+      showToast(t('✓ নতুন পাসওয়ার্ড সফলভাবে সেভ হয়েছে! এখন লগইন করুন।', '✓ Password changed successfully! Please sign in.'));
     }
 
-    // Detects Supabase Magic Link / Confirm Signup callback (#access_token=...) and opens Set New Password automatically!
+    // Detects Supabase email link redirect (#access_token=...) and opens New Password & Confirm Password directly!
     async function handleSupabaseEmailLinkCallback(rawHash) {
-      if (!rawHash || !rawHash.includes('access_token=')) return false;
+      if (!rawHash) return false;
       const params = new URLSearchParams(rawHash.replace(/^#/, ''));
+      if (params.get('error')) {
+        const errDesc = params.get('error_description') || 'Link expired';
+        try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+        switchView('gateway', true);
+        showToast(t(`⚠️ ইমেইল লিংকের মেয়াদ শেষ হয়েছে (${errDesc}) — আবার চেষ্টা করুন।`, `⚠️ Reset link expired (${errDesc}) — request a new link.`));
+        return true;
+      }
       const accessToken = params.get('access_token');
       if (!accessToken) return false;
 
@@ -5188,11 +5142,11 @@
         const verifiedEmail = normEmail(sbUser && sbUser.email);
         if (!verifiedEmail) return false;
 
-        // Clean sensitive token from URL bar
         try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
 
         let pending = null;
         try { pending = JSON.parse(localStorage.getItem(PENDING_EMAIL_RESET_KEY) || 'null'); } catch (e) {}
+        const metaRole = (sbUser && sbUser.user_metadata && sbUser.user_metadata.mobibazar_role) || '';
 
         let role = 'customer', phone = '', accountName = '';
         if (pending && normEmail(pending.email) === verifiedEmail) {
@@ -5203,10 +5157,18 @@
           const u = (state.users || []).find(x => normEmail(x.email) === verifiedEmail);
           const s = (state.shops || []).find(x => normEmail(x.email) === verifiedEmail);
           const pr = (state.partnerRequests || []).find(x => normEmail(x.email) === verifiedEmail);
-          if (u) { role = 'customer'; phone = normPhone(u.phone); accountName = u.name; }
-          else if (s) { role = 'seller'; phone = normPhone(s.phone); accountName = s.name; }
-          else if (pr) { role = 'seller'; phone = normPhone(pr.phone); accountName = pr.shopName; }
-          else return false;
+          if (metaRole === 'seller' && (s || pr)) {
+            const acc = s || pr;
+            role = 'seller'; phone = normPhone(acc.phone); accountName = acc.name || acc.shopName;
+          } else if (u) {
+            role = 'customer'; phone = normPhone(u.phone); accountName = u.name;
+          } else if (s) {
+            role = 'seller'; phone = normPhone(s.phone); accountName = s.name;
+          } else if (pr) {
+            role = 'seller'; phone = normPhone(pr.phone); accountName = pr.shopName;
+          } else {
+            return false;
+          }
         }
 
         forgotFlow = {
@@ -5271,6 +5233,7 @@
         id: 'rst-' + Date.now(),
         role: forgotFlow.role,
         phone: forgotFlow.phone,
+        email: forgotFlow.email || '',
         accountName: forgotFlow.accountName,
         otpCode,
         otpHash: hashPassword('OTP::' + otpCode),
@@ -6066,6 +6029,7 @@
 
     /* ---------- MASTER ADMIN CONTROL CENTER (FULL EDIT/DELETE FOR EVERYTHING) ---------- */
     let admEngageTab = 'reviews';
+    let admOtpFilter = 'all';
     let admDraftProdPhotos = [];
 
     function openAdminEditor(title, bodyHtml) {
@@ -6085,17 +6049,21 @@
     function renderAdmin() {
       const sess = document.getElementById('admSessionInfo');
       if (sess) sess.textContent = `Admin ID: ${state.auth.adminUserId}`;
+      const activeOtpReqs = (state.passwordResetRequests||[]).filter(x => !x.used && x.expiresAt > Date.now());
+      const custOtpReqs = activeOtpReqs.filter(x => x.role !== 'seller');
+      const storeOtpReqs = activeOtpReqs.filter(x => x.role === 'seller');
       const engageCnt = (state.reviews||[]).length + (state.qna||[]).filter(x=>!x.answer).length + (state.quotes||[]).filter(x=>x.status==='Open').length + (state.repairRequests||[]).filter(x=>x.status==='Open').length + (state.returnRequests||[]).filter(x=>x.status==='Open').length;
       const nav = [
-        { id: 'overview',    ico: '📊', bn: 'ওভারভিউ',              en: 'Overview' },
-        { id: 'orders',      ico: '📦', bn: 'অর্ডার ও ফুল এডিট',   en: 'Orders', c: state.orders.filter(o=>o.status==='Order Received').length },
-        { id: 'inventory',   ico: '📱', bn: 'প্রোডাক্ট ও ফিচার এডিট', en: 'Products', c: state.products.length },
-        { id: 'shops',       ico: '🏪', bn: 'পার্টনার দোকান',        en: 'Shops', c: state.partnerRequests.length },
-        { id: 'customers',   ico: '👥', bn: 'কাস্টমার',              en: 'Customers', c: state.users.length },
-        { id: 'engagement',  ico: '🌟', bn: 'রিভিউ, Q&A, দরদাম, রিপেয়ার', en: 'Hub & Requests', c: engageCnt },
-        { id: 'settlements', ico: '💰', bn: 'সেটেলমেন্ট ও কমিশন',    en: 'Payouts' },
-        { id: 'zones',       ico: '🚚', bn: 'জোন ও কুপন',           en: 'Zones & Coupons' },
-        { id: 'settings',    ico: '⚙️', bn: 'ব্র্যান্ডিং, সিকিউরিটি ও ব্যাকআপ', en: 'Master Settings', c: (state.passwordResetRequests||[]).filter(x=>!x.used && x.expiresAt > Date.now()).length }
+        { id: 'overview',     ico: '📊', bn: 'ওভারভিউ',                     en: 'Overview' },
+        { id: 'orders',       ico: '📦', bn: 'অর্ডার ও ফুল এডিট',          en: 'Orders', c: state.orders.filter(o=>o.status==='Order Received').length },
+        { id: 'inventory',    ico: '📱', bn: 'প্রোডাক্ট ও ফিচার এডিট',       en: 'Products', c: state.products.length },
+        { id: 'shops',        ico: '🏪', bn: 'পার্টনার দোকান',               en: 'Shops', c: state.partnerRequests.length },
+        { id: 'customers',    ico: '👥', bn: 'কাস্টমার',                     en: 'Customers', c: state.users.length },
+        { id: 'otp_requests', ico: '🔑', bn: 'OTP রিকোয়েস্ট (কাস্টমার ও স্টোর)', en: 'OTP Requests', c: activeOtpReqs.length },
+        { id: 'engagement',   ico: '🌟', bn: 'রিভিউ, Q&A, দরদাম, রিপেয়ার',    en: 'Hub & Requests', c: engageCnt },
+        { id: 'settlements',  ico: '💰', bn: 'সেটেলমেন্ট ও কমিশন',           en: 'Payouts' },
+        { id: 'zones',        ico: '🚚', bn: 'জোন ও কুপন',                  en: 'Zones & Coupons' },
+        { id: 'settings',     ico: '⚙️', bn: 'ব্র্যান্ডিং, সিকিউরিটি ও ব্যাকআপ', en: 'Master Settings' }
       ];
       document.getElementById('adminNavMenu').innerHTML = nav.map(n => `<button class="adm-nav-item ${currentAdminTab===n.id?'active':''}" onclick="setAdminTab('${n.id}')"><span>${n.ico} ${t(n.bn,n.en)}</span>${n.c?`<span class="adm-nav-count">${n.c}</span>`:''}</button>`).join('');
       const act = nav.find(n => n.id === currentAdminTab) || nav[0];
@@ -6116,6 +6084,7 @@
             <div class="kpi-card" style="cursor:pointer;" onclick="setAdminTab('orders')"><div class="kpi-label">Total Orders</div><div class="kpi-val">${state.orders.length}</div></div>
             <div class="kpi-card" style="cursor:pointer;" onclick="setAdminTab('inventory')"><div class="kpi-label">Products / Shops</div><div class="kpi-val">${state.products.length} / ${state.shops.filter(s=>s.active).length}</div></div>
             <div class="kpi-card" style="cursor:pointer;" onclick="setAdminTab('customers')"><div class="kpi-label">Customers</div><div class="kpi-val">${state.users.length}</div></div>
+            <div class="kpi-card" style="cursor:pointer;" onclick="setAdminTab('otp_requests')"><div class="kpi-label">🔑 Active OTP (Cust / Store)</div><div class="kpi-val" style="color:var(--terra-700);">${custOtpReqs.length} / ${storeOtpReqs.length}</div></div>
             <div class="kpi-card" style="cursor:pointer;" onclick="setAdminTab('engagement')"><div class="kpi-label">Reviews / Quotes / Repairs</div><div class="kpi-val">${(state.reviews||[]).length} / ${(state.quotes||[]).length} / ${(state.repairRequests||[]).length}</div></div>
           </div>
           <div class="adm-card"><div class="adm-card-head"><h3>7-Day Sales Overview</h3><button class="btn btn-soft btn-xs" onclick="setAdminTab('settings')">⚙️ Edit Homepage & Site Texts</button></div>
@@ -6268,6 +6237,77 @@
           </table></div>
         </div>`;
 
+      } else if (currentAdminTab === 'otp_requests') {
+        const renderOtpRows = (list) => list.map(req => {
+          const minsLeft = Math.max(1, Math.ceil((req.expiresAt - Date.now()) / 60000));
+          const isSt = req.role === 'seller';
+          const waTxt = encodeURIComponent(`MobiBazar Security OTP: ${req.otpCode}\nAccount: ${req.accountName} (${isSt ? 'Partner Store' : 'Customer'})\nValid for ${minsLeft} minutes. Do not share this code with anyone.`);
+          return `<tr>
+            <td>
+              <strong>${isSt ? '🏪' : '👤'} ${req.accountName}</strong>
+              <div style="font-size:11px; color:var(--text-muted);">${req.createdAt} • ⏳ ${minsLeft} min left</div>
+            </td>
+            <td>
+              <span class="tag ${isSt ? 'tag-terra' : 'tag-petrol'}">${isSt ? t('স্টোর', 'Store') : t('কাস্টমার', 'Customer')}</span>
+              <div style="font-size:12.5px; font-weight:800; margin-top:2px;">📞 ${req.phone}</div>
+              ${req.email ? `<div style="font-size:11px; color:var(--text-muted);">✉️ ${req.email}</div>` : ''}
+            </td>
+            <td>
+              <code style="font-size:17px; font-weight:800; letter-spacing:3px; color:var(--petrol-800); background:var(--bg-canvas); padding:4px 10px; border-radius:8px; border:1px solid var(--border);">${req.otpCode}</code>
+            </td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-outline btn-xs" onclick="adminCopyOtp('${req.otpCode}')" title="Copy OTP">📋 Copy</button>
+              <a href="https://wa.me/91${normPhone(req.phone)}?text=${waTxt}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-xs">💬 Send WhatsApp</a>
+              <button class="btn btn-danger-soft btn-xs" onclick="dismissResetReq('${req.id}')" title="Dismiss">✕</button>
+            </td>
+          </tr>`;
+        }).join('');
+
+        const custCardHtml = `
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3>👤 ${t('কাস্টমার OTP রিকোয়েস্ট', 'Customer OTP Requests')} (${custOtpReqs.length})</h3>
+              <span class="tag tag-petrol">Customer Accounts</span>
+            </div>
+            ${custOtpReqs.length ? `<div class="table-wrap"><table>
+              <thead><tr><th>Customer & Time</th><th>Registered Mobile / Email</th><th>6-Digit OTP</th><th>Actions</th></tr></thead>
+              <tbody>${renderOtpRows(custOtpReqs)}</tbody>
+            </table></div>` : `<p style="font-size:13px; color:var(--text-muted);">${t('এই মুহূর্তে কোনো কাস্টমার OTP রিকোয়েস্ট নেই।', 'No active customer OTP requests right now.')}</p>`}
+          </div>`;
+
+        const storeCardHtml = `
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3>🏪 ${t('স্টোর OTP রিকোয়েস্ট', 'Store OTP Requests')} (${storeOtpReqs.length})</h3>
+              <span class="tag tag-terra">Partner Stores</span>
+            </div>
+            ${storeOtpReqs.length ? `<div class="table-wrap"><table>
+              <thead><tr><th>Store & Time</th><th>Registered Mobile / Email</th><th>6-Digit OTP</th><th>Actions</th></tr></thead>
+              <tbody>${renderOtpRows(storeOtpReqs)}</tbody>
+            </table></div>` : `<p style="font-size:13px; color:var(--text-muted);">${t('এই মুহূর্তে কোনো স্টোর OTP রিকোয়েস্ট নেই।', 'No active store OTP requests right now.')}</p>`}
+          </div>`;
+
+        box.innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">Total Active OTPs</div><div class="kpi-val">${activeOtpReqs.length}</div></div>
+            <div class="kpi-card" style="cursor:pointer;" onclick="admOtpFilter='customer'; renderAdmin()"><div class="kpi-label">👤 Customer OTP Requests</div><div class="kpi-val" style="color:var(--petrol-800);">${custOtpReqs.length}</div></div>
+            <div class="kpi-card" style="cursor:pointer;" onclick="admOtpFilter='seller'; renderAdmin()"><div class="kpi-label">🏪 Store OTP Requests</div><div class="kpi-val" style="color:var(--terra-700);">${storeOtpReqs.length}</div></div>
+          </div>
+
+          <div class="adm-card" style="padding:14px 18px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <div class="adm-subtabs no-scrollbar" style="margin:0; padding:0;">
+                <button class="adm-subtab ${admOtpFilter==='all'?'active':''}" onclick="admOtpFilter='all'; renderAdmin()">🔑 All (${activeOtpReqs.length})</button>
+                <button class="adm-subtab ${admOtpFilter==='customer'?'active':''}" onclick="admOtpFilter='customer'; renderAdmin()">👤 Customer OTP (${custOtpReqs.length})</button>
+                <button class="adm-subtab ${admOtpFilter==='seller'?'active':''}" onclick="admOtpFilter='seller'; renderAdmin()">🏪 Store OTP (${storeOtpReqs.length})</button>
+              </div>
+              <button class="btn btn-outline btn-xs" onclick="pullFromCloud(true)">🔄 Refresh Cloud</button>
+            </div>
+          </div>
+
+          ${admOtpFilter === 'customer' ? custCardHtml : admOtpFilter === 'seller' ? storeCardHtml : (custCardHtml + storeCardHtml)}
+        `;
+
       } else if (currentAdminTab === 'engagement') {
         const subTabs = [
           { id: 'reviews', label: `⭐ Reviews (${(state.reviews||[]).length})` },
@@ -6405,26 +6445,12 @@
           </div>
         </div>
 
-        <div class="adm-card" style="margin-top:16px;">
-          <div class="adm-card-head">
-            <h3>🔑 Password Reset OTP Requests (${(state.passwordResetRequests||[]).filter(x=>!x.used && x.expiresAt > Date.now()).length})</h3>
-            <button class="btn btn-outline btn-xs" onclick="pullFromCloud(true)">🔄 Refresh</button>
+        <div class="adm-card" style="margin-top:16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; background:var(--bg-mint);">
+          <div>
+            <h3 style="font-size:15px; font-weight:800;">🔑 Customer & Store OTP Requests (${activeOtpReqs.length})</h3>
+            <p style="font-size:12px; color:var(--text-body); margin-top:2px;">👤 Customer: <strong>${custOtpReqs.length}</strong> • 🏪 Store: <strong>${storeOtpReqs.length}</strong> — Separate panel-e giye sob OTP request manage korun.</p>
           </div>
-          ${(state.passwordResetRequests||[]).filter(x=>!x.used && x.expiresAt > Date.now()).length ? `<div class="table-wrap"><table>
-            <thead><tr><th>Account</th><th>Role & Registered Mobile</th><th>6-Digit OTP</th><th>Action</th></tr></thead>
-            <tbody>${(state.passwordResetRequests||[]).filter(x=>!x.used && x.expiresAt > Date.now()).map(req => {
-              const waTxt = encodeURIComponent(`MobiBazar Security OTP: ${req.otpCode}\nAccount: ${req.accountName}\nValid for 15 minutes.`);
-              return `<tr>
-                <td><strong>${req.accountName}</strong><div style="font-size:11px; color:var(--text-muted);">${req.createdAt}</div></td>
-                <td><span class="tag ${req.role==='seller'?'tag-terra':'tag-petrol'}">${req.role==='seller'?'Store':'Customer'}</span> <strong>${req.phone}</strong></td>
-                <td><code style="font-size:16px; font-weight:800; letter-spacing:3px; color:var(--petrol-800);">${req.otpCode}</code></td>
-                <td style="white-space:nowrap;">
-                  <a href="https://wa.me/91${normPhone(req.phone)}?text=${waTxt}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-xs">💬 Send OTP</a>
-                  <button class="btn btn-danger-soft btn-xs" onclick="dismissResetReq('${req.id}')">✕</button>
-                </td>
-              </tr>`;
-            }).join('')}</tbody>
-          </table></div>` : '<p style="font-size:12.5px; color:var(--text-muted);">No active password reset OTP requests.</p>'}
+          <button class="btn btn-primary btn-sm" onclick="setAdminTab('otp_requests')">🔑 Open OTP Requests →</button>
         </div>
 
         <div class="adm-card" style="margin-top:16px;">
@@ -6870,6 +6896,13 @@
       saveState(); renderAdmin(); showToast('Credentials updated!');
     }
     function saveCfg(e) { e.preventDefault(); state.settings.whatsappPhone = document.getElementById('sWa').value.trim(); saveState(); showToast('Saved!'); }
+    function adminCopyOtp(code) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(String(code)).then(() => showToast(`📋 OTP ${code} copied!`));
+      } else {
+        showToast(`OTP: ${code}`);
+      }
+    }
     function dismissResetReq(id) { state.passwordResetRequests = (state.passwordResetRequests || []).filter(x => x.id !== id); saveState(); renderAdmin(); showToast('OTP request dismissed'); }
     function openInvoiceModal(id) {
       const o = state.orders.find(x=>x.id===id); if (!o) return;
@@ -7524,7 +7557,7 @@
       await pullFromCloud(false);
       const rawHash = window.location.hash || '';
       const hash = rawHash.toLowerCase();
-      if (rawHash.includes('access_token=')) {
+      if (rawHash.includes('access_token=') || rawHash.includes('error=')) {
         const handled = await handleSupabaseEmailLinkCallback(rawHash);
         if (handled) return;
       }
